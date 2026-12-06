@@ -1,0 +1,28 @@
+{
+    "topics": [
+        {
+            "id": "bees",
+            "title": "Arıların İletişimi",
+            "segments": [
+                {
+                    "id": 1,
+                    "variants": {
+                        "standard": "Bal arıları, besin kaynaklarının yerini diğer arılara bildirmek için dans ederler. Bu dans, besin kaynağının yönü ve uzaklığı hakkında bilgi verir.",
+                        "short_summary": "Bal arıları dans ederek besin kaynaklarının yönünü ve uzaklığını birbirlerine bildirir.",
+                        "question": "Sizce arılar birbirlerine besin kaynaklarının yerini nasıl anlatır? Bal arıları dans ederek besinin yönünü ve uzaklığını bildirir.",
+                        "surprising_fact": "Arıların dans ederek adeta bir harita tarif edebildiğini biliyor muydunuz? Bu dans besinin yönünü ve uzaklığını diğer arılara bildirir."
+                    }
+                },
+                {
+                    "id": 2,
+                    "variants": {
+                        "standard": "Bal arılarının kullandığı iletişim yöntemlerinden biri sallanma dansıdır. Bu dans sırasında arının hareket açısı, besin kaynağının güneşe göre yönünü gösterir.",
+                        "short_summary": "Sallanma dansındaki hareket açısı, besinin güneşe göre yönünü belirtir.",
+                        "question": "Peki arılar besinin yönünü nasıl tarif eder? Sallanma dansındaki hareket açısı, besinin güneşe göre yönünü gösterir.",
+                        "surprising_fact": "Bal arıları güneşi bir pusula gibi kullanabilir. Sallanma dansındaki hareket açısı, besin kaynağının güneşe göre yönünü gösterir."
+                    }
+                }
+            ]
+        }
+    ]
+}
