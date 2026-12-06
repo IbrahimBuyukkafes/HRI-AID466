@@ -1,0 +1,51 @@
+# Default configuration. These values are starting points; they will be tuned in the pilot.
+
+camera:
+  index: 0
+  width: 1280
+  height: 720
+  fps: 30
+
+perception:
+  process_fps: 15          # her kareyi değil, saniyede 15 kare işle
+  calibration_sec: 30
+  reference_sec: 5           # kalibrasyonun ilk 5 sn'si: düz bakış yaw/pitch/iris oranı ölçülür, sonra 25 sn μ/σ
+  # Kalibrasyonda σ bunun altındaysa bu değer kullanılır. Tek bir 0.001 sınırı yetmez:
+  # ekrana hep bakıp göz kırpmayan birinde σ≈0 olur ve küçük bir değişim bile z=300 verir.
+  # Bu yüzden her özellik için kendi biriminde "anlamlı en küçük oynama" kadar alt sınır.
+  sigma_floor:
+    default: 0.001
+    gaze_on_screen: 0.10     # oran (0-1)
+    perclos: 0.10            # oran (0-1); bir göz kırpma ~0.1
+    yawn: 0.25               # 0/1; esneme -> z = 4
+    head_dev: 2.0            # derece
+    fidget: 0.005            # göz arası mesafeye oran
+    au: 0.03                 # blendshape skoru (0-1), tüm au_* için
+  z_clip: 6.0                # |z| bunun üstüne çıkmasın (loglarda uç değer olmasın)
+  smoothing_sec: 8
+  sigmoid_shift: 1.0         # alt skor = 1 - sigmoid(z - shift); büyütünce baseline civarı daha az cezalanır
+
+thresholds:
+  ear_closed: 0.20         # bunun altı = göz kapalı
+  mar_yawn: 0.45           # bunun üstü ~1 sn = esneme (testte gerçek esneme 0.5-0.6 çıktı; 0.60 yakalamıyordu)
+  yawn_min_sec: 1.0        # MAR eşiğin üstünde bu kadar kalırsa yawn = 1
+  min_face_ratio: 0.5      # 1 sn'lik pencerede yüz oranı bunun altındaysa saniye geçersiz (NaN)
+  # "ekrana bakıyor": kişinin kalibrasyonda ölçülen düz bakışına (referans) göre sapma.
+  # Kamera ortada olmadığı için düz bakış yaw=pitch=0 / oran=0.5 değil (testte yaw<0, pitch>0, oran ~0.6).
+  yaw_max_deg: 20          # |yaw - yaw_ref| bunun altında
+  pitch_max_deg: 15        # |pitch - pitch_ref| bunun altında
+  gaze_ratio_tol: 0.15     # |iris oranı - oran_ref| bunun altında (referans yoksa oran_ref = 0.5)
+
+weights:
+  gaze: 0.35
+  head: 0.20
+  eyes: 0.20
+  yawn: 0.10
+  fidget: 0.10
+  au: 0.05
+
+policy:                    # proposal Sec. 5.2
+  disengaged_threshold: 0.40   # düzleştirilmiş skor bunun altındaysa...
+  disengaged_sec: 8            # ...bu kadar saniye kalırsa = ilgisiz
+  cooldown_sec: 20             # bir adaptasyondan sonra yeni adaptasyon yok
+  strategies: [summary, question, surprising_fact]   # sırayla, aynısı arka arkaya yok

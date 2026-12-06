@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Data / models / media (no video, image or raw data in the repo; see proposal Sec. 6)
+data/
+models/
+*.csv
+*.mp4
+*.avi
+*.png
+*.jpg
