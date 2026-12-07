@@ -1,28 +1,124 @@
 {
-    "topics": [
+  "topics": [
+    {
+      "id": "bees",
+      "title": "Arıların İletişimi",
+      "segments": [
         {
-            "id": "bees",
-            "title": "Arıların İletişimi",
-            "segments": [
-                {
-                    "id": 1,
-                    "variants": {
-                        "standard": "Bal arıları, besin kaynaklarının yerini diğer arılara bildirmek için dans ederler. Bu dans, besin kaynağının yönü ve uzaklığı hakkında bilgi verir.",
-                        "short_summary": "Bal arıları dans ederek besin kaynaklarının yönünü ve uzaklığını birbirlerine bildirir.",
-                        "question": "Sizce arılar birbirlerine besin kaynaklarının yerini nasıl anlatır? Bal arıları dans ederek besinin yönünü ve uzaklığını bildirir.",
-                        "surprising_fact": "Arıların dans ederek adeta bir harita tarif edebildiğini biliyor muydunuz? Bu dans besinin yönünü ve uzaklığını diğer arılara bildirir."
-                    }
-                },
-                {
-                    "id": 2,
-                    "variants": {
-                        "standard": "Bal arılarının kullandığı iletişim yöntemlerinden biri sallanma dansıdır. Bu dans sırasında arının hareket açısı, besin kaynağının güneşe göre yönünü gösterir.",
-                        "short_summary": "Sallanma dansındaki hareket açısı, besinin güneşe göre yönünü belirtir.",
-                        "question": "Peki arılar besinin yönünü nasıl tarif eder? Sallanma dansındaki hareket açısı, besinin güneşe göre yönünü gösterir.",
-                        "surprising_fact": "Bal arıları güneşi bir pusula gibi kullanabilir. Sallanma dansındaki hareket açısı, besin kaynağının güneşe göre yönünü gösterir."
-                    }
-                }
-            ]
+          "id": 1,
+          "variants": {
+            "standard": "Bal arıları, kovandaki diğer işçi arılara yeni keşfettikleri zengin besin kaynaklarının yerini bildirmek için özel dans hareketleri kullanır. Karl von Frisch tarafından çözülen bu iletişim sistemi sayesinde tek bir kâşif arı, kilometrelerce uzaktaki çiçek tarlasının hem yönünü hem de uzaklığını kovan arkadaşlarına tarif edebilir. Bu aktarım, koloninin enerjiyi boşa harcamadan doğrudan verimli kaynaklara yönelmesini sağlar.",
+            "short_summary": "Bal arıları, keşfettikleri besin kaynaklarının yönünü ve uzaklığını kovandaki diğer arılara özel dans hareketleriyle bildirir.",
+            "question": "Sizce bir bal arısı kilometrelerce uzaktaki çiçek tarlasının yerini arkadaşlarına nasıl tarif eder? Kâşif arılar, kovanda özel dans hareketleri yaparak besin kaynağının hem yönünü hem de uzaklığını diğer arılara bildirir.",
+            "surprising_fact": "Bal arılarının hiçbir harita ya da ses çıkarmadan birbirlerine kilometrelerce uzaktaki bir çiçeğin koordinatlarını verebildiğini biliyor muydunuz? Kâşif arılar, özel dans hareketleriyle besinin yönünü ve uzaklığını kolonideki diğer arılara eksiksiz aktarır."
+          }
+        },
+        {
+          "id": 2,
+          "variants": {
+            "standard": "Arılar besin kaynağının kovana olan mesafesine göre iki temel dans türü kullanır. Eğer çiçekler kovana yaklaşık elli metreden daha yakınsa arı, daire dansı adı verilen dairesel hareketler çizer. Bu dans sadece yakında besin olduğunu haber verir ancak kesin bir yön bilgisi içermez; diğer arılar kovandan çıkıp kâşif arının üzerindeki çiçek kokusunu takip ederek kaynağı bulur.",
+            "short_summary": "Besin kovana elli metreden yakınsa arı yön belirtmeyen daire dansı yapar; diğer arılar çiçek kokusunu izleyerek kaynağı bulur.",
+            "question": "Peki çiçekler kovana çok yakınsa arı yine de uzun bir yol tarifi mi yapar? Hayır, besin elli metreden yakınsa arı yön belirtmeyen daire dansı yapar ve diğer arılar kâşif arının üzerindeki çiçek kokusunu izleyerek kaynağı bulur.",
+            "surprising_fact": "Arılar yakın mesafeler için yön tarif etmekle hiç uğraşmaz. Besin kovana elli metreden yakınsa sadece daire dansı yaparlar ve kovandaki diğer arılar kâşif arının tüylerine sinen çiçek kokusunu takip ederek hedefi bulur."
+          }
+        },
+        {
+          "id": 3,
+          "variants": {
+            "standard": "Besin kaynağı elli metreden daha uzakta olduğunda ise arılar sallanma dansı adı verilen sekiz rakamı biçimindeki hareketi uygular. Bu dansta arı önce düz bir çizgi boyunca karnını hızla titreştirerek yürür, ardından yarım daire çizerek başlangıç noktasına döner ve diğer yöne yarım daire çizer. Düz yürüyüş sırasında karnını salladığı sürenin uzunluğu, besin kaynağının kovana olan uzaklığını doğrudan gösterir.",
+            "short_summary": "Elli metreden uzak besinler için yapılan sallanma dansında arı sekiz çizer; ortadaki düz yürüyüşte karnını sallama süresi besinin uzaklığını gösterir.",
+            "question": "Arılar sekiz rakamına benzeyen sallanma dansında besinin ne kadar uzakta olduğunu nasıl kodlar? Dansın ortasındaki düz yürüyüş sırasında arının karnını titreştirme süresi uzadıkça besin kaynağının kovana olan mesafesi de artar.",
+            "surprising_fact": "Sallanma dansı adeta canlı bir kronometre gibi çalışır. Arı sekiz rakamı çizerken ortadaki düz hatta karnını ne kadar uzun süre sallarsa, diğer arılar çiçeklerin kovandan o kadar uzakta olduğunu anlar."
+          }
+        },
+        {
+          "id": 4,
+          "variants": {
+            "standard": "Sallanma dansındaki düz yürüyüşün açısı ise besin kaynağının yönünü tarif eder. Karanlık kovan içindeki dikey petek üzerinde yukarı doğru yapılan düz yürüyüş, doğrudan güneşin bulunduğu yönü temsil eder. Eğer besin güneşin otuz derece sağındaysa arı dikey eksene göre otuz derece sağa eğimli yürür; böylece güneş gökyüzünde hareket etse bile açı bilgisi güncel kalır.",
+            "short_summary": "Dikey petekte yukarı yön güneşi temsil eder; arının düz yürüyüşü dikey eksenle ne kadar açı yapıyorsa besin de güneşle o kadar açıdadır.",
+            "question": "Karanlık bir kovanın içinde güneş görünmezken arılar yön açısını neye göre ayarlar? Dikey petekte tam yukarı yön güneşi temsil eder; arının dikey eksene göre yaptığı yürüyüş açısı, dışarıda güneş ile besin arasındaki açıya eşittir.",
+            "surprising_fact": "Bal arıları yerçekimi algısını güneş pusulasına dönüştürebilir. Karanlık petekte tam yukarı yürümek güneşe doğru uçmak demektir; arı dikey eksenden kaç derece saparak yürürse besin de güneşten o kadar derecelik açıda yer alır."
+          }
+        },
+        {
+          "id": 5,
+          "variants": {
+            "standard": "Dansın sadece geometrisi değil, enerjisi ve tekrar sayısı da önemli bilgiler taşır. Kâşif arı ne kadar şekerli ve bol nektarlı bir kaynak bulmuşsa dansını o kadar canlı ve hızlı yapar. Ayrıca dans sırasında kanatlarını titreştirerek çıkardığı düşük frekanslı ses darbeleri, karanlık petek üzerinde birbirini göremeyen arıların dansçıyı fark etmesini ve titreşimleri antenleriyle algılamasını sağlar.",
+            "short_summary": "Dansın canlılığı besinin kalitesini gösterir; kanat titreşimleriyle üretilen ses darbeleri karanlıkta diğer arıların dansı algılamasına yardım eder.",
+            "question": "Zifiri karanlık bir kovanda yüzlerce arı dans eden arkadaşını nasıl fark eder? Kâşif arı kanatlarıyla düşük frekanslı titreşimler yayar; diğer arılar bu titreşimleri antenleriyle algılar ve dansın canlılığından besinin kalitesini anlar.",
+            "surprising_fact": "Arılar dansı gözleriyle değil antenleriyle izler. Karanlık kovanda kanat titreşimleriyle yayılan ses dalgaları antenlerle yakalanır ve dans ne kadar coşkuluysa bulunan nektarın o kadar kaliteli olduğu anlaşılır."
+          }
+        },
+        {
+          "id": 6,
+          "variants": {
+            "standard": "Dans iletişimi yalnızca yiyecek bulmakla sınırlı değildir; koloni bölünüp yeni bir yuva aradığında da aynı yöntem kullanılır. Farklı yönlere giden gözcü arılar uygun ağaç kovukları bulduklarında dönüp kendi aday yuvaları için dans eder. Diğer gözcüler de önerilen yerleri inceleyip dansa katılır ve sonunda tüm koloni en güçlü dansla desteklenen tek bir yuva üzerinde uzlaşarak göç eder.",
+            "short_summary": "Koloni yeni yuva ararken gözcü arılar buldukları yerler için dans eder; en çok destek gören dansın işaret ettiği yuva ortak kararla seçilir.",
+            "question": "Binlerce arıdan oluşan bir oğul yeni evini kavga etmeden nasıl seçer? Gözcü arılar buldukları kovuklar için dans ederek adeta oy toplar ve en çok arının katıldığı dansın gösterdiği yer ortak yuva seçilir.",
+            "surprising_fact": "Bal arıları yeni evlerini demokratik bir dans oylamasıyla seçer. Gözcü arılar buldukları aday yuvaları dansla tanıtır; zamanla zayıf adayların dansı durur ve tüm koloni tek bir yuva üzerinde uzlaşarak harekete geçer."
+          }
         }
-    ]
+      ]
+    },
+    {
+      "id": "volcanoes",
+      "title": "Volkanların Oluşumu",
+      "segments": [
+        {
+          "id": 1,
+          "variants": {
+            "standard": "Volkanlar, yer kabuğunun altındaki derin katmanlarda oluşan erimiş kayaçların, yani magmanın yüzeye çıkabildiği jeolojik açıklıklardır. Yerin üst manto tabakasında yüksek sıcaklık ve basınç değişimleri nedeniyle kayaçlar kısmen eriyerek çevresindeki katı taşlardan daha hafif hale gelir. Yoğunluğu azalan bu magma zamanla çatlaklardan yukarı doğru yükselir ve yeryüzüne ulaştığında lav adını alır.",
+            "short_summary": "Üst mantoda eriyen kayaçların oluşturduğu magma, çevresindeki taşlardan hafif olduğu için yukarı yükselir ve yeryüzüne çıktığında lav adını alır.",
+            "question": "Peki yerin kilometrelerce altındaki erimiş kayaçlar neden aşağı çökmek yerine yukarı doğru tırmanır? Üst mantoda oluşan magma çevresindeki katı kayaçlardan daha hafif olduğu için yükselir ve yeryüzüne ulaştığında lav adını alır.",
+            "surprising_fact": "Volkanlardan akan lav aslında yer altından yükselen dev bir taş kabarcığı gibidir. Üst mantoda eriyen magma çevresindeki katı kayalardan daha hafif olduğu için yukarı yükselir ve yüzeye çıktığı anda lav adını alır."
+          }
+        },
+        {
+          "id": 2,
+          "variants": {
+            "standard": "Volkanların büyük bölümü Dünya yüzeyini kaplayan tektonik levhaların sınırlarında meydana gelir. Levhaların birbirinden uzaklaştığı ayrılma sınırlarında yer kabuğu incelir ve alttaki basınç düşer. Basıncın azalması manto kayaçlarının erimesini tetikler; yükselen magma okyanus tabanlarında binlerce kilometre uzanan su altı volkanik sıradağlarını, yani okyanus ortası sırtlarını oluşturur.",
+            "short_summary": "Tektonik levhalar birbirinden uzaklaştığında basınç düşer, manto kayaçları erir ve okyanus tabanında okyanus ortası sırtları adı verilen volkanik dağlar oluşur.",
+            "question": "Okyanus tabanlarında dünyanın en uzun volkanik sıradağları nasıl meydana gelir? Tektonik levhalar birbirinden uzaklaştığında basınç düşer, eriyen magma yukarı çıkar ve okyanus ortası sırtlarını oluşturur.",
+            "surprising_fact": "Dünyadaki volkanik faaliyetlerin büyük kısmı gözümüzden uzakta, okyanusların dibinde gerçekleşir. Levhalar birbirinden ayrıldıkça basınç düşer ve yükselen magma okyanus tabanında dev volkanik sırtlar inşa eder."
+          }
+        },
+        {
+          "id": 3,
+          "variants": {
+            "standard": "Okyanus ortası sırtları genellikle derin suların altında kalsa da bazı bölgelerde su yüzüne kadar yükselerek volkanik adalar oluşturur. Bunun en bilinen örneği Kuzey Atlantik'teki İzlanda adasıdır. İzlanda, Kuzey Amerika ve Avrasya levhalarının tam ayrılma çizgisi üzerinde yer aldığı için adada hem aktif volkanlar hem de zengin jeotermal sıcak su kaynakları bir arada bulunur.",
+            "short_summary": "Okyanus ortası sırtlarının su yüzüne çıktığı en belirgin örnek İzlanda'dır; iki levhanın ayrılma sınırında yer aldığı için aktif volkanlara sahiptir.",
+            "question": "Okyanus ortası sırtlarının deniz seviyesinin üzerine çıktığı yerleri karada görebilir miyiz? Evet, Kuzey Amerika ve Avrasya levhalarının ayrılma çizgisindeki İzlanda adası, okyanus sırtının su yüzüne çıkmasıyla oluşmuş aktif volkanik bir adadır.",
+            "surprising_fact": "İzlanda kelimenin tam anlamıyla iki kıta levhasının tam ortasında ikiye ayrılan bir volkanik adadır. Okyanus ortası sırtının su yüzüne çıktığı bu adada aktif volkanlar ve sıcak su kaynakları günlük yaşamın parçasıdır."
+          }
+        },
+        {
+          "id": 4,
+          "variants": {
+            "standard": "Bir diğer yaygın volkan oluşum alanı ise iki tektonik levhanın çarpıştığı dalma-batma zonlarıdır. Yoğun olan okyanus levhası daha hafif kıta levhasının altına doğru daldığında beraberinde su ve mineraller taşır. Derine inen levhadan açığa çıkan su, üstteki sıcak kayaçların erime noktasını düşürür ve Pasifik Ateş Çemberi boyunca dizilen volkanik yayları meydana getirir.",
+            "short_summary": "Dalma-batma zonlarında derine inen okyanus levhasının taşıdığı su kayaçların erimesini kolaylaştırır ve Pasifik Ateş Çemberi gibi volkanik yaylar oluşturur.",
+            "question": "Okyanus tabanıyla birlikte yer altına sürüklenen deniz suyu volkan oluşumunu nasıl tetikler? Derine inen levhadan çıkan su üstteki sıcak kayaçların erime noktasını düşürür ve Pasifik Ateş Çemberi boyunca uzanan volkanları oluşturur.",
+            "surprising_fact": "Dünyadaki aktif volkanların yaklaşık yüzde yetmiş beşini barındıran Pasifik Ateş Çemberi'nin arkasındaki gizli tetikleyici sudur. Derine batan levhanın taşıdığı su, yer altındaki taşların daha düşük sıcaklıkta erimesini sağlar."
+          }
+        },
+        {
+          "id": 5,
+          "variants": {
+            "standard": "Tüm volkanlar levha sınırlarında yer almaz; bazıları levhaların tam ortasında, sıcak nokta adı verilen sabit magma sütunları üzerinde oluşur. Yerin çok derinlerinden yükselen bu sabit ısı kaynağı yerinde kalırken üzerindeki tektonik levha milyonlarca yıl boyunca yavaşça hareket eder. Bu hareket sonucunda okyanus ortasında birbiri ardına dizilen volkanik ada zincirleri ortaya çıkar.",
+            "short_summary": "Levha sınırlarından uzaktaki sabit sıcak noktalar üzerinde tektonik levhanın hareket etmesiyle birbiri ardına volkanik ada zincirleri oluşur.",
+            "question": "Levha sınırlarından binlerce kilometre uzakta, okyanusun tam ortasında nasıl sıralı volkanik adalar oluşur? Sabit bir sıcak nokta üzerinde üstteki levha zamanla hareket ettikçe magma yeni noktaları deler ve bir volkanik ada zinciri oluşturur.",
+            "surprising_fact": "Hawaii takımadaları, dev bir taşıma bandının üzerindeki izler gibi oluşmuştur. Yerin derinindeki sıcak nokta sabit kalırken üzerindeki levha milyonlarca yıl boyunca kaydığı için adalar arka arkaya sıralanmıştır."
+          }
+        },
+        {
+          "id": 6,
+          "variants": {
+            "standard": "Volkanların püskürme biçimi ve şekli magmanın kimyasal bileşimine bağlıdır. Silika oranı düşük, akışkan magma gazların kolayca kaçmasına izin verir ve geniş, yayvan yamaçlı kalkan volkanları oluşturur. Buna karşılık silika oranı yüksek yoğun magma gazı içinde hapsederek basıncı artırır; ani patlamalarla lav ve kül katmanlarının biriktiği dik konili tabakalı volkanları meydana getirir.",
+            "short_summary": "Akışkan magma yayvan kalkan volkanları oluştururken, silika oranı yüksek yoğun magma gazı hapsederek patlamalı ve dik yamaçlı tabakalı volkanlar meydana getirir.",
+            "question": "Bazı volkanlar sakin lav nehirleri akıtırken bazıları neden şiddetli patlamalarla kül püskürtür? Silika oranı yüksek yoğun magma gazı içinde hapsedip basıncı biriktirir ve ani patlamalarla dik konili tabakalı volkanları oluşturur.",
+            "surprising_fact": "Bir volkanın patlayıcı olup olmadığını içindeki magmanın yapışkanlığı belirler. Silika oranı yüksek yoğun magma gaz kabarcıklarını hapsederek adeta çalkalanmış bir gazoz şişesi gibi şiddetli patlamalara ve Japonya'daki Fuji Dağı gibi dik konili volkanlara yol açar."
+          }
+        }
+      ]
+    }
+  ]
 }

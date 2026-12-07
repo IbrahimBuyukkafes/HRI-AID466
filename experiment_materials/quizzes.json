@@ -1,0 +1,226 @@
+{
+  "bees": [
+    {
+      "id": 1,
+      "question": "Bal arıları keşfettikleri besin kaynaklarının yerini kovandaki diğer arılara nasıl bildirir?",
+      "options": [
+        "Özel dans hareketleri yaparak besinin yönünü ve uzaklığını aktarırlar",
+        "Kovan girişinde yüksek sesli vızıltı çıkararak",
+        "Güneş ışığını kanatlarıyla yansıtarak",
+        "Kovan duvarına balmumuyla işaret bırakarak"
+      ],
+      "correct_index": 0
+    },
+    {
+      "id": 2,
+      "question": "Besin kaynağı kovana elli metreden daha yakınsa bal arıları hangi dans türünü uygular?",
+      "options": [
+        "Sallanma dansı",
+        "Zikzak dansı",
+        "Daire dansı",
+        "Titreşim dansı"
+      ],
+      "correct_index": 2
+    },
+    {
+      "id": 3,
+      "question": "Besin kaynağı elli metreden yakınsa diğer arılar hedefin tam yerini nasıl bulur?",
+      "options": [
+        "Dansın açısını derece olarak hesaplayarak",
+        "Kâşif arının üzerindeki çiçek kokusunu takip ederek",
+        "Kovan içindeki yerçekimi çizgisini izleyerek",
+        "Gözcü arının arkasından sıra halinde uçarak"
+      ],
+      "correct_index": 1
+    },
+    {
+      "id": 4,
+      "question": "Elli metreden uzak besinler için yapılan sallanma dansı hangi şekle benzer?",
+      "options": [
+        "Üçgen",
+        "Tam daire",
+        "Spiral",
+        "Sekiz rakamı"
+      ],
+      "correct_index": 3
+    },
+    {
+      "id": 5,
+      "question": "Sallanma dansında besin kaynağının kovana olan uzaklığını belirleyen gösterge nedir?",
+      "options": [
+        "Ortadaki düz yürüyüş sırasında arının karnını titreştirme süresi",
+        "Yarım daire dönüşlerinin genişliği",
+        "Arının kanat çırpma yüksekliği",
+        "Dansın kovanın hangi katında yapıldığı"
+      ],
+      "correct_index": 0
+    },
+    {
+      "id": 6,
+      "question": "Karanlık kovan içindeki dikey petekte tam yukarı doğru yapılan düz yürüyüş hangi yönü temsil eder?",
+      "options": [
+        "Kuzey yönünü",
+        "En yakın su kaynağını",
+        "Güneşin bulunduğu yönü",
+        "Rüzgârın estiği yönü"
+      ],
+      "correct_index": 2
+    },
+    {
+      "id": 7,
+      "question": "Dikey petek üzerindeki düz yürüyüşün dikey eksenle yaptığı açı dışarıda neye karşılık gelir?",
+      "options": [
+        "Kovan girişi ile yer arasındaki eğime",
+        "Güneş ile besin kaynağı arasındaki açıya",
+        "Rüzgâr hızı ile uçuş süresi arasındaki orana",
+        "Çiçeğin yerden yüksekliğine"
+      ],
+      "correct_index": 1
+    },
+    {
+      "id": 8,
+      "question": "Dansın hızı ve canlılığı diğer arılara besin kaynağı hakkında hangi bilgiyi verir?",
+      "options": [
+        "Besinin ne kadar şekerli ve kaliteli olduğunu",
+        "Çiçeklerin hangi renkte olduğunu",
+        "Bölgede yırtıcı böcek bulunup bulunmadığını",
+        "Havanın ne zaman kararacağını"
+      ],
+      "correct_index": 0
+    },
+    {
+      "id": 9,
+      "question": "Karanlık kovan içinde birbirini göremeyen arılar dans eden kâşif arıyı nasıl fark eder ve algılar?",
+      "options": [
+        "Kovan sıcaklığındaki ani artıştan",
+        "Dansçının yaydığı ışıktan",
+        "Kanat titreşimleriyle üretilen düşük frekanslı ses darbelerini antenleriyle algılayarak",
+        "Petek gözlerindeki balmumu titreşimini ısırarak"
+      ],
+      "correct_index": 2
+    },
+    {
+      "id": 10,
+      "question": "Koloni bölünüp yeni bir yuva ararken uygun yuva nasıl seçilir?",
+      "options": [
+        "En yaşlı işçi arının tek başına verdiği kararla",
+        "Rastgele seçilen ilk kovuğa gidilerek",
+        "Gözcü arıların aday yuvalar için dans etmesi ve en çok destek gören dansın işaret ettiği yuvanın ortak kararla seçilmesiyle",
+        "Kovan dışına bırakılan koku izlerinin sayılmasıyla"
+      ],
+      "correct_index": 2
+    }
+  ],
+  "volcanoes": [
+    {
+      "id": 1,
+      "question": "Yer altındaki erimiş kayaç kütlesi olan magma hangi katmanda oluşur?",
+      "options": [
+        "Üst manto tabakasında",
+        "İç çekirdekte",
+        "Atmosfer sınırında",
+        "Okyanus suyunun içinde"
+      ],
+      "correct_index": 0
+    },
+    {
+      "id": 2,
+      "question": "Yer altındaki magma çatlaklardan yükselip yeryüzüne ulaştığında ne olarak adlandırılır?",
+      "options": [
+        "Silika",
+        "Magma sütunu",
+        "Lav",
+        "Tektonik levha"
+      ],
+      "correct_index": 2
+    },
+    {
+      "id": 3,
+      "question": "Tektonik levhalar birbirinden uzaklaştığında basınç nasıl değişir ve genellikle nerede volkanik sıradağlar oluşur?",
+      "options": [
+        "Basınç artar ve kıta içlerinde oluşur",
+        "Basınç düşer ve okyanus tabanlarında okyanus ortası sırtları oluşur",
+        "Basınç değişmez ve sadece kutuplarda oluşur",
+        "Basınç yükselir ve yer altı mağaraları oluşur"
+      ],
+      "correct_index": 1
+    },
+    {
+      "id": 4,
+      "question": "Okyanus ortası sırtları olarak bilinen levha ayrılma sınırının su yüzüne çıktığı örnek ada hangisidir?",
+      "options": [
+        "Hawaii adası",
+        "Japonya adaları",
+        "İzlanda adası",
+        "Madagaskar adası"
+      ],
+      "correct_index": 2
+    },
+    {
+      "id": 5,
+      "question": "Dalma-batma zonlarında derine inen okyanus levhasının taşıdığı hangi madde üstteki kayaçların erimesini kolaylaştırır?",
+      "options": [
+        "Su",
+        "Demir",
+        "Kül",
+        "Karbondioksit"
+      ],
+      "correct_index": 0
+    },
+    {
+      "id": 6,
+      "question": "Dünyadaki aktif volkanların yaklaşık yüzde yetmiş beşini barındıran volkanik kuşak hangisidir?",
+      "options": [
+        "Atlas Okyanusu Sırtı",
+        "Akdeniz Deprem Kuşağı",
+        "Hint Okyanusu Havzası",
+        "Pasifik Ateş Çemberi"
+      ],
+      "correct_index": 3
+    },
+    {
+      "id": 7,
+      "question": "Levha sınırlarından uzakta, yerin derinlerinden yükselen sabit magma sütunlarına ne ad verilir?",
+      "options": [
+        "Dalma-batma zonu",
+        "Sıcak nokta",
+        "Kalkan volkan",
+        "Okyanus sırtı"
+      ],
+      "correct_index": 1
+    },
+    {
+      "id": 8,
+      "question": "Sabit bir sıcak nokta üzerinde üstteki tektonik levhanın zamanla hareket etmesiyle oluşan volkanik ada zinciri örneği hangisidir?",
+      "options": [
+        "Hawaii takımadaları",
+        "İzlanda adası",
+        "Kanarya adaları",
+        "Ege adaları"
+      ],
+      "correct_index": 0
+    },
+    {
+      "id": 9,
+      "question": "Bazı volkanik püskürmelerin şiddetli patlamalara dönüşmesine yol açan temel etken nedir?",
+      "options": [
+        "Magmanın çok akışkan ve gazsız olması",
+        "Volkanın okyanus tabanında yer alması",
+        "Silika oranı yüksek yoğun magmanın gazı hapsetmesi ve biriken basıncın aniden boşalması",
+        "Lavların çok geniş ve düz bir alana yayılması"
+      ],
+      "correct_index": 2
+    },
+    {
+      "id": 10,
+      "question": "Lav ve kül katmanlarının üst üste birikmesiyle oluşan dik yamaçlı koni biçimli volkanlara ne ad verilir ve en bilinen örneği hangisidir?",
+      "options": [
+        "Kalkan volkanlar — İzlanda",
+        "Sıcak nokta volkanları — Hawaii",
+        "Okyanus sırtı volkanları — Pasifik",
+        "Tabakalı volkanlar — Japonya'daki Fuji Dağı"
+      ],
+      "correct_index": 3
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scale_name": "User Engagement Scale - Short Form (UES-SF)",
+  "reference": "O'Brien, Cairns, & Hall (2018)",
+  "scale_range": [1, 5],
+  "scale_labels": {
+    "1": "Kesinlikle katılmıyorum",
+    "2": "Katılmıyorum",
+    "3": "Kararsızım",
+    "4": "Katılıyorum",
+    "5": "Kesinlikle katılıyorum"
+  },
+  "items": [
+    { "id": "FA1", "subscale": "focused_attention", "text": "Bu anlatımı dinlerken kendimi tamamen kaptırdım.", "reverse_scored": false },
+    { "id": "FA2", "subscale": "focused_attention", "text": "Bu anlatımı dinlerken zamanın nasıl geçtiğini anlamadım.", "reverse_scored": false },
+    { "id": "FA3", "subscale": "focused_attention", "text": "Anlatıma o kadar daldım ki etrafımda olup bitenleri fark etmedim.", "reverse_scored": false },
+    { "id": "PU1", "subscale": "perceived_usability", "text": "Bu anlatımı takip ederken kendimi bunalmış hissettim.", "reverse_scored": true },
+    { "id": "PU2", "subscale": "perceived_usability", "text": "Bu anlatım biçimini takip etmek kafa karıştırıcıydı.", "reverse_scored": true },
+    { "id": "PU3", "subscale": "perceived_usability", "text": "Bu robotla etkileşim kurmak yorucu ve zahmetliydi.", "reverse_scored": true },
+    { "id": "AE1", "subscale": "aesthetic_appeal", "text": "Robotun arayüzü ve sunumu görsel olarak çekiciydi.", "reverse_scored": false },
+    { "id": "AE2", "subscale": "aesthetic_appeal", "text": "Robotun arayüzü estetik açıdan hoşuma gitti.", "reverse_scored": false },
+    { "id": "AE3", "subscale": "aesthetic_appeal", "text": "Robotun sunumu duyularıma hitap etti.", "reverse_scored": false },
+    { "id": "RW1", "subscale": "reward", "text": "Bu anlatımı dinlemek benim için faydalı ve değerliydi.", "reverse_scored": false },
+    { "id": "RW2", "subscale": "reward", "text": "Bu anlatım deneyimim tatmin ediciydi.", "reverse_scored": false },
+    { "id": "RW3", "subscale": "reward", "text": "Bu anlatımdaki içerik ilgimi çekti.", "reverse_scored": false }
+  ]
+}

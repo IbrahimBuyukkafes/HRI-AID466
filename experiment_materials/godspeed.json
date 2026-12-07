@@ -1,0 +1,22 @@
+{
+  "scale_name": "Godspeed Questionnaire (Likeability & Perceived Intelligence)",
+  "reference": "Bartneck et al. (2009)",
+  "scale_range": [1, 5],
+  "instruction": "Lütfen az önce etkileşim kurduğunuz robotu aşağıdaki iki uçlu sıfat çiftlerine göre 1 ile 5 arasında değerlendiriniz.",
+  "subscales": {
+    "likeability": [
+      { "id": "LIK1", "left_anchor": "Hoşlanmadım", "right_anchor": "Hoşlandım" },
+      { "id": "LIK2", "left_anchor": "Soğuk / Mesafeli", "right_anchor": "Sıcak / Dost canlısı" },
+      { "id": "LIK3", "left_anchor": "Kaba", "right_anchor": "Nazik" },
+      { "id": "LIK4", "left_anchor": "İtici", "right_anchor": "Sevimli" },
+      { "id": "LIK5", "left_anchor": "Kötü", "right_anchor": "İyi" }
+    ],
+    "perceived_intelligence": [
+      { "id": "INT1", "left_anchor": "Yetersiz", "right_anchor": "Yeterli" },
+      { "id": "INT2", "left_anchor": "Bilgisiz", "right_anchor": "Bilgili" },
+      { "id": "INT3", "left_anchor": "Sorumsuz", "right_anchor": "Sorumlu" },
+      { "id": "INT4", "left_anchor": "Zeki değil", "right_anchor": "Zeki" },
+      { "id": "INT5", "left_anchor": "Mantıksız", "right_anchor": "Mantıklı" }
+    ]
+  }
+}

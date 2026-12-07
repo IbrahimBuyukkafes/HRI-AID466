@@ -1,0 +1,36 @@
+{
+  "demographics": [
+    { "id": "age", "type": "number", "question": "Yaşınız:" },
+    { "id": "gender", "type": "choice", "question": "Cinsiyetiniz:", "options": ["Kadın", "Erkek", "Belirtmek istemiyorum"] },
+    {
+      "id": "robot_experience",
+      "type": "likert",
+      "range": [1, 5],
+      "question": "Sosyal robotlar veya sanal sesli asistanlarla daha önceki deneyiminizi nasıl değerlendirirsiniz?",
+      "labels": { "1": "Hiç deneyimim yok", "5": "Çok deneyimliyim" }
+    }
+  ],
+  "topic_familiarity": [
+    {
+      "topic_id": "bees",
+      "question": "Bal arılarının dans ve iletişim yöntemleri hakkında ne kadar bilginiz var?",
+      "range": [1, 5],
+      "labels": { "1": "Hiç bilgim yok", "5": "Çok iyi biliyorum" },
+      "exclusion_threshold": 4
+    },
+    {
+      "topic_id": "volcanoes",
+      "question": "Volkanların oluşum mekanizmaları ve türleri hakkında ne kadar bilginiz var?",
+      "range": [1, 5],
+      "labels": { "1": "Hiç bilgim yok", "5": "Çok iyi biliyorum" },
+      "exclusion_threshold": 4
+    }
+  ],
+  "manipulation_check": {
+    "id": "mc_adaptation",
+    "timing": "after_each_block",
+    "range": [1, 7],
+    "question": "Robot, ne kadar dikkatli olduğuma bağlı olarak anlatım şeklini değiştirdi.",
+    "labels": { "1": "Kesinlikle katılmıyorum", "4": "Kararsızım", "7": "Kesinlikle katılıyorum" }
+  }
+}

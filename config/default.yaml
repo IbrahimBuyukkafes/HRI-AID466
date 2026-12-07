@@ -65,7 +65,7 @@ session:                   # scripts/run_session.py
   # Şimdilik tek konu var (bees); ikinci konu eklenince K2 onun id'si olacak.
   topics:
     K1: bees
-    K2: bees
+    K2: volcanoes
   # Dengeleme sıraları (proposal Sec. 5.4): [konu, koşul] x 2 blok
   sequences:
     1: [[K1, A], [K2, B]]
