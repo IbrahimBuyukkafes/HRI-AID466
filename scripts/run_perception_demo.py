@@ -1,7 +1,7 @@
 """Perception demo (step 10): camera -> 30 s calibration -> live engagement score.
 
 Shows on the camera image: the smoothed score, a score bar with the disengagement
-threshold (policy.disengaged_threshold, 0.4), the last 60 s of the score as a graph
+threshold (policy.threshold, 0.4), the last 60 s of the score as a graph
 with the threshold line, sub-scores, and timing (seconds since the last score
 update, processing time per frame). Nothing is recorded: no video, image or data
 is written anywhere. On exit the script checks that no new files appeared in data/.
@@ -9,7 +9,7 @@ is written anywhere. On exit the script checks that no new files appeared in dat
 Keys:  q = quit   c = recalibrate
 
 Run from the project root:
-    .venv\\Scripts\\python scripts\\run_perception_demo.py
+    conda activate hri  ->  python scripts/run_perception_demo.py
 """
 
 import math
@@ -82,14 +82,14 @@ def draw_graph(img, history, threshold, x, y, w, h):
 
 def main() -> None:
     cfg = yaml.safe_load((ROOT / "config" / "default.yaml").read_text(encoding="utf-8"))
-    threshold = cfg["policy"]["disengaged_threshold"]
+    threshold = cfg["policy"]["threshold"]
     data_dir = ROOT / "data"
     files_before = list_files(data_dir)
 
     fx = FeatureExtractor.from_config(cfg)
     win = SecondWindow.from_config(cfg)
     throttle = FrameThrottle(cfg["perception"]["process_fps"])
-    cal = Calibrator.from_config(cfg, extractor=fx)
+    cal = Calibrator.from_config(cfg, extractor=fx, window=win)
     scorer: EngagementScorer | None = None
     history: deque = deque(maxlen=GRAPH_SEC)
     last_update = None

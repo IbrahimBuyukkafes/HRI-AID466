@@ -3,7 +3,7 @@
 Phase 1: sit normally and look at the screen until the bar is full.
 Phase 2: the score (smoothed over 8 s) and the sub-scores are shown and printed.
 Press q to quit. Run from the project root:
-    .venv\\Scripts\\python scripts\\test_engagement.py
+    conda activate hri  ->  python scripts/test_engagement.py
 What to check is listed in x.txt.
 """
 
@@ -40,11 +40,11 @@ def put(img, text, x, y, color=WHITE, scale=0.65):
 
 def main() -> None:
     cfg = yaml.safe_load((ROOT / "config" / "default.yaml").read_text(encoding="utf-8"))
-    threshold = cfg["policy"]["disengaged_threshold"]
+    threshold = cfg["policy"]["threshold"]
     fx = FeatureExtractor.from_config(cfg)
     win = SecondWindow.from_config(cfg)
     throttle = FrameThrottle(cfg["perception"]["process_fps"])
-    cal = Calibrator.from_config(cfg, extractor=fx)
+    cal = Calibrator.from_config(cfg, extractor=fx, window=win)
     scorer: EngagementScorer | None = None
 
     with Camera.from_config(cfg) as cam, FaceLandmarks() as fl:

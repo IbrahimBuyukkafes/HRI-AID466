@@ -2,7 +2,7 @@ r"""Generate all narration audio from content/topics.json into assets/audio/.
 
 Needs an internet connection (Edge-TTS). The "question" variants also need ffmpeg
 (pydub joins question + pause + answer). Existing files are OVERWRITTEN.
-Run from the project root:  .venv\Scripts\python scripts\generate_audio.py
+Run from the project root (conda activate hri):  python scripts/generate_audio.py
 """
 
 import sys

@@ -9,6 +9,7 @@ camera:
 perception:
   process_fps: 15          # her kareyi değil, saniyede 15 kare işle
   calibration_sec: 30
+  min_valid_ratio: 0.5       # kalibrasyonda geçerli saniye oranı bunun altındaysa "yetersiz" (deneyciye uyarı)
   reference_sec: 5           # kalibrasyonun ilk 5 sn'si: düz bakış yaw/pitch/iris oranı ölçülür, sonra 25 sn μ/σ
   # Kalibrasyonda σ bunun altındaysa bu değer kullanılır. Tek bir 0.001 sınırı yetmez:
   # ekrana hep bakıp göz kırpmayan birinde σ≈0 olur ve küçük bir değişim bile z=300 verir.
@@ -26,7 +27,10 @@ perception:
   sigmoid_shift: 1.0         # alt skor = 1 - sigmoid(z - shift); büyütünce baseline civarı daha az cezalanır
 
 thresholds:
-  ear_closed: 0.20         # bunun altı = göz kapalı
+  ear_mode: personal       # personal: göz kapalı eşiği = kalibrasyonda (ilk 5 sn) ölçülen kişisel EAR x ear_ratio
+                           # fixed: aşağıdaki sabit ear_closed (eski davranış, geri dönüş seçeneği)
+  ear_ratio: 0.70          # personal modda kişisel açık-göz EAR'ının bu oranının altı = kapalı
+  ear_closed: 0.20         # fixed modda (ve kalibrasyondan önce / EAR ölçülemezse) bunun altı = göz kapalı
   mar_yawn: 0.45           # bunun üstü ~1 sn = esneme (testte gerçek esneme 0.5-0.6 çıktı; 0.60 yakalamıyordu)
   yawn_min_sec: 1.0        # MAR eşiğin üstünde bu kadar kalırsa yawn = 1
   min_face_ratio: 0.5      # 1 sn'lik pencerede yüz oranı bunun altındaysa saniye geçersiz (NaN)
@@ -44,8 +48,44 @@ weights:
   fidget: 0.10
   au: 0.05
 
-policy:                    # proposal Sec. 5.2
-  disengaged_threshold: 0.40   # düzleştirilmiş skor bunun altındaysa...
-  disengaged_sec: 8            # ...bu kadar saniye kalırsa = ilgisiz
-  cooldown_sec: 20             # bir adaptasyondan sonra yeni adaptasyon yok
-  strategies: [summary, question, surprising_fact]   # sırayla, aynısı arka arkaya yok
+policy:                    # proposal Sec. 5.2 / 5.4 (src/adaptation/policy.py)
+  threshold: 0.40              # düzleştirilmiş skor bunun altındaysa...
+  low_duration_s: 8            # ...bu kadar saniye (NaN saniyeler sayılmaz) kalırsa = ilgisiz
+  cooldown_s: 20               # B: bir uyarlamadan sonra bu kadar saniye yeni uyarlama yok
+  tick_s: 1.0                  # bir algı penceresinin süresi; her YENİ düşük pencere low_run_s'e bu kadar ekler
+  default_strategy: standard   # A'da her bölüm, B/C'de uyarlama olmayan bölümler (adlar content/topics.json'dan)
+  alt_strategies: [short_summary, question, surprising_fact]   # sırayla döner, aynısı arka arkaya gelmez
+  random_switches: 2           # C: blok başında rastgele seçilen bu kadar bölüm sınırında alternatif
+  random_seed: null            # C'nin rastgele seçimi için (null = her seferinde farklı)
+
+session:                   # scripts/run_session.py
+  content: content/topics.json   # --content ile değiştirilebilir (test: content/topics_test.json)
+  # Konu anahtarı -> içerik dosyasındaki konu id'si. İçerik dosyasında "topic_keys" varsa
+  # (topics_test.json gibi) o kullanılır.
+  # Şimdilik tek konu var (bees); ikinci konu eklenince K2 onun id'si olacak.
+  topics:
+    K1: bees
+    K2: bees
+  # Dengeleme sıraları (proposal Sec. 5.4): [konu, koşul] x 2 blok
+  sequences:
+    1: [[K1, A], [K2, B]]
+    2: [[K1, B], [K2, A]]
+    3: [[K2, A], [K1, B]]
+    4: [[K2, B], [K1, A]]
+  intro_audio: introduction.mp3   # assets/audio altında; kalibrasyon sırasında çalar
+  tick_timeout_s: 1.3          # bu kadar sürede yeni algı penceresi gelmezse bayat tick (fresh=0) yazılır
+  data_dir: data               # <ID>_ticks.csv ve <ID>_events.csv buraya
+  static_image: assets/robot_static.png   # --static: robot yüzü bir kez buraya çizilir
+  fullscreen: false
+  mock:                        # --mock: kamera yok, skor klavyeden
+    calibration_s: 5           # kısa kalibrasyon
+    low_score: 0.2             # ↓ basılıyken
+    high_score: 0.8            # bırakınca
+
+check:                     # scripts/check_session_log.py
+  tick_mean_min_s: 0.95        # tick aralığı ortalaması bu aralıkta olmalı
+  tick_mean_max_s: 1.05
+  tick_max_s: 1.5              # en uzun tick aralığı
+  segment_gap_max_s: 0.3       # segment_end -> segment_start gecikmesi
+  fresh_min_ratio: 0.95        # blok içinde yeni pencereli (fresh=1) tick oranı en az
+  max_stale_run: 1             # blok içinde art arda bayat tick en fazla

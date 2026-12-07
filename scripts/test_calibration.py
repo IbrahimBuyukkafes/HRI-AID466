@@ -1,7 +1,7 @@
 """Step 8 test: calibrate for perception.calibration_sec (30 s), then print mu and sigma.
 
 Sit normally and look at the screen until the progress bar is full. Press q to quit early.
-Run from the project root:  .venv\\Scripts\\python scripts\\test_calibration.py
+Run from the project root (conda activate hri):  python scripts/test_calibration.py
 What to check is listed in x.txt.
 """
 
@@ -41,7 +41,7 @@ def main() -> None:
     fx = FeatureExtractor.from_config(cfg)
     win = SecondWindow.from_config(cfg)
     throttle = FrameThrottle(cfg["perception"]["process_fps"])
-    cal = Calibrator.from_config(cfg, extractor=fx)
+    cal = Calibrator.from_config(cfg, extractor=fx, window=win)
 
     with Camera.from_config(cfg) as cam, FaceLandmarks() as fl:
         last_id = 0

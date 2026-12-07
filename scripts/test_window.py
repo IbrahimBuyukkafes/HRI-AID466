@@ -1,7 +1,7 @@
 """Step 7 test: print one summary row per second (frames processed at perception.process_fps).
 
 The camera image is shown with the last row on it. Press q to quit.
-Run from the project root:  .venv\\Scripts\\python scripts\\test_window.py
+Run from the project root (conda activate hri):  python scripts/test_window.py
 What to check is listed in x.txt.
 """
 

@@ -28,16 +28,18 @@ package.
 | `src/robot/narration.py` | Topics, segments and audio file names |
 | `src/robot/controller.py` | `RobotController`: the interface used by the adaptation logic |
 | `content/topics.json` | Narration texts (all strategy variants) |
+| `content/topics_test.json` | 6-segment test topic reusing the bees audio (segment field `"audio": "bees_1"`) |
 | `assets/audio/` | Pre-generated audio: `<topic>_<segment>_<strategy>.mp3` |
 | `scripts/run_robot_demo.py` | Standalone keyboard demo |
 | `scripts/generate_audio.py` | Regenerates all audio from `content/topics.json` |
 
 ## Running
 
-Set up the project `.venv` as described in the main `README.md`, then from the project root:
+Set up the conda environment `hri` as described in the main `README.md`, then from the project root:
 
-```bash
-.venv\Scripts\python scripts\run_robot_demo.py
+```
+conda activate hri
+python scripts/run_robot_demo.py
 ```
 
 Playback does not need ffmpeg: the audio is decoded with pygame.
@@ -59,8 +61,9 @@ Playback does not need ffmpeg: the audio is decoded with pygame.
 
 After editing `content/topics.json`:
 
-```bash
-.venv\Scripts\python scripts\generate_audio.py
+```
+conda activate hri
+python scripts/generate_audio.py
 ```
 
 This needs an internet connection (Edge-TTS) and, for the `question` variants,
@@ -71,8 +74,11 @@ This needs an internet connection (Edge-TTS) and, for the `question` variants,
 
 `RobotController` (import with `from src.robot import RobotController`):
 
+- `RobotController(screen, content_path=None)`: another narration file (default `content/topics.json`)
 - `select_topic(topic_id)`, `preload_audio()`
 - `play_segment(strategy)`, `next_segment()`
+- `play_audio_file(filename)`: plays a non-segment file such as `introduction.mp3` with lip sync
+- `pause()`, `unpause()`: do not call `update()` while paused (the mixer reports "not busy")
 - `is_speaking()`, `is_segment_completed()`, `is_finished()`
 - `get_status()`, `update(dt)`, `draw()`, `stop()`, `reset()`
 
@@ -84,8 +90,8 @@ is completed, it reads the engagement score and calls `next_segment()` followed 
 
 - Sample content only: one topic (`bees`) with two segments. The study needs two
   topics with 6–8 segments each.
-- `assets/audio/introduction.mp3` exists but is not referenced in `topics.json`
-  (intended for the 30 s calibration/introduction).
+- `assets/audio/introduction.mp3` is not in `topics.json`; `scripts/run_session.py`
+  plays it during the 30 s calibration (config `session.intro_audio`).
 
 ## Developer
 

@@ -1,17 +1,19 @@
+import pygame
+
 from .avatar import RobotAvatar
 from .lip_sync import LipSync
-from .narration import NarrationManager
+from .narration import NarrationManager, audio_filename
 from .tts_engine import TTSEngine
 
 
 class RobotController:
 
-    def __init__(self, screen):
+    def __init__(self, screen, content_path=None):
 
         self.avatar = RobotAvatar(screen)
         self.tts = TTSEngine()
         self.lip_sync = LipSync()
-        self.narration = NarrationManager()
+        self.narration = NarrationManager(content_path)
 
         self.current_strategy = "standard"
         self.current_mouth = 0.0
@@ -40,11 +42,12 @@ class RobotController:
 
                 for strategy in segment["variants"]:
 
-                    filename = (
-                        f"{topic['id']}_"
-                        f"{segment['id']}_"
-                        f"{strategy}.mp3"
+                    filename = audio_filename(
+                        topic, segment, strategy
                     )
+
+                    if filename in self.audio_cache:
+                        continue
 
                     audio_path = (
                         self.tts.audio_dir / filename
@@ -102,6 +105,35 @@ class RobotController:
         )
 
         return True
+
+    def play_audio_file(self, filename):
+        """Play an audio file that is not a topic segment (e.g. introduction.mp3
+        during calibration), with lip sync. Returns False if already speaking."""
+
+        if self.is_speaking():
+            return False
+
+        lip = LipSync()
+        lip.load_audio(self.tts.audio_dir / filename)
+        self.lip_sync = lip
+
+        self.tts.play(filename)
+
+        self.current_mouth = 0.0
+        self.segment_completed = False
+        self._was_speaking = True
+
+        return True
+
+    def pause(self):
+        """Pause the audio (resume with unpause). Do not call update() while paused:
+        the mixer reports 'not busy' when paused, which would end the segment."""
+
+        pygame.mixer.music.pause()
+
+    def unpause(self):
+
+        pygame.mixer.music.unpause()
 
     def next_segment(self, interrupt=False):
         """Go to the next segment; after the last one, mark the topic finished.

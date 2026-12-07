@@ -2,7 +2,9 @@
 
 Fields per second (proposal Sec. 5.2):
   gaze_on_screen  fraction of face frames where the person looks at the screen
-  perclos         fraction of face frames with EAR below thresholds.ear_closed
+  perclos         fraction of face frames with EAR below the eye-closed threshold: fixed
+                  thresholds.ear_closed until calibration sets a personal one
+                  (set_ear_threshold, thresholds.ear_mode = personal)
   yawn            1 if MAR has stayed above thresholds.mar_yawn for >= yawn_min_sec, else 0
   yawn_sec        how long MAR has been above the threshold (continuous counter, seconds)
   head_dev        mean of sqrt((yaw-yaw0)^2 + (pitch-pitch0)^2) in degrees, relative to the
@@ -10,7 +12,7 @@ Fields per second (proposal Sec. 5.2):
   fidget          mean fidget value
   au_<name>       mean of each selected blendshape
   face_ratio      fraction of frames in which a face was found
-  mean_yaw/pitch/gaze_ratio  raw means, used by calibration to find the reference
+  mean_yaw/pitch/gaze_ratio/ear  raw means, used by calibration to find the reference
 
 Fractions and means are over frames with a face; face_ratio is over all frames.
 If face_ratio < min_face_ratio the second is invalid: every signal is NaN.
@@ -44,6 +46,7 @@ class SecondSummary:
     mean_yaw: float = NAN
     mean_pitch: float = NAN
     mean_gaze_ratio: float = NAN
+    mean_ear: float = NAN
 
     def to_row(self) -> dict[str, float]:
         """Flat dict, e.g. for a CSV row: au values become au_<name> columns."""
@@ -54,7 +57,7 @@ class SecondSummary:
             "yawn": self.yawn, "yawn_sec": self.yawn_sec,
             "head_dev": self.head_dev, "fidget": self.fidget,
             "mean_yaw": self.mean_yaw, "mean_pitch": self.mean_pitch,
-            "mean_gaze_ratio": self.mean_gaze_ratio,
+            "mean_gaze_ratio": self.mean_gaze_ratio, "mean_ear": self.mean_ear,
         }
         row.update({f"au_{k}": v for k, v in self.au.items()})
         return row
@@ -75,7 +78,8 @@ class SecondWindow:
 
     def __init__(self, thresholds: dict | None = None, window_ms: int = 1000):
         t = thresholds or {}
-        self.ear_closed = t.get("ear_closed", 0.20)
+        self.ear_closed_fixed = t.get("ear_closed", 0.20)
+        self.ear_closed = self.ear_closed_fixed
         self.mar_yawn = t.get("mar_yawn", 0.60)
         self.yawn_min_sec = t.get("yawn_min_sec", 1.0)
         self.min_face_ratio = t.get("min_face_ratio", 0.5)
@@ -89,6 +93,10 @@ class SecondWindow:
     @classmethod
     def from_config(cls, cfg: dict) -> "SecondWindow":
         return cls(cfg.get("thresholds"))
+
+    def set_ear_threshold(self, value: float | None) -> None:
+        """Personal eye-closed threshold from calibration; None = back to the fixed one."""
+        self.ear_closed = self.ear_closed_fixed if value is None else float(value)
 
     def add(self, f: FrameFeatures) -> list[SecondSummary]:
         out: list[SecondSummary] = []
@@ -152,6 +160,7 @@ class SecondWindow:
             mean_yaw=_mean([f.yaw for f in posed]),
             mean_pitch=_mean([f.pitch for f in posed]),
             mean_gaze_ratio=_mean([f.gaze_ratio for f in faces if f.gaze_ratio is not None]),
+            mean_ear=_mean([f.ear for f in faces if f.ear is not None]),
         )
 
 

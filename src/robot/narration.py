@@ -1,6 +1,15 @@
 import json
+from pathlib import Path
 
 from .settings import CONTENT_PATH, QUESTION_PAUSE_MS
+
+
+def audio_filename(topic, segment, strategy):
+    """<topic>_<segment>_<strategy>.mp3, or <audio>_<strategy>.mp3 if the segment has
+    an "audio" field (lets test content reuse existing files, e.g. "audio": "bees_1")."""
+
+    base = segment.get("audio", f"{topic['id']}_{segment['id']}")
+    return f"{base}_{strategy}.mp3"
 
 
 class NarrationManager:
@@ -12,9 +21,9 @@ class NarrationManager:
         "surprising_fact"
     ]
 
-    def __init__(self):
+    def __init__(self, content_path=None):
 
-        self.content_path = CONTENT_PATH
+        self.content_path = Path(content_path) if content_path else CONTENT_PATH
 
         with open(
             self.content_path,
@@ -65,16 +74,12 @@ class NarrationManager:
         self, strategy="standard"
     ):
 
-        topic_id = self.current_topic["id"]
-
-        segment_id = self.current_topic[
+        segment = self.current_topic[
             "segments"
-        ][self.current_segment]["id"]
+        ][self.current_segment]
 
-        return (
-            f"{topic_id}_"
-            f"{segment_id}_"
-            f"{strategy}.mp3"
+        return audio_filename(
+            self.current_topic, segment, strategy
         )
 
     def next_segment(self):
@@ -103,10 +108,8 @@ class NarrationManager:
                     segment["variants"].items()
                 ):
 
-                    filename = (
-                        f"{topic['id']}_"
-                        f"{segment['id']}_"
-                        f"{strategy}.mp3"
+                    filename = audio_filename(
+                        topic, segment, strategy
                     )
 
                     print(f"Generating: {filename}")

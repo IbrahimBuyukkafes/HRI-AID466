@@ -1,7 +1,7 @@
 """Step 5 test: draw the 478 face landmarks on the live camera image. Press q to quit.
 
 Face points are green, iris points red. They should sit on the face, eyes and irises.
-Run from the project root:  .venv/Scripts/python scripts/test_landmarks.py
+Run from the project root (conda activate hri):  python scripts/test_landmarks.py
 """
 
 import sys

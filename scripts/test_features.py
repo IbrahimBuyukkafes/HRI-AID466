@@ -1,6 +1,6 @@
 """Step 6 test: show the per-frame signals live on the camera image. Press q to quit.
 
-Run from the project root:  .venv\\Scripts\\python scripts\\test_features.py
+Run from the project root (conda activate hri):  python scripts/test_features.py
 What to check is listed in x.txt.
 """
 

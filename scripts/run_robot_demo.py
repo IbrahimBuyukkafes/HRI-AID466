@@ -1,6 +1,6 @@
 r"""Robot demo: the virtual robot on its own, controlled from the keyboard.
 
-Run from the project root:  .venv\Scripts\python scripts\run_robot_demo.py
+Run from the project root (conda activate hri):  python scripts/run_robot_demo.py
 Keys: SPACE play, 1-4 strategy, N next segment, A automatic, S stop, R reset,
       D debug text, ESC exit.  (Originally robot_module/main.py by Emre Elmas.)
 """
