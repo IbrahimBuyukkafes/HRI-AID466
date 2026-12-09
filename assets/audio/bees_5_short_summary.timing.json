@@ -1,0 +1,91 @@
+{
+ "audio": "bees_5_short_summary.mp3",
+ "duration_ms": 9888.0,
+ "words": [
+  {
+   "word": "Dansın",
+   "start_ms": 100.0,
+   "dur_ms": 800.0
+  },
+  {
+   "word": "canlılığı",
+   "start_ms": 900.0,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "besinin",
+   "start_ms": 1387.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "kalitesini",
+   "start_ms": 1750.0,
+   "dur_ms": 637.5
+  },
+  {
+   "word": "gösterir",
+   "start_ms": 2387.5,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "kanat",
+   "start_ms": 3137.5,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "titreşimleriyle",
+   "start_ms": 3512.5,
+   "dur_ms": 775.0
+  },
+  {
+   "word": "üretilen",
+   "start_ms": 4287.5,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "ses",
+   "start_ms": 4850.0,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "darbeleri",
+   "start_ms": 5100.0,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "karanlıkta",
+   "start_ms": 5600.0,
+   "dur_ms": 600.0
+  },
+  {
+   "word": "diğer",
+   "start_ms": 6212.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "arıların",
+   "start_ms": 6512.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "dansı",
+   "start_ms": 6925.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "algılamasına",
+   "start_ms": 7312.5,
+   "dur_ms": 712.5
+  },
+  {
+   "word": "yardım",
+   "start_ms": 8025.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "eder",
+   "start_ms": 8412.5,
+   "dur_ms": 325.0
+  }
+ ]
+}

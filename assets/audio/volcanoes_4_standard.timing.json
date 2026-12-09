@@ -1,0 +1,261 @@
+{
+ "audio": "volcanoes_4_standard.mp3",
+ "duration_ms": 25200.0,
+ "words": [
+  {
+   "word": "Bir",
+   "start_ms": 100.0,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "diğer",
+   "start_ms": 625.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "yaygın",
+   "start_ms": 950.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "volkan",
+   "start_ms": 1337.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "oluşum",
+   "start_ms": 1737.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "alanı",
+   "start_ms": 2100.0,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "ise",
+   "start_ms": 2387.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "iki",
+   "start_ms": 2975.0,
+   "dur_ms": 187.5
+  },
+  {
+   "word": "tektonik",
+   "start_ms": 3162.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "levhanın",
+   "start_ms": 3625.0,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "çarpıştığı",
+   "start_ms": 4075.0,
+   "dur_ms": 600.0
+  },
+  {
+   "word": "dalma-batma",
+   "start_ms": 4675.0,
+   "dur_ms": 662.5
+  },
+  {
+   "word": "zonlarıdır",
+   "start_ms": 5337.5,
+   "dur_ms": 625.0
+  },
+  {
+   "word": "Yoğun",
+   "start_ms": 7150.0,
+   "dur_ms": 512.5
+  },
+  {
+   "word": "olan",
+   "start_ms": 7662.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "okyanus",
+   "start_ms": 7975.0,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "levhası",
+   "start_ms": 8437.5,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "daha",
+   "start_ms": 8875.0,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "hafif",
+   "start_ms": 9125.0,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "kıta",
+   "start_ms": 9475.0,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "levhasının",
+   "start_ms": 9712.5,
+   "dur_ms": 550.0
+  },
+  {
+   "word": "altına",
+   "start_ms": 10262.5,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "doğru",
+   "start_ms": 10650.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "daldığında",
+   "start_ms": 10962.5,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "beraberinde",
+   "start_ms": 11487.5,
+   "dur_ms": 662.5
+  },
+  {
+   "word": "su",
+   "start_ms": 12150.0,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "ve",
+   "start_ms": 12362.5,
+   "dur_ms": 125.0
+  },
+  {
+   "word": "mineraller",
+   "start_ms": 12487.5,
+   "dur_ms": 587.5
+  },
+  {
+   "word": "taşır",
+   "start_ms": 13075.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "Derine",
+   "start_ms": 14662.5,
+   "dur_ms": 712.5
+  },
+  {
+   "word": "inen",
+   "start_ms": 15375.0,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "levhadan",
+   "start_ms": 15712.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "açığa",
+   "start_ms": 16162.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "çıkan",
+   "start_ms": 16462.5,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "su",
+   "start_ms": 16850.0,
+   "dur_ms": 275.0
+  },
+  {
+   "word": "üstteki",
+   "start_ms": 17350.0,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "sıcak",
+   "start_ms": 17750.0,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "kayaçların",
+   "start_ms": 18125.0,
+   "dur_ms": 612.5
+  },
+  {
+   "word": "erime",
+   "start_ms": 18737.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "noktasını",
+   "start_ms": 19037.5,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "düşürür",
+   "start_ms": 19600.0,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "ve",
+   "start_ms": 20075.0,
+   "dur_ms": 125.0
+  },
+  {
+   "word": "Pasifik",
+   "start_ms": 20212.5,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "Ateş",
+   "start_ms": 20687.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "Çemberi",
+   "start_ms": 20987.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "boyunca",
+   "start_ms": 21437.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "dizilen",
+   "start_ms": 21850.0,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "volkanik",
+   "start_ms": 22325.0,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "yayları",
+   "start_ms": 22787.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "meydana",
+   "start_ms": 23200.0,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "getirir",
+   "start_ms": 23575.0,
+   "dur_ms": 462.5
+  }
+ ]
+}

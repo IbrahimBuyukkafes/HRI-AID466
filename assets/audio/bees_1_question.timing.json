@@ -1,0 +1,156 @@
+{
+ "audio": "bees_1_question.mp3",
+ "duration_ms": 18336.0,
+ "words": [
+  {
+   "word": "Sizce",
+   "start_ms": 100.0,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "bir",
+   "start_ms": 575.0,
+   "dur_ms": 200.0
+  },
+  {
+   "word": "bal",
+   "start_ms": 775.0,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "arısı",
+   "start_ms": 987.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "kilometrelerce",
+   "start_ms": 1287.5,
+   "dur_ms": 837.5
+  },
+  {
+   "word": "uzaktaki",
+   "start_ms": 2125.0,
+   "dur_ms": 600.0
+  },
+  {
+   "word": "çiçek",
+   "start_ms": 2725.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "tarlasının",
+   "start_ms": 3087.5,
+   "dur_ms": 587.5
+  },
+  {
+   "word": "yerini",
+   "start_ms": 3675.0,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "arkadaşlarına",
+   "start_ms": 4012.5,
+   "dur_ms": 787.5
+  },
+  {
+   "word": "nasıl",
+   "start_ms": 4800.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "tarif",
+   "start_ms": 5175.0,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "eder",
+   "start_ms": 5525.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "Kâşif",
+   "start_ms": 10084.0,
+   "dur_ms": 637.5
+  },
+  {
+   "word": "arılar",
+   "start_ms": 10721.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "kovanda",
+   "start_ms": 11334.0,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "özel",
+   "start_ms": 11821.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "dans",
+   "start_ms": 12184.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "hareketleri",
+   "start_ms": 12496.5,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "yaparak",
+   "start_ms": 13034.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "besin",
+   "start_ms": 13434.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "kaynağının",
+   "start_ms": 13746.5,
+   "dur_ms": 625.0
+  },
+  {
+   "word": "hem",
+   "start_ms": 14384.0,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "yönünü",
+   "start_ms": 14634.0,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "hem",
+   "start_ms": 14996.5,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "de",
+   "start_ms": 15284.0,
+   "dur_ms": 75.0
+  },
+  {
+   "word": "uzaklığını",
+   "start_ms": 15359.0,
+   "dur_ms": 575.0
+  },
+  {
+   "word": "diğer",
+   "start_ms": 15934.0,
+   "dur_ms": 275.0
+  },
+  {
+   "word": "arılara",
+   "start_ms": 16209.0,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "bildirir",
+   "start_ms": 16584.0,
+   "dur_ms": 512.5
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "audio": "volcanoes_5_short_summary.mp3",
+ "duration_ms": 9288.0,
+ "words": [
+  {
+   "word": "Levha",
+   "start_ms": 100.0,
+   "dur_ms": 612.5
+  },
+  {
+   "word": "sınırlarından",
+   "start_ms": 737.5,
+   "dur_ms": 725.0
+  },
+  {
+   "word": "uzaktaki",
+   "start_ms": 1475.0,
+   "dur_ms": 550.0
+  },
+  {
+   "word": "sabit",
+   "start_ms": 2025.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "sıcak",
+   "start_ms": 2412.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "noktalar",
+   "start_ms": 2775.0,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "üzerinde",
+   "start_ms": 3225.0,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "tektonik",
+   "start_ms": 3662.5,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "levhanın",
+   "start_ms": 4162.5,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "hareket",
+   "start_ms": 4625.0,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "etmesiyle",
+   "start_ms": 4962.5,
+   "dur_ms": 587.5
+  },
+  {
+   "word": "birbiri",
+   "start_ms": 5625.0,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "ardına",
+   "start_ms": 5975.0,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "volkanik",
+   "start_ms": 6375.0,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "ada",
+   "start_ms": 6850.0,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "zincirleri",
+   "start_ms": 7062.5,
+   "dur_ms": 550.0
+  },
+  {
+   "word": "oluşur",
+   "start_ms": 7612.5,
+   "dur_ms": 475.0
+  }
+ ]
+}

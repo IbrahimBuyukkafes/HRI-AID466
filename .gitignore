@@ -17,3 +17,12 @@ models/
 *.avi
 *.png
 *.jpg
+
+# local per-stage snapshots for splitting commits (delete after committing)
+.stage_snapshots/
+
+# analysis outputs (plots, tables)
+analysis_out/
+
+# backups made by scripts/generate_audio.py before regenerating the audio
+assets/audio_backup_*/

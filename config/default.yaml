@@ -8,6 +8,9 @@ camera:
 
 perception:
   process_fps: 15          # her kareyi değil, saniyede 15 kare işle
+  # Kamera ve model açıldıktan sonra bu kadar kare modelden geçirilip atılır, "hazır" ondan
+  # sonra denir (ilk çıkarımlar yavaş; intro sesi sırasında olursa ses takılıyordu). 0 = eski
+  warmup_frames: 15
   calibration_sec: 30
   min_valid_ratio: 0.5       # kalibrasyonda geçerli saniye oranı bunun altındaysa "yetersiz" (deneyciye uyarı)
   reference_sec: 5           # kalibrasyonun ilk 5 sn'si: düz bakış yaw/pitch/iris oranı ölçülür, sonra 25 sn μ/σ
@@ -18,13 +21,32 @@ perception:
     default: 0.001
     gaze_on_screen: 0.10     # oran (0-1)
     perclos: 0.10            # oran (0-1); bir göz kırpma ~0.1
+    perclos_long: 0.10       # oran (0-1)
+    perclos_30s: 0.03        # oran (0-1), 30 sn kayan pencere
     yawn: 0.25               # 0/1; esneme -> z = 4
     head_dev: 2.0            # derece
-    fidget: 0.005            # göz arası mesafeye oran
+    fidget: 0.03             # rigid_velocity: göz arası mesafe / saniye (pilotta ayarlanacak)
+    fidget_legacy: 0.005     # fidget_mode: legacy iken (kare başına, göz arası mesafeye oran)
     au: 0.03                 # blendshape skoru (0-1), tüm au_* için
   z_clip: 6.0                # |z| bunun üstüne çıkmasın (loglarda uç değer olmasın)
-  smoothing_sec: 8
+  smoothing_sec: 8            # moving_average penceresi; ewma'da bu kadar sn geçerli E yoksa skor NaN
+  smoothing: ewma             # ewma (Aşama 2) | moving_average (eski: smoothing_sec'lik hareketli ortalama)
+  ewma_tau_s: 4               # EWMA zaman sabiti (sn)
   sigmoid_shift: 1.0         # alt skor = 1 - sigmoid(z - shift); büyütünce baseline civarı daha az cezalanır
+  # --- Aşama 1 (pilot öncesi düzeltmeler); her birinin eski davranışı seçenek olarak duruyor ---
+  face_lost_as_disengaged: true   # kamera kare veriyor ama yüz face_lost_min_s'den uzun yoksa: away, E = 0
+                                  # false: eski davranış (yüzsüz saniyeler NaN, sayaca girmez)
+  face_lost_min_s: 2.0            # bundan kısa yüz kayıpları NaN kalır (takip hatası olabilir)
+  baseline_stat: robust           # robust: medyan + 1.4826*MAD | mean: ortalama + std (eski)
+  iris_ratio: projection          # projection: göz köşesi vektörüne izdüşüm | x_only: sadece x (eski)
+  fidget_mode: rigid_velocity     # rigid_velocity: katı noktalar, hız (göz arası mesafe/sn) | legacy: tüm noktalar, kare başına (eski)
+  # --- Aşama 4 (bakış ve PERCLOS) ---
+  gaze_model: combined            # combined: gaze_h/gaze_v (baş + göz birleşik açı) | legacy: ayrı yaw/pitch/oran sınırları (eski)
+  gaze_k_h: 70                    # derece / yatay iris oranı birimi; kalibrasyonda kestirilebilirse kişisel değer
+  gaze_k_v: 60                    # derece / dikey iris oranı birimi
+  eyes_feature: perclos_long      # perclos_long: >= perclos_min_closure_s kapanmalar | perclos: 1 sn (eski) | perclos_30s
+  perclos_min_closure_s: 0.5
+  perclos_window_s: 30            # perclos_30s kayan pencere
 
 thresholds:
   ear_mode: personal       # personal: göz kapalı eşiği = kalibrasyonda (ilk 5 sn) ölçülen kişisel EAR x ear_ratio
@@ -39,24 +61,40 @@ thresholds:
   yaw_max_deg: 20          # |yaw - yaw_ref| bunun altında
   pitch_max_deg: 15        # |pitch - pitch_ref| bunun altında
   gaze_ratio_tol: 0.15     # |iris oranı - oran_ref| bunun altında (referans yoksa oran_ref = 0.5)
+  # gaze_model: combined için
+  gaze_h_max_deg: 20       # |gaze_h| bunun altında (yatay, baş + göz)
+  gaze_v_max_deg: 15       # |gaze_v| bunun altında (dikey, baş + göz)
 
-weights:
+weights:                   # toplamı 1'e normalize edilir (scored_aus boşsa au = 0 sayılır)
   gaze: 0.35
   head: 0.20
   eyes: 0.20
   yawn: 0.10
   fidget: 0.10
   au: 0.05
+# AU alt skoruna giren blendshape'ler (hepsi loglanmaya devam eder). Boş liste: AU skoru yok,
+# au ağırlığı 0, diğerleri oranlı yeniden normalize. Eski davranış:
+# [eyeBlinkLeft, eyeBlinkRight, jawOpen, browDownLeft, browDownRight, browInnerUp]
+scored_aus: []
 
 policy:                    # proposal Sec. 5.2 / 5.4 (src/adaptation/policy.py)
   threshold: 0.40              # düzleştirilmiş skor bunun altındaysa...
   low_duration_s: 8            # ...bu kadar saniye (NaN saniyeler sayılmaz) kalırsa = ilgisiz
   cooldown_s: 20               # B: bir uyarlamadan sonra bu kadar saniye yeni uyarlama yok
   tick_s: 1.0                  # bir algı penceresinin süresi; her YENİ düşük pencere low_run_s'e bu kadar ekler
+  threshold_mode: fixed        # fixed: threshold | personal: kalibrasyon E ort - threshold_k * E sd (sınırlar arasında)
+  threshold_k: 2.0
+  threshold_min: 0.30
+  threshold_max: 0.55
+  counter: leaky               # leaky: eşik üstü her yeni pencere -tick_s (en az 0) | reset: eşik üstü = 0 (eski)
   default_strategy: standard   # A'da her bölüm, B/C'de uyarlama olmayan bölümler (adlar content/topics.json'dan)
   alt_strategies: [short_summary, question, surprising_fact]   # sırayla döner, aynısı arka arkaya gelmez
   random_switches: 2           # C: blok başında rastgele seçilen bu kadar bölüm sınırında alternatif
   random_seed: null            # C'nin rastgele seçimi için (null = her seferinde farklı)
+  # C modu: random (yukarıdaki) | yoked: başka bir katılımcının B bloğundaki uyarlamaları
+  # (hangi bölüm, hangi strateji) aynen tekrar oynatılır. run_session --yoked-from data/<ID>_events.csv
+  # verilince seçilen sıranın B blokları C (yoked) olarak çalışır. Sıralara (sequences) eklenmedi.
+  c_mode: random
 
 session:                   # scripts/run_session.py
   content: content/topics.json   # --content ile değiştirilebilir (test: content/topics_test.json)
@@ -73,6 +111,7 @@ session:                   # scripts/run_session.py
     3: [[K2, A], [K1, B]]
     4: [[K2, B], [K1, A]]
   intro_audio: introduction.mp3   # assets/audio altında; kalibrasyon sırasında çalar
+  audio_buffer: 2048           # pygame mixer tamponu (örnek); pygame varsayılanı 512 (takılmaya açık)
   tick_timeout_s: 1.3          # bu kadar sürede yeni algı penceresi gelmezse bayat tick (fresh=0) yazılır
   data_dir: data               # <ID>_ticks.csv ve <ID>_events.csv buraya
   static_image: assets/robot_static.png   # --static: robot yüzü bir kez buraya çizilir
@@ -82,6 +121,13 @@ session:                   # scripts/run_session.py
     low_score: 0.2             # ↓ basılıyken
     high_score: 0.8            # bırakınca
 
+robot:                     # src/robot (iki koşulda aynı kurallar; --static hepsini kapatır)
+  expressions: true          # metne bağlı ifadeler (?, {surprise}); false = eski yüz (sadece ağız + göz kırpma)
+  mouth: visemes             # visemes (harf/ses şekli) | legacy (eski: sadece ses şiddetiyle elips)
+  gaze_follow: true          # gözler katılımcının yüzünü izler (--mock'ta ve yüz yokken ortaya bakar)
+  gaze_mirrored: false       # kamera görüntüsü aynalanmış geliyorsa true
+  gaze_gain: 1.0             # yüz kayması -> göz bebeği kayması çarpanı
+
 check:                     # scripts/check_session_log.py
   tick_mean_min_s: 0.95        # tick aralığı ortalaması bu aralıkta olmalı
   tick_mean_max_s: 1.05
@@ -89,3 +135,7 @@ check:                     # scripts/check_session_log.py
   segment_gap_max_s: 0.3       # segment_end -> segment_start gecikmesi
   fresh_min_ratio: 0.95        # blok içinde yeni pencereli (fresh=1) tick oranı en az
   max_stale_run: 1             # blok içinde art arda bayat tick en fazla
+  drift_window_s: 30           # blok içi taban kayması: ilk ve son bu kadar saniyenin medyanı
+  drift_warn_sd: 2.0           # fark kalibrasyon robust SD'sinin bu katını aşarsa uyarı
+  away_warn_ratio: 0.2         # blokta "away" saniye oranı bunu aşarsa uyarı
+  expression_rate_diff_max: 0.5   # A ile B arasında bölüm başına ifade farkı bunu aşarsa uyarı

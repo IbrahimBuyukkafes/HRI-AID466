@@ -1,0 +1,106 @@
+{
+ "audio": "volcanoes_2_short_summary.mp3",
+ "duration_ms": 10488.0,
+ "words": [
+  {
+   "word": "Tektonik",
+   "start_ms": 100.0,
+   "dur_ms": 712.5
+  },
+  {
+   "word": "levhalar",
+   "start_ms": 825.0,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "birbirinden",
+   "start_ms": 1362.5,
+   "dur_ms": 587.5
+  },
+  {
+   "word": "uzaklaştığında",
+   "start_ms": 1950.0,
+   "dur_ms": 787.5
+  },
+  {
+   "word": "basınç",
+   "start_ms": 2737.5,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "düşer",
+   "start_ms": 3125.0,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "manto",
+   "start_ms": 3800.0,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "kayaçları",
+   "start_ms": 4150.0,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "erir",
+   "start_ms": 4712.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "ve",
+   "start_ms": 5012.5,
+   "dur_ms": 112.5
+  },
+  {
+   "word": "okyanus",
+   "start_ms": 5137.5,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "tabanında",
+   "start_ms": 5612.5,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "okyanus",
+   "start_ms": 6125.0,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "ortası",
+   "start_ms": 6600.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "sırtları",
+   "start_ms": 7012.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "adı",
+   "start_ms": 7425.0,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "verilen",
+   "start_ms": 7650.0,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "volkanik",
+   "start_ms": 8050.0,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "dağlar",
+   "start_ms": 8500.0,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "oluşur",
+   "start_ms": 8837.5,
+   "dur_ms": 450.0
+  }
+ ]
+}

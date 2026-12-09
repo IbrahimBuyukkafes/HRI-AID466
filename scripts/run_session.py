@@ -21,15 +21,42 @@ under one lock.
 
 Options:
   --mock     no camera: hold the DOWN arrow for a low score (0.2), release for high (0.8);
+             hold the LEFT arrow for an "away" second (no face: E = 0, away = 1);
              short calibration (config session.mock).
-  --static   static robot image (assets/robot_static.png, drawn once) + audio, no animation.
+  --static   static robot image (assets/robot_static.png, drawn once) + audio, no animation,
+             no expressions, no gaze following (and no expression_start events).
   --content  narration file (default config session.content). A file with "label": "test"
              (content/topics_test.json) is logged as content=test in session_start; its
              "topic_keys" replace config session.topics.
   --quit-after S   for smoke tests: behave as if ESC was pressed after S seconds.
+  --config PATH    another config file (default config/default.yaml), e.g. for tests.
+  --yoked-from data/<ID>_events.csv
+             yoked control (condition C, policy.c_mode yoked): the B blocks of the chosen
+             sequence run as C and replay the adaptations of <ID>'s B block (same segment
+             numbers, same strategies), regardless of this participant's engagement.
+             Logged in session_start (yoked_from) and block_start (yoked=seg:strategy-...).
+  --validation     detector validation session (proposal Sec. 5.6, Claim 0): after every
+             segment the robot stays silent and the screen asks "Bu bölümde ne kadar
+             sıkıldınız? 1 (hiç) - 5 (çok)"; keys 1-5 answer (event boredom_rating with
+             segment, value and response time). Meanwhile ticks are logged with
+             phase = rating and the policy is not fed; afterwards the smoothing is reset
+             and only windows that end after the rating feed the policy. Observer key G
+             (during a segment): event observer_bored at the moment of the press; at the
+             segment end observer_label value = 0/1 for that segment. Works with any
+             sequence (A or B blocks).
+
+Robot (config robot): facial expressions bound to the TEXT (src/robot/markup.py) and
+logged as expression_start events (type, segment, strategy, word); the eyes follow the
+participant's face (robot.gaze_follow; straight ahead with --mock or without a face).
+Both follow the same rules in conditions A and B.
+
+Audio start-up (stutter fix): the perception runner reports `ready` only after
+perception.warmup_frames frames went through the model, the intro's lip-sync data is
+decoded before the session, and the mixer uses a larger buffer (session.audio_buffer).
 
 Keys:  ESC = abort safely (logged as aborted)   P = pause / resume (during the blocks)
        SPACE = continue after the questionnaire screen
+       --validation only: 1-5 = boredom rating, G = observer "looks bored" mark
        On a calibration warning: R = recalibrate, SPACE = continue anyway.
 """
 
@@ -47,7 +74,7 @@ sys.path.insert(0, str(ROOT))
 
 import yaml  # noqa: E402
 
-from src.adaptation.policy import AdaptationPolicy  # noqa: E402
+from src.adaptation.policy import AdaptationPolicy, personal_threshold  # noqa: E402
 from src.datalog.session_logger import (  # noqa: E402
     RAW_SIGNALS, SessionLogger, detail, log_paths, logs_exist,
 )
@@ -63,8 +90,68 @@ class Abort(Exception):
     """ESC / window closed / --quit-after."""
 
 
-def load_config() -> dict:
-    return yaml.safe_load((ROOT / "config" / "default.yaml").read_text(encoding="utf-8"))
+DEFAULT_CONFIG = ROOT / "config" / "default.yaml"
+
+
+def config_path(argv: list[str]) -> Path:
+    """--config PATH / --config=PATH from the command line (read before the other options,
+    which take their defaults from the config)."""
+    for i, a in enumerate(argv):
+        if a == "--config" and i + 1 < len(argv):
+            return Path(argv[i + 1])
+        if a.startswith("--config="):
+            return Path(a.split("=", 1)[1])
+    return DEFAULT_CONFIG
+
+
+def load_config(path: Path | None = None) -> dict:
+    return yaml.safe_load(Path(path or DEFAULT_CONFIG).read_text(encoding="utf-8"))
+
+
+def yoked_plan(events_path: str | Path) -> tuple[str, str, dict[int, str]]:
+    """(source participant, topic, {segment number: strategy}) of the B block in a log."""
+    from src.datalog.session_logger import parse_detail
+    p = Path(events_path)
+    if not p.name.endswith("_events.csv"):
+        p = Path(str(p) + "_events.csv") if not str(p).endswith(".csv") else p
+    if not p.exists():
+        raise SystemExit(f"--yoked-from: dosya yok: {p}")
+    import csv
+    with open(p, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    pid = rows[0]["participant_id"] if rows else p.name.replace("_events.csv", "")
+    blocks, cur = [], None
+    for r in rows:
+        d = parse_detail(r["detail"])
+        if r["event"] == "block_start":
+            cur = {"cond": d.get("condition"), "topic": d.get("topic", "?"), "plan": {}}
+            blocks.append(cur)
+        elif r["event"] in ("block_end", "aborted"):
+            cur = None
+        elif r["event"] == "adaptation_triggered" and cur is not None:
+            cur["plan"][int(d["segment"])] = d["strategy"]
+    b_blocks = [b for b in blocks if b["cond"] == "B"]
+    if len(b_blocks) != 1:
+        raise SystemExit(f"--yoked-from: {p.name} icinde tam bir B blogu olmali ({len(b_blocks)} bulundu)")
+    return pid, b_blocks[0]["topic"], b_blocks[0]["plan"]
+
+
+def settings_detail(cfg: dict, static: bool = False) -> str:
+    """The algorithm settings of this session, logged as the `settings` event (so the log
+    check and replay know which variant ran even if the config changes later)."""
+    p, pol = cfg["perception"], cfg["policy"]
+    return detail(
+        counter=pol.get("counter", "reset"), smoothing=p.get("smoothing", "moving_average"),
+        ewma_tau_s=p.get("ewma_tau_s", 4), smoothing_sec=p.get("smoothing_sec", 8),
+        face_lost=int(bool(p.get("face_lost_as_disengaged", False))), face_lost_min_s=p.get("face_lost_min_s", 2),
+        baseline_stat=p.get("baseline_stat", "mean"), iris_ratio=p.get("iris_ratio", "x_only"),
+        fidget_mode=p.get("fidget_mode", "legacy"), gaze_model=p.get("gaze_model", "legacy"),
+        k_h=p.get("gaze_k_h", 70), k_v=p.get("gaze_k_v", 60), eyes=p.get("eyes_feature", "perclos"),
+        thr_mode=pol.get("threshold_mode", "fixed"),
+        expressions=int(bool(cfg.get("robot", {}).get("expressions", True)) and not static),
+        mouth="static" if static else cfg.get("robot", {}).get("mouth", "visemes"),
+        gaze_follow=int(bool(cfg.get("robot", {}).get("gaze_follow", True)) and not static),
+        scored_aus="-".join(cfg.get("scored_aus") or []) if cfg.get("scored_aus") is not None else "all")
 
 
 def parse_args(cfg: dict) -> argparse.Namespace:
@@ -78,6 +165,11 @@ def parse_args(cfg: dict) -> argparse.Namespace:
                     help="narration content file (default: %(default)s)")
     ap.add_argument("--quit-after", type=float, default=None, metavar="S",
                     help="abort automatically after S seconds (smoke test)")
+    ap.add_argument("--config", default=str(DEFAULT_CONFIG), help="config file (default: %(default)s)")
+    ap.add_argument("--yoked-from", default=None, metavar="EVENTS_CSV",
+                    help="yoked control: B blocks run as C, replaying this log's B adaptations")
+    ap.add_argument("--validation", action="store_true",
+                    help="detector validation: boredom rating 1-5 after every segment, observer key G")
     return ap.parse_args()
 
 
@@ -119,7 +211,7 @@ class SessionApp:
     def __init__(self, cfg: dict, args: argparse.Namespace, blocks: list[tuple[str, str, str]],
                  content_path: Path, content_label: str):
         import pygame
-        from src.robot.controller import RobotController
+        from src.robot.controller import RobotController, gaze_from_face
         from src.robot.settings import BACKGROUND_COLOR, FPS, WINDOW_HEIGHT, WINDOW_TITLE, WINDOW_WIDTH
 
         self.pg = pygame
@@ -134,6 +226,9 @@ class SessionApp:
         self.bg = BACKGROUND_COLOR
         self.fps = FPS
 
+        # a larger mixer buffer than pygame's default (512): the audio does not drop out
+        # while the perception thread is busy
+        pygame.mixer.pre_init(buffer=int(self.sess.get("audio_buffer", 2048)))
         pygame.init()
         pygame.mixer.init()
         flags = pygame.FULLSCREEN if self.sess.get("fullscreen") else 0
@@ -146,11 +241,21 @@ class SessionApp:
         # the robot draws on a fixed-size stage that is centred on the screen
         self.stage = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
         self._show("Hazırlanıyor...")
-        self.robot = RobotController(self.stage, content_path)
-        self.robot.preload_audio()
+        rob = cfg.get("robot", {})
+        self.expressions = bool(rob.get("expressions", True)) and not args.static
+        self.gaze_follow = bool(rob.get("gaze_follow", True)) and not args.static and not args.mock
+        self.gaze_mirrored = bool(rob.get("gaze_mirrored", False))
+        self.gaze_gain = float(rob.get("gaze_gain", 1.0))
+        self._gaze_from_face = gaze_from_face
+        self.robot = RobotController(self.stage, content_path, expressions=self.expressions,
+                                     mouth=rob.get("mouth", "visemes"))
+        self.robot.preload_audio(extra=[self.sess["intro_audio"]])
         self.static_img = self._static_image() if args.static else None
 
         self.policy = AdaptationPolicy.from_config(cfg)
+        self.yoked = getattr(args, "yoked", None)       # (source pid, topic, plan) or None
+        if self.yoked is not None:
+            self.policy.set_yoked_plan(self.yoked[2])
         if args.mock:
             from src.perception.mock import MockPerception
             self.perception = MockPerception.from_config(cfg)
@@ -166,6 +271,9 @@ class SessionApp:
         self.condition: str | None = None
         self.topic: str | None = None
         self.block_start_mono = 0.0
+        self.feed_from_mono = 0.0     # only windows that end after this feed the policy
+        self.validation = bool(args.validation)
+        self.observer_marks = 0       # G presses in the current segment (validation)
         self.paused = False
         self.snap = {"segment": None, "strategy": None, "speaking": False}   # robot state, set by main thread
         self.n_adaptations = 0
@@ -186,11 +294,13 @@ class SessionApp:
                 sequence=self.args.sequence,
                 blocks="/".join(f"{k}-{c}" for k, c, _ in self.blocks),
                 topics="/".join(t for _, _, t in self.blocks),
-                content=self.content_label,
+                content=self.content_label, validation=int(self.validation),
+                yoked_from=self.yoked[0] if self.yoked else "",
                 mode="static" if self.args.static else "animated",
                 perception="mock" if self.args.mock else "camera",
                 threshold=self.pol_cfg["threshold"], low_duration_s=self.pol_cfg["low_duration_s"],
                 cooldown_s=self.pol_cfg["cooldown_s"]))
+            self.logger.log_event("settings", settings_detail(self.cfg, static=self.args.static))
             self._start_ticks()
             self._calibration()
             for i, (key, cond, topic) in enumerate(self.blocks, start=1):
@@ -261,9 +371,15 @@ class SessionApp:
                 self._draw_robot(footer="Lütfen ekrana bakın", progress=self.perception.calibration_progress())
             if self.args.mock:
                 self.robot.stop()
+            e_mean, e_sd = res.get("e_mean", NAN), res.get("e_sd", NAN)
+            thr, thr_src = personal_threshold(e_mean, e_sd, self.pol_cfg)
+            with self.lock:
+                self.policy.set_threshold(thr)
             self.logger.log_event("calibration_done", detail(
                 ok=int(res["ok"]), valid_s=res["n_valid"], total_s=res["n_seconds"],
+                e_mean=float(e_mean), e_sd=float(e_sd), threshold=float(thr), threshold_mode=thr_src,
                 reference=res["reference"].replace(";", ",")))
+            print(f"Kalibrasyon E: ort {e_mean:.3f}, sd {e_sd:.3f} -> esik {thr:.3f} ({thr_src})")
             print("Kalibrasyon:", res["reference"])
             if res["ok"]:
                 return
@@ -296,10 +412,14 @@ class SessionApp:
             # fresh moving average for the new block (the calibration is kept); windows
             # that ended before this moment are logged but not fed to the policy (_tick)
             self.perception.reset_smoothing()
-            self.block_start_mono = time.monotonic()
+            self.block_start_mono = self.feed_from_mono = time.monotonic()
             self._set_phase("block", i, cond, topic)
             self.n_adaptations = 0
             extra = {"random_at": "-".join(str(s + 1) for s in self.policy.random_boundaries)} if cond == "C" else {}
+            if cond == "C" and self.yoked is not None:
+                src, src_topic, plan = self.yoked
+                extra = {"yoked": "-".join(f"{k}:{v}" for k, v in sorted(plan.items())),
+                         "yoked_from": src, "yoked_topic": src_topic}
             self.logger.log_event("block_start", detail(block=i, condition=cond, topic=topic, topic_key=key,
                                                         n_segments=n_seg, **extra))
             self._start_segment(strategy)
@@ -311,6 +431,15 @@ class SessionApp:
                     with self.lock:
                         st = self.robot.get_status()
                         self.logger.log_event("segment_end", detail(segment=st["segment"], strategy=st["strategy"]))
+                        self._log_expressions()
+                        if self.validation:
+                            self.logger.log_event("observer_label", detail(
+                                block=i, segment=st["segment"], strategy=st["strategy"],
+                                value=int(self.observer_marks > 0), marks=self.observer_marks))
+                            self.observer_marks = 0
+                    if self.validation:
+                        self._rating(i, cond, topic, st)
+                    with self.lock:
                         if not self.robot.next_segment():
                             break
                         t = self.logger.t_session()
@@ -322,10 +451,34 @@ class SessionApp:
                                 segment=self.robot.get_status()["segment"], strategy=strategy,
                                 reason=self.policy.last_reason, low_run_s=run))
                         self._start_segment(strategy, flag=flag, low_run_s=run)
+                else:
+                    self._log_expressions()
             self._snapshot()
             self._draw_robot()
         self.logger.log_event("block_end", detail(block=i, condition=cond, n_adaptations=self.n_adaptations))
         self._set_phase("between")
+
+    def _rating(self, block: int, cond: str, topic: str, st: dict) -> None:
+        """Validation mode: boredom rating 1-5 after a segment (robot silent, policy not fed)."""
+        self._set_phase("rating", block, cond, topic)
+        lines = [("Bu bölümde ne kadar sıkıldınız?", TEXT_COLOR),
+                 ("1 (hiç)     2     3     4     5 (çok)", TEXT_COLOR),
+                 ("Klavyeden 1-5 arasında bir tuşa basın.", DIM_COLOR)]
+        shown = time.monotonic()
+        value = None
+        while value is None:
+            _, keys = self._pump()
+            value = rating_key(self.pg, keys)
+            self._show_lines(lines)
+        rt = time.monotonic() - shown
+        with self.lock:
+            self.logger.log_event("boredom_rating", detail(block=block, condition=cond, segment=st["segment"],
+                                                           strategy=st["strategy"], value=value, rt_s=rt))
+            # the rating screen is not narration: start the smoothing afresh and feed the
+            # policy only with windows that end after the rating (as at a block start)
+            self.perception.reset_smoothing()
+            self.feed_from_mono = time.monotonic()
+            self._set_phase("block", block, cond, topic)
 
     def _start_segment(self, strategy: str, flag: bool = False, low_run_s: float = 0.0) -> None:
         if not self.robot.play_segment(strategy):
@@ -379,17 +532,38 @@ class SessionApp:
                     raise Abort()
                 if ev.key == pg.K_p and self.phase == "block":
                     self._toggle_pause()
+                if ev.key == pg.K_g and self.validation and self.phase == "block" and not self.paused:
+                    self._observer_mark()
                 keys.add(ev.key)
         if self._quit_due():
             raise Abort()
         if self.args.mock:
-            self.perception.set_low(pg.key.get_pressed()[pg.K_DOWN])
+            pressed = pg.key.get_pressed()
+            self.perception.set_low(pressed[pg.K_DOWN])
+            self.perception.set_away(pressed[pg.K_LEFT])
         if self.perception.error:
             raise RuntimeError("algi modulu hatasi: " + self.perception.error)
         if self._tick_error:
             raise RuntimeError("tick thread hatasi: " + self._tick_error)
+        self._update_gaze()
         self._snapshot()
         return dt, keys
+
+    def _log_expressions(self) -> None:
+        for ev in self.robot.pop_expression_events():
+            self.logger.log_event("expression_start", detail(
+                type=ev["type"], segment=ev["segment"], strategy=ev["strategy"], word=ev["word"],
+                block=self.block_no))
+
+    def _update_gaze(self) -> None:
+        pos = self.perception.face_position() if self.gaze_follow else None
+        self.robot.set_gaze_target(*self._gaze_from_face(pos, self.gaze_mirrored, self.gaze_gain))
+
+    def _observer_mark(self) -> None:
+        with self.lock:
+            self.observer_marks += 1
+            self.logger.log_event("observer_bored", detail(block=self.block_no, segment=self.snap["segment"],
+                                                           strategy=self.snap["strategy"]))
 
     def _snapshot(self) -> None:
         st = self.robot.get_status()
@@ -442,11 +616,12 @@ class SessionApp:
                 return
             t = lg.t_session()
             in_block = self.phase == "block"
+            in_segment = in_block or self.phase == "rating"
             fresh = w is not None
             score = float(w["score"]) if fresh else NAN
             newly = False
             # the policy only sees NEW windows, and only those that belong to this block
-            if fresh and in_block and not self.paused and w["window_end_mono"] > self.block_start_mono:
+            if fresh and in_block and not self.paused and w["window_end_mono"] > self.feed_from_mono:
                 newly = self.policy.update(score, t)
             if fresh:
                 self.last_window_id = w["window_id"]
@@ -454,12 +629,13 @@ class SessionApp:
             row = dict(sequence=self.args.sequence, phase=self.phase, block=self.block_no,
                        condition=self.condition, topic=self.topic, speaking=int(bool(snap["speaking"])),
                        paused=int(self.paused), fresh=int(fresh), window_id=self.last_window_id, score=score)
-            if in_block:
+            if in_segment:
                 row.update(segment_idx=snap["segment"], strategy=snap["strategy"], **self.policy.state(t))
             if fresh:
                 wt = lg.to_session(w["window_end_mono"])
                 row.update(window_t=wt, window_lag_s=t - wt, n_frames=w.get("n_frames"), proc_ms=w.get("proc_ms"),
-                           instant=w.get("instant"), valid=w.get("valid"), face_ratio=w.get("face_ratio"))
+                           instant=w.get("instant"), valid=w.get("valid"), face_ratio=w.get("face_ratio"),
+                           away=w.get("away"))
                 raw = w.get("raw") or {}
                 row.update({k: raw[k] for k in RAW_SIGNALS if k in raw})
                 row.update({f"sub_{k}": v for k, v in (w.get("sub") or {}).items()
@@ -525,13 +701,34 @@ class SessionApp:
         self.pg.display.flip()
 
 
+def rating_key(pg, keys: set[int]) -> int | None:
+    """1-5 from the number row or the keypad, else None."""
+    for v in range(1, 6):
+        if getattr(pg, f"K_{v}") in keys or getattr(pg, f"K_KP{v}") in keys:
+            return v
+    return None
+
+
 def main() -> int:
-    cfg = load_config()
+    cfg = load_config(config_path(sys.argv[1:]))
     args = parse_args(cfg)
     sess = cfg["session"]
     content_path, label, topic_keys = load_content(args.content, cfg)
     seq = sess["sequences"][args.sequence]
     blocks = [(key, cond, topic_keys[key]) for key, cond in seq]
+    args.yoked = None
+    if args.yoked_from:
+        args.yoked = yoked_plan(args.yoked_from)
+        blocks = [(k, "C" if c == "B" else c, t) for k, c, t in blocks]
+        src, src_topic, plan = args.yoked
+        print(f"Yoked kontrol: {src} B blogu ({src_topic}) uyarlamalari tekrar oynanacak: "
+              + (", ".join(f"bolum {k}: {v}" for k, v in sorted(plan.items())) or "uyarlama yok"))
+        for _, c, t in blocks:
+            if c == "C" and t != src_topic:
+                print(f"UYARI: kaynak B konusu {src_topic}, buradaki C konusu {t} (bolum numaralari esleniyor)")
+    elif cfg["policy"].get("c_mode", "random") == "yoked" and any(c == "C" for _, c, _ in blocks):
+        print("HATA: policy.c_mode yoked ama --yoked-from verilmedi.")
+        return 2
     check_content(cfg, content_path, blocks)
 
     data_dir = ROOT / sess["data_dir"]
@@ -544,7 +741,8 @@ def main() -> int:
               f"eklenince guncelleyin.")
     print(f"Katilimci {args.participant}, sira {args.sequence}, icerik {content_path.name} ({label}): "
           + " / ".join(f"{k}-{c} ({t})" for k, c, t in blocks)
-          + (" [MOCK]" if args.mock else "") + (" [STATIC]" if args.static else ""))
+          + (" [MOCK]" if args.mock else "") + (" [STATIC]" if args.static else "")
+          + (" [VALIDATION]" if args.validation else ""))
     return SessionApp(cfg, args, blocks, content_path, label).run()
 
 

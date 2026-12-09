@@ -1,0 +1,276 @@
+{
+ "audio": "bees_5_standard.mp3",
+ "duration_ms": 27264.0,
+ "words": [
+  {
+   "word": "Dansın",
+   "start_ms": 100.0,
+   "dur_ms": 787.5
+  },
+  {
+   "word": "sadece",
+   "start_ms": 887.5,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "geometrisi",
+   "start_ms": 1375.0,
+   "dur_ms": 650.0
+  },
+  {
+   "word": "değil",
+   "start_ms": 2025.0,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "enerjisi",
+   "start_ms": 2612.5,
+   "dur_ms": 675.0
+  },
+  {
+   "word": "ve",
+   "start_ms": 3312.5,
+   "dur_ms": 125.0
+  },
+  {
+   "word": "tekrar",
+   "start_ms": 3450.0,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "sayısı",
+   "start_ms": 3875.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "da",
+   "start_ms": 4237.5,
+   "dur_ms": 137.5
+  },
+  {
+   "word": "önemli",
+   "start_ms": 4375.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "bilgiler",
+   "start_ms": 4787.5,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "taşır",
+   "start_ms": 5262.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "Kâşif",
+   "start_ms": 6837.5,
+   "dur_ms": 625.0
+  },
+  {
+   "word": "arı",
+   "start_ms": 7462.5,
+   "dur_ms": 162.5
+  },
+  {
+   "word": "ne",
+   "start_ms": 7625.0,
+   "dur_ms": 150.0
+  },
+  {
+   "word": "kadar",
+   "start_ms": 7775.0,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "şekerli",
+   "start_ms": 8112.5,
+   "dur_ms": 512.5
+  },
+  {
+   "word": "ve",
+   "start_ms": 8625.0,
+   "dur_ms": 137.5
+  },
+  {
+   "word": "bol",
+   "start_ms": 8762.5,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "nektarlı",
+   "start_ms": 9012.5,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "bir",
+   "start_ms": 9512.5,
+   "dur_ms": 162.5
+  },
+  {
+   "word": "kaynak",
+   "start_ms": 9675.0,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "bulmuşsa",
+   "start_ms": 10100.0,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "dansını",
+   "start_ms": 10625.0,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "o",
+   "start_ms": 11225.0,
+   "dur_ms": 87.5
+  },
+  {
+   "word": "kadar",
+   "start_ms": 11325.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "canlı",
+   "start_ms": 11687.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "ve",
+   "start_ms": 12050.0,
+   "dur_ms": 112.5
+  },
+  {
+   "word": "hızlı",
+   "start_ms": 12162.5,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "yapar",
+   "start_ms": 12487.5,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "Ayrıca",
+   "start_ms": 14037.5,
+   "dur_ms": 587.5
+  },
+  {
+   "word": "dans",
+   "start_ms": 14625.0,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "sırasında",
+   "start_ms": 14912.5,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "kanatlarını",
+   "start_ms": 15437.5,
+   "dur_ms": 662.5
+  },
+  {
+   "word": "titreştirerek",
+   "start_ms": 16100.0,
+   "dur_ms": 700.0
+  },
+  {
+   "word": "çıkardığı",
+   "start_ms": 16800.0,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "düşük",
+   "start_ms": 17300.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "frekanslı",
+   "start_ms": 17612.5,
+   "dur_ms": 612.5
+  },
+  {
+   "word": "ses",
+   "start_ms": 18225.0,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "darbeleri",
+   "start_ms": 18487.5,
+   "dur_ms": 650.0
+  },
+  {
+   "word": "karanlık",
+   "start_ms": 19325.0,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "petek",
+   "start_ms": 19800.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "üzerinde",
+   "start_ms": 20125.0,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "birbirini",
+   "start_ms": 20612.5,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "göremeyen",
+   "start_ms": 21037.5,
+   "dur_ms": 550.0
+  },
+  {
+   "word": "arıların",
+   "start_ms": 21587.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "dansçıyı",
+   "start_ms": 21987.5,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "fark",
+   "start_ms": 22512.5,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "etmesini",
+   "start_ms": 22837.5,
+   "dur_ms": 512.5
+  },
+  {
+   "word": "ve",
+   "start_ms": 23375.0,
+   "dur_ms": 112.5
+  },
+  {
+   "word": "titreşimleri",
+   "start_ms": 23500.0,
+   "dur_ms": 637.5
+  },
+  {
+   "word": "antenleriyle",
+   "start_ms": 24137.5,
+   "dur_ms": 762.5
+  },
+  {
+   "word": "algılamasını",
+   "start_ms": 24912.5,
+   "dur_ms": 700.0
+  },
+  {
+   "word": "sağlar",
+   "start_ms": 25612.5,
+   "dur_ms": 487.5
+  }
+ ]
+}

@@ -4,6 +4,8 @@ No camera, no MediaPipe. Like the real runner it publishes one window per second
 (window_id, window_end_mono) through wait_windows(). The calibration only waits
 `calibration_s` seconds; afterwards each window's score is `low_score` if the
 down arrow was held when the window ended (set_low(True)), else `high_score`.
+Holding the left arrow (set_away(True)) gives an "away" window instead: score 0,
+away = 1, valid = 0 (as the real scorer does with perception.face_lost_as_disengaged).
 Raw signals and sub-scores are left out (logged as empty).
 """
 
@@ -24,6 +26,7 @@ class MockPerception:
         self.ready = False
         self.error: str | None = None
         self._low = False
+        self._away = False
         self._cal_start: float | None = None
         self._t0 = 0.0
         self._last_id = 0
@@ -33,6 +36,10 @@ class MockPerception:
     def from_config(cls, cfg: dict) -> "MockPerception":
         m = cfg["session"]["mock"]
         return cls(m["calibration_s"], m["low_score"], m["high_score"])
+
+    def face_position(self):
+        """No camera: the robot looks straight ahead."""
+        return None
 
     def start(self) -> "MockPerception":
         self._t0 = time.monotonic()
@@ -44,6 +51,9 @@ class MockPerception:
 
     def set_low(self, low: bool) -> None:
         self._low = bool(low)
+
+    def set_away(self, away: bool) -> None:
+        self._away = bool(away)
 
     def start_calibration(self) -> None:
         self._cal_start = time.monotonic()
@@ -75,8 +85,10 @@ class MockPerception:
         out = []
         calibrated = self.calibration_result() is not None
         for wid in range(self._last_id + 1, cur + 1):
-            score = (self.low_score if self._low else self.high_score) if calibrated else NAN
-            out.append({"score": score, "instant": score, "valid": True, "face_ratio": 1.0,
+            away = self._away and calibrated
+            score = (0.0 if away else self.low_score if self._low else self.high_score) if calibrated else NAN
+            out.append({"score": score, "instant": score, "valid": not away, "away": int(away),
+                        "face_ratio": 0.0 if away else 1.0,
                         "sub": {}, "raw": {}, "window_id": wid,
                         "window_end_mono": self._t0 + wid * self.window_s, "n_frames": 15, "proc_ms": NAN})
         self._last_id = max(self._last_id, cur)

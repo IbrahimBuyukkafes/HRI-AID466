@@ -1,0 +1,116 @@
+{
+ "audio": "bees_6_short_summary.mp3",
+ "duration_ms": 9504.0,
+ "words": [
+  {
+   "word": "Koloni",
+   "start_ms": 100.0,
+   "dur_ms": 612.5
+  },
+  {
+   "word": "yeni",
+   "start_ms": 712.5,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "yuva",
+   "start_ms": 950.0,
+   "dur_ms": 200.0
+  },
+  {
+   "word": "ararken",
+   "start_ms": 1150.0,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "gözcü",
+   "start_ms": 1687.5,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "arılar",
+   "start_ms": 2025.0,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "buldukları",
+   "start_ms": 2450.0,
+   "dur_ms": 550.0
+  },
+  {
+   "word": "yerler",
+   "start_ms": 3000.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "için",
+   "start_ms": 3325.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "dans",
+   "start_ms": 3662.5,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "eder",
+   "start_ms": 3975.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "en",
+   "start_ms": 4487.5,
+   "dur_ms": 162.5
+  },
+  {
+   "word": "çok",
+   "start_ms": 4662.5,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "destek",
+   "start_ms": 4875.0,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "gören",
+   "start_ms": 5250.0,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "dansın",
+   "start_ms": 5587.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "işaret",
+   "start_ms": 6012.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "ettiği",
+   "start_ms": 6475.0,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "yuva",
+   "start_ms": 6762.5,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "ortak",
+   "start_ms": 7000.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "kararla",
+   "start_ms": 7400.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "seçilir",
+   "start_ms": 7812.5,
+   "dur_ms": 512.5
+  }
+ ]
+}

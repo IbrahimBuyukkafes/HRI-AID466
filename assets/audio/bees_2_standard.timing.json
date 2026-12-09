@@ -1,0 +1,281 @@
+{
+ "audio": "bees_2_standard.mp3",
+ "duration_ms": 25944.0,
+ "words": [
+  {
+   "word": "Arılar",
+   "start_ms": 100.0,
+   "dur_ms": 650.0
+  },
+  {
+   "word": "besin",
+   "start_ms": 750.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "kaynağının",
+   "start_ms": 1050.0,
+   "dur_ms": 587.5
+  },
+  {
+   "word": "kovana",
+   "start_ms": 1637.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "olan",
+   "start_ms": 2037.5,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "mesafesine",
+   "start_ms": 2325.0,
+   "dur_ms": 700.0
+  },
+  {
+   "word": "göre",
+   "start_ms": 3025.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "iki",
+   "start_ms": 3525.0,
+   "dur_ms": 187.5
+  },
+  {
+   "word": "temel",
+   "start_ms": 3712.5,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "dans",
+   "start_ms": 4087.5,
+   "dur_ms": 200.0
+  },
+  {
+   "word": "türü",
+   "start_ms": 4287.5,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "kullanır",
+   "start_ms": 4512.5,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "Eğer",
+   "start_ms": 6225.0,
+   "dur_ms": 200.0
+  },
+  {
+   "word": "çiçekler",
+   "start_ms": 6687.5,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "kovana",
+   "start_ms": 7250.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "yaklaşık",
+   "start_ms": 7637.5,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "elli",
+   "start_ms": 8137.5,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "metreden",
+   "start_ms": 8400.0,
+   "dur_ms": 512.5
+  },
+  {
+   "word": "daha",
+   "start_ms": 8912.5,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "yakınsa",
+   "start_ms": 9150.0,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "arı",
+   "start_ms": 9650.0,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "daire",
+   "start_ms": 10125.0,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "dansı",
+   "start_ms": 10587.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "adı",
+   "start_ms": 11000.0,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "verilen",
+   "start_ms": 11212.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "dairesel",
+   "start_ms": 11625.0,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "hareketler",
+   "start_ms": 12150.0,
+   "dur_ms": 587.5
+  },
+  {
+   "word": "çizer",
+   "start_ms": 12737.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "Bu",
+   "start_ms": 14350.0,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "dans",
+   "start_ms": 14800.0,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "sadece",
+   "start_ms": 15062.5,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "yakında",
+   "start_ms": 15587.5,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "besin",
+   "start_ms": 15975.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "olduğunu",
+   "start_ms": 16300.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "haber",
+   "start_ms": 16712.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "verir",
+   "start_ms": 17075.0,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "ancak",
+   "start_ms": 17312.5,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "kesin",
+   "start_ms": 17700.0,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "bir",
+   "start_ms": 18062.5,
+   "dur_ms": 175.0
+  },
+  {
+   "word": "yön",
+   "start_ms": 18237.5,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "bilgisi",
+   "start_ms": 18462.5,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "içermez",
+   "start_ms": 18850.0,
+   "dur_ms": 662.5
+  },
+  {
+   "word": "diğer",
+   "start_ms": 19687.5,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "arılar",
+   "start_ms": 20025.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "kovandan",
+   "start_ms": 20412.5,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "çıkıp",
+   "start_ms": 20975.0,
+   "dur_ms": 275.0
+  },
+  {
+   "word": "kâşif",
+   "start_ms": 21287.5,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "arının",
+   "start_ms": 21625.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "üzerindeki",
+   "start_ms": 21925.0,
+   "dur_ms": 512.5
+  },
+  {
+   "word": "çiçek",
+   "start_ms": 22437.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "kokusunu",
+   "start_ms": 22787.5,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "takip",
+   "start_ms": 23275.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "ederek",
+   "start_ms": 23675.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "kaynağı",
+   "start_ms": 24012.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "bulur",
+   "start_ms": 24412.5,
+   "dur_ms": 325.0
+  }
+ ]
+}

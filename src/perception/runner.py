@@ -13,7 +13,12 @@ boundaries and timer ticks fell at nearly the same moment, and with small timing
 jitter one tick saw no new window (a repeated row) and the next saw two (one lost).)
 
 Frames and landmarks stay in this thread's memory; only the per-second numbers
-leave it (proposal Sec. 6).
+leave it (proposal Sec. 6). face_position() gives the robot a smoothed face centre
+(two numbers, image fraction) for the gaze-following eyes; it is not logged.
+
+Warm-up: `ready` is set only after perception.warmup_frames frames have gone through
+the landmarker. The first inferences are slow (model and delegate initialisation); if
+they fall into the intro audio, the busy CPU makes the audio stutter.
 
 mock.MockPerception has the same interface without a camera: the score is set from
 the keyboard (run_session --mock).
@@ -29,14 +34,15 @@ import time
 from .camera import Camera
 
 from .calibration import Calibrator
-from .engagement import EngagementScorer
+from .engagement import META_KEYS, EngagementScorer, calibration_e_stats
 from .features import FeatureExtractor
 from .landmarks import FaceLandmarks
 from .window import FrameThrottle, SecondSummary, SecondWindow
 
 NAN = float("nan")
-_META = ("t_start_ms", "n_frames", "valid", "face_ratio")
 MAX_PENDING = 30
+FACE_POS_TAU_S = 0.35      # smoothing of the face centre for the robot's gaze
+FACE_POS_HOLD_S = 0.7      # face_position() returns None after this long without a face
 
 
 class PerceptionRunner:
@@ -56,6 +62,9 @@ class PerceptionRunner:
         self._pending: list[dict] = []
         self._proc_sum = 0.0          # processing time of the frames of the current window
         self._proc_n = 0
+        self.warmup_frames = int(cfg["perception"].get("warmup_frames", 0))
+        self._face_pos: tuple[float, float] | None = None
+        self._face_t = -1e9
 
     # --- control (main thread) ----------------------------------------------------
     def start(self) -> "PerceptionRunner":
@@ -97,6 +106,28 @@ class PerceptionRunner:
             if self._scorer is not None:
                 self._scorer.reset()
 
+    def face_position(self) -> tuple[float, float] | None:
+        """Smoothed face centre (x, y) as a fraction of the raw (non-mirrored) camera
+        image, or None if no face was seen recently."""
+        with self._lock:
+            if self._face_pos is None or time.monotonic() - self._face_t > FACE_POS_HOLD_S:
+                return None
+            return self._face_pos
+
+    def _update_face_pos(self, res, now: float) -> None:
+        if not res.face_found or res.landmarks is None:
+            return
+        x = float(res.landmarks[:, 0].mean())
+        y = float(res.landmarks[:, 1].mean())
+        with self._lock:
+            if self._face_pos is None or now - self._face_t > FACE_POS_HOLD_S:
+                self._face_pos = (x, y)
+            else:
+                a = 1.0 - math.exp(-(now - self._face_t) / FACE_POS_TAU_S)
+                px, py = self._face_pos
+                self._face_pos = (px + a * (x - px), py + a * (y - py))
+            self._face_t = now
+
     def wait_windows(self, timeout: float) -> list[dict]:
         """Windows finished since the last call (oldest first); waits up to `timeout`
         seconds for one. Empty list on timeout."""
@@ -117,18 +148,26 @@ class PerceptionRunner:
                 self._cal = Calibrator.from_config(cfg, extractor=fx, window=win)
             with Camera.from_config(cfg) as cam, FaceLandmarks() as fl:
                 last_id = 0
+                warm = self.warmup_frames
                 while self._running:
                     frame, frame_id, frame_time = cam.get_latest_frame()
                     if frame is None or frame_id == last_id:
                         time.sleep(0.003)
                         continue
                     last_id = frame_id
+                    if warm > 0:            # warm-up: run the model, discard the result
+                        fl.detect(frame, int(frame_time * 1000))
+                        del frame
+                        warm -= 1
+                        continue
                     self.ready = True
                     if not throttle.ready(frame_time):
                         continue
                     t0 = time.perf_counter()
-                    f = fx.compute(fl.detect(frame, int(frame_time * 1000)))
+                    res = fl.detect(frame, int(frame_time * 1000))
                     del frame
+                    self._update_face_pos(res, time.monotonic())
+                    f = fx.compute(res)
                     for s in win.add(f):        # windows finished BEFORE this frame
                         self._on_second(s)
                     self._proc_sum += time.perf_counter() - t0
@@ -148,15 +187,19 @@ class PerceptionRunner:
             if self._calibrating:
                 if self._cal.add(s) is not None:
                     b = self._cal.baseline
-                    self._cal_result = {"ok": self._cal.ok, "n_valid": b.n_valid,
-                                        "n_seconds": b.n_seconds, "reference": b.reference_text()}
                     self._scorer = EngagementScorer.from_config(self.cfg, b)
+                    e_mean, e_sd = calibration_e_stats(self._scorer, self._cal.phase2_rows)
+                    self._cal_result = {"ok": self._cal.ok, "n_valid": b.n_valid,
+                                        "n_seconds": b.n_seconds, "reference": b.reference_text(),
+                                        "e_mean": e_mean, "e_sd": e_sd}
                     self._calibrating = False
             elif self._scorer is not None:
                 state = dict(self._scorer.update(s))
             if state is None:   # calibrating / not calibrated yet: signals without a score
-                state = {"score": NAN, "instant": NAN, "valid": s.valid, "face_ratio": s.face_ratio,
-                         "sub": {}, "raw": {k: v for k, v in row.items() if k not in _META}}
+                # (the face-lost rule is not applied here: away = 0)
+                state = {"score": NAN, "instant": NAN, "valid": s.valid, "away": 0,
+                         "face_ratio": s.face_ratio, "sub": {},
+                         "raw": {k: v for k, v in row.items() if k not in META_KEYS}}
             self._window_id += 1
             state.update(window_id=self._window_id, window_end_mono=(s.t_start_ms + 1000) / 1000.0,
                          n_frames=s.n_frames, proc_ms=proc_ms)
