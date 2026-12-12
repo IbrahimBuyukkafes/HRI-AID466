@@ -198,3 +198,27 @@ Every algorithm change made before the pilot can be switched back to the old beh
 - **Regenerating robot audio** (`scripts/generate_audio.py`) needs internet and ffmpeg; playback does not. It backs up `assets/audio/` first. `--timing-only` writes only the word timing and keeps the mp3 files. See [src/robot/README.md](src/robot/README.md).
 - **Audio start-up:** the perception thread reports "ready" only after `perception.warmup_frames` frames went through the model (the first inferences are slow and made the intro audio stutter), all lip-sync data incl. the intro is decoded before the session, and the mixer buffer is `session.audio_buffer`.
 - **Privacy:** webcam frames are processed in memory only; no video, image, audio or landmark coordinates are written to disk. The robot's gaze target (the face centre, two numbers) stays in memory and is not logged.
+
+## Robot UI Update - Setup Notes
+
+- Recommended Python version: 3.11 (stable release).
+- Tested MediaPipe version: 0.10.32.
+- Place the MediaPipe Face Landmarker model at:
+  models/face_landmarker.task
+
+On Linux, use the following locale settings to avoid
+MediaPipe initialization issues:
+
+    export LC_ALL=C.UTF-8
+    export LANG=C.UTF-8
+
+Mock experiment with dashboard:
+
+    python scripts/run_session.py --participant TEST01 --sequence 2 --mock --dashboard
+
+Fullscreen participant mode:
+
+    python scripts/run_session.py --participant P01 --sequence 1 --fullscreen
+
+F2 toggles the dashboard when dashboard mode is enabled.
+Mock experiment data must not be included in real study results.
