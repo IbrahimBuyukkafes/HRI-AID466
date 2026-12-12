@@ -63,6 +63,8 @@ Keys:  ESC = abort safely (logged as aborted)   P = pause / resume (during the b
 from __future__ import annotations
 
 import argparse
+import math
+from collections import deque
 import json
 import sys
 import threading
@@ -78,6 +80,8 @@ from src.adaptation.policy import AdaptationPolicy, personal_threshold  # noqa: 
 from src.datalog.session_logger import (  # noqa: E402
     RAW_SIGNALS, SessionLogger, detail, log_paths, logs_exist,
 )
+
+from src import questionnaires as forms
 
 NAN = float("nan")
 TEXT_COLOR = (225, 232, 240)
@@ -170,6 +174,8 @@ def parse_args(cfg: dict) -> argparse.Namespace:
                     help="yoked control: B blocks run as C, replaying this log's B adaptations")
     ap.add_argument("--validation", action="store_true",
                     help="detector validation: boredom rating 1-5 after every segment, observer key G")
+    ap.add_argument("--fullscreen", action="store_true", help="fullscreen participant display")
+    ap.add_argument("--dashboard", action="store_true", help="visible monitoring panel: demonstration/internal testing only")
     return ap.parse_args()
 
 
@@ -222,7 +228,9 @@ class SessionApp:
         self.sess = cfg["session"]
         self.pol_cfg = cfg["policy"]
         self.tick_timeout_s = float(self.sess["tick_timeout_s"])
-        self.data_dir = ROOT / self.sess["data_dir"]
+        self.data_dir = ROOT / self.sess["data_dir"] / ("mock" if args.mock else "validation" if args.validation else "study")
+        self.abort_type = Abort
+        self.materials = forms.load_materials(ROOT) if not args.validation else None
         self.bg = BACKGROUND_COLOR
         self.fps = FPS
 
@@ -231,15 +239,22 @@ class SessionApp:
         pygame.mixer.pre_init(buffer=int(self.sess.get("audio_buffer", 2048)))
         pygame.init()
         pygame.mixer.init()
-        flags = pygame.FULLSCREEN if self.sess.get("fullscreen") else 0
+        flags = pygame.FULLSCREEN if (self.sess.get("fullscreen") or args.fullscreen) else 0
         self.screen = pygame.display.set_mode((0, 0) if flags else (WINDOW_WIDTH, WINDOW_HEIGHT), flags)
         pygame.display.set_caption(WINDOW_TITLE)
+        self.dashboard = args.dashboard
+        self.dashboard_enabled = args.dashboard
+        pygame.mouse.set_visible(self.dashboard)
         self.clock = pygame.time.Clock()
         self.font = pygame.font.SysFont("segoeui,arial,dejavusans", 34)
         self.small = pygame.font.SysFont("segoeui,arial,dejavusans", 20)
 
+        self.monitor_font = pygame.font.SysFont("dejavusans", 17, bold=True)
+        self.monitor_small = pygame.font.SysFont("dejavusans", 12)
+
         # the robot draws on a fixed-size stage that is centred on the screen
         self.stage = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
+        self._background_cache = {}
         self._show("Hazırlanıyor...")
         rob = cfg.get("robot", {})
         self.expressions = bool(rob.get("expressions", True)) and not args.static
@@ -281,12 +296,17 @@ class SessionApp:
         self._tick_thread: threading.Thread | None = None
         self._tick_stop = threading.Event()
         self._tick_error: str | None = None
+        self.monitor_history = deque(maxlen=180)
+        self.monitor_latest = {}
+        self.monitor_adaptations = deque(maxlen=3)
         self.start_mono = time.monotonic()
 
     # --- main flow -----------------------------------------------------------------
     def run(self) -> int:
         status = "completed"
         try:
+            if self.materials is not None:
+                self._pre_forms()
             self.perception.start()
             self._wait_ready()
             self.logger = SessionLogger(self.args.participant, self.data_dir)
@@ -307,6 +327,8 @@ class SessionApp:
                 if i > 1:
                     self._questionnaire_break()
                 self._block(i, key, cond, topic)
+                if self.materials is not None:
+                    self._post_forms(i, cond, topic)
             self._set_phase("end")
             self._stop_ticks()
             self.logger.log_event("session_end", "status=completed")
@@ -415,6 +437,9 @@ class SessionApp:
             self.block_start_mono = self.feed_from_mono = time.monotonic()
             self._set_phase("block", i, cond, topic)
             self.n_adaptations = 0
+            self.monitor_history.clear()
+            self.monitor_adaptations.clear()
+            self.monitor_latest = {}
             extra = {"random_at": "-".join(str(s + 1) for s in self.policy.random_boundaries)} if cond == "C" else {}
             if cond == "C" and self.yoked is not None:
                 src, src_topic, plan = self.yoked
@@ -447,6 +472,7 @@ class SessionApp:
                         strategy = self.policy.decide_next_strategy(t)
                         if strategy != self.policy.default_strategy:
                             self.n_adaptations += 1
+                            self.monitor_adaptations.append((t, self.robot.get_status()["segment"], strategy))
                             self.logger.log_event("adaptation_triggered", detail(
                                 segment=self.robot.get_status()["segment"], strategy=strategy,
                                 reason=self.policy.last_reason, low_run_s=run))
@@ -488,17 +514,43 @@ class SessionApp:
                                                       reason=self.policy.last_reason,
                                                       flag=int(flag), low_run_s=low_run_s))
 
+    def _form_rows(self, questions, answers, block=0, cond="", topic=""):
+        rows, scores = forms.score_block(questions, answers)
+        base = dict(participant_id=self.args.participant, sequence=self.args.sequence,
+                    mode="mock" if self.args.mock else "camera", block=block, condition=cond, topic=topic)
+        forms.write_rows(self.data_dir / f"{self.args.participant}_answers.csv", [dict(base, **r) for r in rows])
+        forms.write_rows(self.data_dir / f"{self.args.participant}_scores.csv", [dict(base, measure=k, value=v) for k,v in scores.items()])
+
+    def _pre_forms(self):
+        self._set_phase("pre_forms")
+        consent = forms.form(self, [dict(id="consent", title="Oturum öncesi", text="Deneyci bilgilendirme ve imzalı onam işlemini tamamladı mı?" if not self.args.mock else "Bu bir kamerasız yazılım testidir. Devam etmek istiyor musunuz?", choices=[(True,"Evet"),(False,"Hayır")])])
+        if not consent[0]: raise Abort()
+        qs = forms.pre_questions(self.materials)
+        answers = forms.form(self, qs)
+        values = dict(zip([q["id"] for q in qs],answers))
+        if not self.args.mock and (values["age"] < 18 or any(values["familiarity_"+q["topic_id"]] >= q["exclusion_threshold"] for q in self.materials["pre_post_forms"]["topic_familiarity"])):
+            print("Katılımcı yaş/aşinalık kriterini karşılamıyor; oturum başlatılmadı.")
+            raise Abort()
+        self._form_rows(qs, answers)
+
+    def _post_forms(self, block, cond, topic):
+        self._set_phase("questionnaire", block, cond, topic)
+        self.logger.log_event("questionnaire_start", detail(block=block, condition=cond))
+        qs = forms.block_questions(self.materials, topic)
+        answers = forms.form(self, qs)
+        self._form_rows(qs, answers, block, cond, topic)
+        self.logger.log_event("questionnaire_end", detail(block=block, condition=cond))
+
     def _questionnaire_break(self) -> None:
         self._set_phase("break")
         self.logger.log_event("break_start")
-        lines = [("Lütfen anketleri doldurun.", TEXT_COLOR),
-                 ("Bitirdiğinizde deneyciye haber verin.", DIM_COLOR),
-                 ("(Deneyci: devam için SPACE)", DIM_COLOR)]
+        duration = 0 if self.validation else 5 if self.args.mock else 90
+        start = time.monotonic()
         while True:
             _, keys = self._pump()
-            if self.pg.K_SPACE in keys:
-                break
-            self._show_lines(lines)
+            remaining = max(0, math.ceil(duration - (time.monotonic()-start)))
+            if not remaining and self.pg.K_SPACE in keys: break
+            self._show_lines([("Mola", TEXT_COLOR), (f"Kalan süre: {remaining} saniye" if remaining else "Devam etmek için SPACE", DIM_COLOR)])
         self.logger.log_event("break_end")
 
     def _thanks(self) -> None:
@@ -530,6 +582,9 @@ class SessionApp:
             if ev.type == pg.KEYDOWN:
                 if ev.key == pg.K_ESCAPE:
                     raise Abort()
+                if ev.key == pg.K_F2 and self.dashboard_enabled:
+                    self.dashboard = not self.dashboard
+                    pg.mouse.set_visible(self.dashboard)
                 if ev.key == pg.K_p and self.phase == "block":
                     self._toggle_pause()
                 if ev.key == pg.K_g and self.validation and self.phase == "block" and not self.paused:
@@ -640,6 +695,9 @@ class SessionApp:
                 row.update({k: raw[k] for k in RAW_SIGNALS if k in raw})
                 row.update({f"sub_{k}": v for k, v in (w.get("sub") or {}).items()
                             if f"sub_{k}" in lg.tick_cols})
+            if in_block:
+                self.monitor_latest = dict(row)
+                self.monitor_history.append((t, score if not self.paused else NAN))
             lg.log_tick(**row)
             if newly:
                 lg.log_event("disengaged", detail(block=self.block_no, low_run_s=self.policy.low_run_s,
@@ -659,38 +717,161 @@ class SessionApp:
             print(f"Statik robot gorseli cizildi: {path}")
         return self.pg.image.load(str(path)).convert()
 
-    def _blit_stage(self, surf) -> None:
+    def _gradient(self, size):
+        pg = self.pg
+        if size not in self._background_cache:
+            w, h = size
+            surf = pg.Surface(size).convert()
+            top, bottom = (24, 34, 56), (8, 13, 24)
+            for y in range(h):
+                t = y / max(1, h - 1)
+                c = tuple(round(a + (b-a)*t) for a,b in zip(top,bottom))
+                pg.draw.line(surf, c, (0,y), (w-1,y))
+            self._background_cache[size] = surf
+        return self._background_cache[size]
+
+    def _available_width(self):
+        sw = self.screen.get_width()
+        return sw - min(350, sw // 3) - 24 if self.dashboard else sw
+
+    def _blit_stage(self, surf, footer=False) -> None:
+        # Crop unused stage margins, not the robot itself. Same scale in A/B/C.
         sw, sh = self.screen.get_size()
         w, h = surf.get_size()
-        self.screen.blit(surf, ((sw - w) // 2, (sh - h) // 2))
+        crop = self.pg.Rect(max(0, w//2-270), max(0,h//2-195), min(w,540), min(h,440))
+        crop = crop.clip(surf.get_rect())
+        surf = surf.subsurface(crop)
+        w, h = surf.get_size()
+        available = self._available_width()
+        area_h = sh - 120 if footer else sh - 64
+        scale = min((available-32)/w, area_h/h, 1.25)
+        size = (max(1, round(w*scale)), max(1, round(h*scale)))
+        # Match the gradient across the whole stage by drawing into an alpha surface.
+        surf = self.pg.transform.smoothscale(surf.convert_alpha(), size)
+        self.screen.blit(surf, ((available-size[0])//2, (area_h-size[1])//2+24))
 
     def _draw_robot(self, footer: str | None = None, progress: float | None = None) -> None:
-        self.screen.fill(self.bg)
+        self.screen.blit(self._gradient(self.screen.get_size()), (0,0))
         if self.static_img is not None:
-            self._blit_stage(self.static_img)
+            self._blit_stage(self.static_img, bool(footer))
         else:
             self.stage.fill(self.bg)
             self.robot.draw()
-            self._blit_stage(self.stage)
+            # The existing avatar uses opaque drawing primitives; use a colorkey
+            # on the stage only so the full-screen gradient remains continuous.
+            self.stage.set_colorkey(self.bg)
+            self._blit_stage(self.stage, bool(footer))
         sw, sh = self.screen.get_size()
+        available = self._available_width()
         if footer:
             s = self.small.render(footer, True, DIM_COLOR)
-            self.screen.blit(s, ((sw - s.get_width()) // 2, sh - 70))
+            self.screen.blit(s, ((available - s.get_width()) // 2, sh - 70))
         if progress is not None:
-            w = sw // 3
-            x = (sw - w) // 2
+            w = available // 2
+            x = (available - w) // 2
             self.pg.draw.rect(self.screen, (40, 50, 65), (x, sh - 35, w, 6), border_radius=3)
-            self.pg.draw.rect(self.screen, DIM_COLOR, (x, sh - 35, int(w * progress), 6), border_radius=3)
+            self.pg.draw.rect(self.screen, DIM_COLOR, (x, sh - 35, int(w * max(0,min(1,progress))), 6), border_radius=3)
         if self.paused:
             s = self.font.render("DURAKLATILDI (P = devam)", True, WARN_COLOR)
-            self.screen.blit(s, ((sw - s.get_width()) // 2, 30))
+            self.screen.blit(s, ((available - s.get_width()) // 2, 30))
+        if self.dashboard:
+            self._draw_dashboard()
         self.pg.display.flip()
+
+    def _draw_dashboard(self):
+        """Read-only view of existing tick data; never feeds the policy."""
+        pg = self.pg
+        with self.lock:
+            history = list(self.monitor_history)
+            row = dict(self.monitor_latest)
+            threshold = self.policy.threshold
+            phase, condition, count = self.phase, self.condition, self.n_adaptations
+            state = self.policy.state(self.logger.t_session() if self.logger else 0.0)
+            reason = self.policy.last_reason
+            events = list(self.monitor_adaptations)
+            elapsed = self.logger.t_session() if self.logger else 0.0
+            total = self.robot.get_status()["total_segments"]
+        sw, sh = self.screen.get_size()
+        w = min(350, sw // 3)
+        x, y = sw - w - 12, 12
+        h = sh - 24
+        pg.draw.rect(self.screen, (13, 23, 39), (x, y, w, h), border_radius=16)
+        pg.draw.rect(self.screen, (51, 72, 95), (x, y, w, h), width=1, border_radius=16)
+        font = self.monitor_font
+        tiny = self.monitor_small
+        cyan = (103, 232, 249)
+        amber = (251, 191, 36)
+        def text(value, px, py, color=TEXT_COLOR, f=font):
+            self.screen.blit(f.render(str(value), True, color), (px, py))
+        def number(value, digits=2):
+            try:
+                v = float(value)
+                return f"{v:.{digits}f}" if math.isfinite(v) else "--"
+            except (ValueError, TypeError):
+                return "--"
+        text("EXPERIMENT MONITOR", x+14, y+13, cyan)
+        text("MOCK / TEST" if self.args.mock else "CAMERA / DEMO", x+14, y+38, amber, tiny)
+        text(f"{self.args.participant} | {phase} | {condition or '-'}", x+14, y+60, DIM_COLOR, tiny)
+        score_text = number(row.get("score"))
+        score_color = DIM_COLOR if score_text == "--" else ((251, 191, 36) if float(score_text) < threshold else (74, 222, 128))
+        text("Engagement: " + score_text, x+14, y+83, score_color)
+        text("Threshold: " + number(threshold), x+14, y+111, DIM_COLOR, tiny)
+        gx, gy = x+32, y+146
+        gw, gh = w-48, max(65, min(150, h//4))
+        for v in (0, .5, 1):
+            yy = gy+round((1-v)*gh)
+            pg.draw.line(self.screen, (43, 60, 78), (gx,yy),(gx+gw,yy))
+            text(f"{v:g}",x+7,yy-7,DIM_COLOR,tiny)
+        ty = gy+round((1-max(0,min(1,threshold)))*gh)
+        pg.draw.line(self.screen, amber, (gx,ty),(gx+gw,ty))
+        if history:
+            end = history[-1][0]
+            previous = None
+            for t, score in history:
+                if t < end-60 or not math.isfinite(score):
+                    previous = None
+                    continue
+                pt = (gx+round((t-end+60)/60*gw), gy+round((1-max(0,min(1,score)))*gh))
+                if previous is not None and t-previous[0] <= 2.5:
+                    pg.draw.line(self.screen,cyan,previous[1],pt,2)
+                pg.draw.circle(self.screen,cyan,pt,2)
+                previous = (t,pt)
+        text("Last 60 s | gaps = missing / paused", x+14, gy+gh+8, DIM_COLOR,tiny)
+        ratio = row.get("face_ratio")
+        face = number(float(ratio)*100,1)+"%" if ratio is not None and math.isfinite(float(ratio)) else "--"
+        rows = [f"Face ratio (last window): {face}",
+                f"Fresh: {row.get('fresh','--')} | Away: {row.get('away','--')}",
+                f"Segment: {row.get('segment_idx','--')} / {total or '--'}",
+                f"Strategy: {row.get('strategy') or '--'}",
+                f"Low counter: {number(state['low_run_s'],1)} s",
+                f"Disengaged flag: {state['disengaged_flag']}",
+                f"Cooldown: {number(state['cooldown_left_s'],1)} s",
+                f"Adaptations (block): {count}",
+                f"Last decision: {reason or '--'}"]
+        yy = gy+gh+30
+        step = max(15,min(22,(y+h-115-yy)//len(rows)))
+        for line in rows:
+            if yy+step > y+h-35: break
+            text(line,x+14,yy,TEXT_COLOR,tiny)
+            yy += step
+        if yy + 45 < y+h-35:
+            pg.draw.line(self.screen,(43,60,78),(x+14,yy+3),(x+w-14,yy+3))
+            yy += 12
+            text(f"Session: {int(elapsed)//60:02d}:{int(elapsed)%60:02d}  |  Recent adaptations",x+14,yy,cyan,tiny)
+            yy += 21
+            for et, seg, strat in reversed(events):
+                if yy+15 >= y+h-30: break
+                text(f"{int(et)//60:02d}:{int(et)%60:02d}  S{seg}  {strat.replace('_',' ')}",x+14,yy,TEXT_COLOR,tiny)
+                yy += 17
+            if not events and yy+15 < y+h-30:
+                text("No adaptations in this block",x+14,yy,DIM_COLOR,tiny)
+        text("F2: hide panel | P: pause | ESC: exit", x+14,y+h-24,DIM_COLOR,tiny)
 
     def _show(self, text: str) -> None:
         self._show_lines([(text, TEXT_COLOR)])
 
     def _show_lines(self, lines: list[tuple[str, tuple]]) -> None:
-        self.screen.fill(self.bg)
+        self.screen.blit(self._gradient(self.screen.get_size()), (0,0))
         sw, sh = self.screen.get_size()
         y = sh // 2 - len(lines) * 26
         for i, (text, color) in enumerate(lines):
@@ -729,16 +910,22 @@ def main() -> int:
     elif cfg["policy"].get("c_mode", "random") == "yoked" and any(c == "C" for _, c, _ in blocks):
         print("HATA: policy.c_mode yoked ama --yoked-from verilmedi.")
         return 2
+    if not args.validation and any(t not in forms.load_materials(ROOT)["quizzes"] for _,_,t in blocks):
+        print("Bu içerik için quiz bulunamadı; doğrulama modu veya ana içerik kullanın."); return 2
     check_content(cfg, content_path, blocks)
 
-    data_dir = ROOT / sess["data_dir"]
-    if logs_exist(args.participant, data_dir):
+    data_dir = ROOT / sess["data_dir"] / ("mock" if args.mock else "validation" if args.validation else "study")
+    if not __import__("re").fullmatch(r"[A-Za-z0-9_-]+", args.participant):
+        print("Geçersiz katılımcı kodu."); return 2
+    if logs_exist(args.participant, data_dir) or (data_dir / f"{args.participant}_answers.csv").exists():
         print(f"HATA: {args.participant} icin log zaten var ({data_dir}). Uzerine yazilmaz; baska bir ID kullanin.")
         return 2
     topics = [t for _, _, t in blocks]
     if len(set(topics)) < len(topics) and label != "test":
         print(f"UYARI: iki blok ayni konuyu kullaniyor ({topics}); config session.topics'i ikinci konu "
               f"eklenince guncelleyin.")
+    if args.dashboard:
+        print("UYARI: dashboard sadece demo / ekip ici test icin; katilimci deneyinde kullanmayin.")
     print(f"Katilimci {args.participant}, sira {args.sequence}, icerik {content_path.name} ({label}): "
           + " / ".join(f"{k}-{c} ({t})" for k, c, t in blocks)
           + (" [MOCK]" if args.mock else "") + (" [STATIC]" if args.static else "")
