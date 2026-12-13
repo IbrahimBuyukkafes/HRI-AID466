@@ -13,7 +13,7 @@ from pathlib import Path
 from src.datalog.session_logger import parse_detail
 
 NAN = float("nan")
-TEXT_COLS = {"participant_id", "phase", "condition", "topic", "strategy"}
+TEXT_COLS = {"participant_id", "phase", "condition", "topic", "strategy", "context", "label"}
 
 
 def fnum(s) -> float:

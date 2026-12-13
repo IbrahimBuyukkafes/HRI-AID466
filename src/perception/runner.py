@@ -34,6 +34,7 @@ import time
 from .camera import Camera
 
 from .calibration import Calibrator
+from .detector import make_scorer
 from .engagement import META_KEYS, EngagementScorer, calibration_e_stats
 from .features import FeatureExtractor
 from .landmarks import FaceLandmarks
@@ -65,6 +66,7 @@ class PerceptionRunner:
         self.warmup_frames = int(cfg["perception"].get("warmup_frames", 0))
         self._face_pos: tuple[float, float] | None = None
         self._face_t = -1e9
+        self._context = "idle"
 
     # --- control (main thread) ----------------------------------------------------
     def start(self) -> "PerceptionRunner":
@@ -105,6 +107,17 @@ class PerceptionRunner:
         with self._lock:
             if self._scorer is not None:
                 self._scorer.reset()
+
+    def set_context(self, context: str) -> None:
+        """Robot context for the evidence model (perception.detector hmm): idle, speaking,
+        question_window, post_event. Set by the session app's main loop."""
+        with self._lock:
+            self._context = context
+            self._scorer_set_context()
+
+    def _scorer_set_context(self) -> None:      # call with self._lock held
+        if self._scorer is not None and hasattr(self._scorer, "set_context"):
+            self._scorer.set_context(self._context)
 
     def face_position(self) -> tuple[float, float] | None:
         """Smoothed face centre (x, y) as a fraction of the raw (non-mirrored) camera
@@ -187,7 +200,8 @@ class PerceptionRunner:
             if self._calibrating:
                 if self._cal.add(s) is not None:
                     b = self._cal.baseline
-                    self._scorer = EngagementScorer.from_config(self.cfg, b)
+                    self._scorer = make_scorer(self.cfg, b)
+                    self._scorer_set_context()
                     e_mean, e_sd = calibration_e_stats(self._scorer, self._cal.phase2_rows)
                     self._cal_result = {"ok": self._cal.ok, "n_valid": b.n_valid,
                                         "n_seconds": b.n_seconds, "reference": b.reference_text(),

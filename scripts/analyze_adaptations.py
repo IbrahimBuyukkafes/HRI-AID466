@@ -25,6 +25,14 @@ Output (folder --out-dir, default analysis_out/, ignored by git):
                            one panel per group, the "no flag" mean in gray in every panel
 Several boundaries of one participant are not independent; with few participants read
 the intervals as descriptive.
+
+--ips (policy.strategy_order: random; the choice probability p of every adaptation is in
+the adaptation_triggered event): off-policy estimate of "what would the score change be if
+the robot ALWAYS used strategy s when it detects disengagement", for every s, from the B
+adaptations:  IPS(s) = 1/N * sum 1[a_i = s] / p_i * delta_i   and the self-normalised
+SNIPS(s) = sum(1[a_i = s] / p_i * delta_i) / sum(1[a_i = s] / p_i), with a bootstrap 95 %
+interval over participants. With strategy_order rotate the choice is deterministic (p = 1)
+and the estimate is biased by the order: the script says so. Output: adaptations_ips.csv
 """
 
 from __future__ import annotations
@@ -70,11 +78,16 @@ def ci95(v):
     return m, stats.t.ppf(0.975, n - 1) * sd / math.sqrt(n)
 
 
-def boundaries(session):
-    """[(block, condition, segment number, group, t)] for every segment start but the first."""
+def boundaries(session, with_p: bool = False):
+    """[(block, condition, segment number, group, t)] for every segment start but the first.
+    with_p: a 6th item, (p, order) of the adaptation_triggered event before it, or None."""
     out = []
     cur = None
+    last_trig = None
     for e in session.events:
+        if e.event == "adaptation_triggered":
+            last_trig = (fnum(e.d.get("p", "nan")), e.d.get("order", ""), e.t)
+            continue
         if e.event == "block_start":
             cur = e.d.get("condition", "?"), int(fnum(e.d.get("block", 0)))
         elif e.event in ("block_end", "aborted"):
@@ -91,7 +104,13 @@ def boundaries(session):
                 group = "flag, no adaptation"
             else:
                 group = REF_GROUP
-            out.append((blk, cond, int(fnum(e.d.get("segment", 0))), group, e.t))
+            item = (blk, cond, int(fnum(e.d.get("segment", 0))), group, e.t)
+            if with_p:
+                trig = last_trig if (reason == "disengaged" and last_trig is not None
+                                     and abs(last_trig[2] - e.t) < 1.0) else None
+                item = item + ((trig[0], trig[1]) if trig else None,)
+            out.append(item)
+            last_trig = None
     return out
 
 
@@ -119,6 +138,8 @@ def main() -> int:
     ap.add_argument("--out-dir", default=str(ROOT / "analysis_out"))
     ap.add_argument("--include-mock", action="store_true", help="also use --mock logs (keyboard scores)")
     ap.add_argument("--no-plot", action="store_true")
+    ap.add_argument("--ips", action="store_true", help="off-policy strategy comparison (strategy_order random)")
+    ap.add_argument("--boot", type=int, default=2000, help="bootstrap resamples for --ips")
     args = ap.parse_args()
     w = args.window
 
@@ -133,9 +154,10 @@ def main() -> int:
         if ses.start.get("perception") == "mock" and not args.include_mock:
             continue
         used.append(ses.pid)
-        for blk, cond, seg, group, t0 in boundaries(ses):
+        for blk, cond, seg, group, t0, pr in boundaries(ses, with_p=True):
             al = aligned(ses, t0, blk, w)
-            row = dict(participant=ses.pid, block=blk, condition=cond, segment=seg, group=group, t=round(t0, 3))
+            row = dict(participant=ses.pid, block=blk, condition=cond, segment=seg, group=group, t=round(t0, 3),
+                       p=pr[0] if pr else NAN, order=pr[1] if pr else "")
             for s in SIGNALS:
                 before = mean([v for k, v in al[s].items() if k < 0])
                 after = mean([v for k, v in al[s].items() if k > 0])
@@ -186,9 +208,60 @@ def main() -> int:
     if not args.no_plot:
         plot(series, [g for g in groups if g != REF_GROUP], w, out / "adaptations_aligned.png",
              {r["group"]: r["n"] for r in summary})
+    if args.ips:
+        ips(rows, out, args.boot)
     print(f"Yazildi: {out / 'adaptations_events.csv'}, {out / 'adaptations_summary.csv'}"
           + ("" if args.no_plot else f", {out / 'adaptations_aligned.png'}"))
     return 0
+
+
+def ips_estimates(rows, strategies, signal="score"):
+    """{s: (IPS, SNIPS, n_chosen)} over B adaptations with a known p."""
+    rs = [r for r in rows if r["condition"] == "B" and r["group"].startswith("B ")
+          and not math.isnan(r.get("p", NAN)) and r["p"] > 0 and not math.isnan(r[f"{signal}_delta"])]
+    out = {}
+    n = len(rs)
+    for s in strategies:
+        num = sum(r[f"{signal}_delta"] / r["p"] for r in rs if r["group"] == f"B {s}")
+        den = sum(1.0 / r["p"] for r in rs if r["group"] == f"B {s}")
+        k = sum(1 for r in rs if r["group"] == f"B {s}")
+        out[s] = (num / n if n else NAN, num / den if den else NAN, k)
+    return out, rs
+
+
+def ips(rows, out: Path, n_boot: int) -> None:
+    import random
+    strategies = sorted({r["group"][2:] for r in rows if r["group"].startswith("B ")})
+    est, used = ips_estimates(rows, strategies)
+    if not used:
+        print("\nIPS: olasilik (p) iceren B uyarlamasi yok (eski log veya hic uyarlama yok).")
+        return
+    orders = {r["order"] for r in used}
+    print(f"\nIPS / SNIPS (B uyarlamalari, n = {len(used)}, strategy_order: {', '.join(sorted(orders))})")
+    if orders != {"random"}:
+        print("  UYARI: strategy_order random degil (p = 1): secim deterministik, tahmin sira etkisiyle yanli.")
+    pids = sorted({r["participant"] for r in used})
+    rng = random.Random(0)
+    boots = {s: [] for s in strategies}
+    for _ in range(n_boot):
+        samp = [r for p in (rng.choice(pids) for _ in pids) for r in used if r["participant"] == p]
+        e, _ = ips_estimates(samp, strategies)
+        for s in strategies:
+            if not math.isnan(e[s][1]):
+                boots[s].append(e[s][1])
+    recs = []
+    print(f"  {'strateji':18s} {'n':>3s} {'IPS':>8s} {'SNIPS':>8s}   {'SNIPS %95 GA (bootstrap, kisi)':>30s}")
+    for s in strategies:
+        b = sorted(boots[s])
+        lo, hi = (b[int(0.025 * len(b))], b[int(0.975 * len(b)) - 1]) if len(b) > 20 else (NAN, NAN)
+        i, sn, k = est[s]
+        print(f"  {s:18s} {k:3d} {i:+8.3f} {sn:+8.3f}   [{lo:+.3f}, {hi:+.3f}]")
+        recs.append(dict(strategy=s, n=k, ips=i, snips=sn, snips_ci_lo=lo, snips_ci_hi=hi))
+    with open(out / "adaptations_ips.csv", "w", newline="", encoding="utf-8") as f:
+        wr = csv.DictWriter(f, fieldnames=list(recs[0]))
+        wr.writeheader()
+        wr.writerows(recs)
+    print("  (aralik sifiri iceriyorsa stratejiler arasinda fark iddia edilemez)")
 
 
 def plot(series, groups, w, path, ns):

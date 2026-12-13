@@ -48,10 +48,12 @@ RAW_SIGNALS = [
     "au_eyeBlinkLeft", "au_eyeBlinkRight", "au_jawOpen",
     "au_browDownLeft", "au_browDownRight", "au_browInnerUp",
     "perclos_long", "perclos_30s", "gaze_h", "gaze_v", "mean_gaze_vratio",
+    # evidence-model signals (src/perception/window.py)
+    "iod", "smile", "nod", "nod_energy", "blink_rate", "blink_dur_mean", "gaze_disp",
 ]
 SUB_SCORES = ["gaze", "head", "eyes", "yawn", "fidget", "au"]
 
-TEXT_COLUMNS = {"participant_id", "phase", "condition", "topic", "strategy"}
+TEXT_COLUMNS = {"participant_id", "phase", "condition", "topic", "strategy", "context", "label"}
 TEXT_MAX_LEN = 40
 
 EVENTS = {
@@ -62,6 +64,8 @@ EVENTS = {
     "boredom_rating", "observer_bored", "observer_label",
     # robot expressions (src/robot/controller.py): type, segment, strategy, word index
     "expression_start",
+    # run_session --scripted (acted protocol)
+    "script_step_start", "script_end",
 }
 EVENT_COLUMNS = ["t_unix", "t_session", "participant_id", "event", "detail"]
 DETAIL_MAX_LEN = 400
@@ -77,7 +81,11 @@ def tick_columns(raw_signals: list[str] | None = None, sub_scores: list[str] | N
              "fresh", "window_id", "window_t", "window_lag_s", "n_frames", "proc_ms",
              "score", "instant", "valid", "face_ratio", "away"]
             + list(raw) + [f"sub_{s}" for s in sub]
-            + ["low_run_s", "disengaged_flag", "cooldown_left_s"])
+            + ["low_run_s", "disengaged_flag", "cooldown_left_s"]
+            # robot context and, with perception.detector hmm, the detector's internals
+            + ["context", "instant_rule", "evidence_p", "p_engaged", "p_drifting", "p_disengaged", "forecast_p"]
+            # run_session --scripted: the acted-protocol label of this second
+            + ["label", "label_transition"])
 
 
 def log_paths(participant_id: str, data_dir: str | Path) -> tuple[Path, Path]:

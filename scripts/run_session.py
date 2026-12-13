@@ -54,6 +54,18 @@ Audio start-up (stutter fix): the perception runner reports `ready` only after
 perception.warmup_frames frames went through the model, the intro's lip-sync data is
 decoded before the session, and the mixer uses a larger buffer (session.audio_buffer).
 
+--scripted PROTOCOL.yaml (acted sessions for the detector, docs/DETECTOR.md): one block
+in condition A (no adaptation, no questionnaires) while timed instructions are shown on
+top of the screen ("look at your phone", ...). Every tick gets the step's label
+(label, label_transition); events script_step_start / script_end. Logs go to
+data/scripted/. The robot keeps narrating (the topic restarts if it ends first).
+
+Robot context (all modes): every frame the main loop derives the robot's context from
+the text-bound cues (controller.active_expression): question_window (the pause after a
+question and perception.context_tail_s afterwards), post_event (perception.post_event_s
+after a curious/surprised cue), speaking, idle. It is logged in every tick and, with
+perception.detector hmm, changes the evidence weights (src/perception/evidence.py).
+
 Keys:  ESC = abort safely (logged as aborted)   P = pause / resume (during the blocks)
        SPACE = continue after the questionnaire screen
        --validation only: 1-5 = boredom rating, G = observer "looks bored" mark
@@ -88,6 +100,28 @@ TEXT_COLOR = (225, 232, 240)
 DIM_COLOR = (148, 163, 184)
 WARN_COLOR = (250, 204, 21)
 READY_TIMEOUT_S = 60.0   # camera + model must come up within this time
+
+
+# detector internals copied from the perception window into the tick row
+DETECTOR_COLS = ("instant_rule", "evidence_p", "p_engaged", "p_drifting", "p_disengaged", "forecast_p")
+
+
+def load_protocol(path: str | Path) -> dict:
+    """Acted protocol: {transition_s, steps: [{dur, label, positive, text}]} with t0/t1 added."""
+    path = Path(path)
+    if not path.is_absolute():
+        path = ROOT / path
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    steps, t = [], 0.0
+    for i, st in enumerate(data.get("steps") or []):
+        for k in ("dur", "label", "positive", "text"):
+            if k not in st:
+                raise SystemExit(f"{path.name}: step {i + 1} has no {k!r}")
+        steps.append(dict(st, positive=int(st["positive"]), dur=float(st["dur"]), t0=t, t1=t + float(st["dur"])))
+        t += float(st["dur"])
+    if not steps:
+        raise SystemExit(f"{path.name}: no steps")
+    return {"name": path.stem, "transition_s": float(data.get("transition_s", 3.0)), "steps": steps}
 
 
 class Abort(Exception):
@@ -155,7 +189,8 @@ def settings_detail(cfg: dict, static: bool = False) -> str:
         expressions=int(bool(cfg.get("robot", {}).get("expressions", True)) and not static),
         mouth="static" if static else cfg.get("robot", {}).get("mouth", "visemes"),
         gaze_follow=int(bool(cfg.get("robot", {}).get("gaze_follow", True)) and not static),
-        scored_aus="-".join(cfg.get("scored_aus") or []) if cfg.get("scored_aus") is not None else "all")
+        scored_aus="-".join(cfg.get("scored_aus") or []) if cfg.get("scored_aus") is not None else "all",
+        detector=p.get("detector", "rule"), strategy_order=pol.get("strategy_order", "rotate"))
 
 
 def parse_args(cfg: dict) -> argparse.Namespace:
@@ -176,6 +211,8 @@ def parse_args(cfg: dict) -> argparse.Namespace:
                     help="detector validation: boredom rating 1-5 after every segment, observer key G")
     ap.add_argument("--fullscreen", action="store_true", help="fullscreen participant display")
     ap.add_argument("--dashboard", action="store_true", help="visible monitoring panel: demonstration/internal testing only")
+    ap.add_argument("--scripted", default=None, metavar="PROTOCOL_YAML",
+                    help="acted session: timed instructions + per-second labels (detector development)")
     return ap.parse_args()
 
 
@@ -228,9 +265,12 @@ class SessionApp:
         self.sess = cfg["session"]
         self.pol_cfg = cfg["policy"]
         self.tick_timeout_s = float(self.sess["tick_timeout_s"])
-        self.data_dir = ROOT / self.sess["data_dir"] / ("mock" if args.mock else "validation" if args.validation else "study")
+        self.data_dir = ROOT / self.sess["data_dir"] / ("scripted" if getattr(args, "scripted", None) else "mock" if args.mock else "validation" if args.validation else "study")
         self.abort_type = Abort
-        self.materials = forms.load_materials(ROOT) if not args.validation else None
+        self.materials = forms.load_materials(ROOT) if not (args.validation or args.scripted) else None
+        self.script = load_protocol(args.scripted) if args.scripted else None
+        self.script_step = -1
+        self._beep = None
         self.bg = BACKGROUND_COLOR
         self.fps = FPS
 
@@ -290,7 +330,13 @@ class SessionApp:
         self.validation = bool(args.validation)
         self.observer_marks = 0       # G presses in the current segment (validation)
         self.paused = False
-        self.snap = {"segment": None, "strategy": None, "speaking": False}   # robot state, set by main thread
+        self.snap = {"segment": None, "strategy": None, "speaking": False, "context": "idle"}   # robot state, set by main thread
+        pc = cfg["perception"]
+        self.context_tail_s = float(pc.get("context_tail_s", 3.0))
+        self.post_event_s = float(pc.get("post_event_s", 2.0))
+        self._q_until = 0.0
+        self._ev_until = 0.0
+        self._last_cue = None
         self.n_adaptations = 0
         self.last_window_id = 0
         self._tick_thread: threading.Thread | None = None
@@ -466,7 +512,10 @@ class SessionApp:
                         self._rating(i, cond, topic, st)
                     with self.lock:
                         if not self.robot.next_segment():
-                            break
+                            if self.script is None:
+                                break
+                            self.robot.select_topic(topic)       # scripted: keep narrating
+                            self.policy.start_block(cond, self.robot.get_status()["total_segments"])
                         t = self.logger.t_session()
                         flag, run = self.policy.disengaged_flag, self.policy.low_run_s
                         strategy = self.policy.decide_next_strategy(t)
@@ -475,11 +524,15 @@ class SessionApp:
                             self.monitor_adaptations.append((t, self.robot.get_status()["segment"], strategy))
                             self.logger.log_event("adaptation_triggered", detail(
                                 segment=self.robot.get_status()["segment"], strategy=strategy,
-                                reason=self.policy.last_reason, low_run_s=run))
+                                reason=self.policy.last_reason, low_run_s=run,
+                                p=self.policy.last_propensity, order=self.policy.strategy_order))
                         self._start_segment(strategy, flag=flag, low_run_s=run)
                 else:
                     self._log_expressions()
             self._snapshot()
+            if self.script is not None and self._script_tick():
+                self.robot.stop()
+                break
             self._draw_robot()
         self.logger.log_event("block_end", detail(block=i, condition=cond, n_adaptations=self.n_adaptations))
         self._set_phase("between")
@@ -622,7 +675,25 @@ class SessionApp:
 
     def _snapshot(self) -> None:
         st = self.robot.get_status()
-        self.snap = {"segment": st["segment"], "strategy": st["strategy"], "speaking": st["speaking"]}
+        ctx = self._robot_context(st["speaking"])
+        self.snap = {"segment": st["segment"], "strategy": st["strategy"], "speaking": st["speaking"],
+                     "context": ctx}
+        self.perception.set_context(ctx)
+
+    def _robot_context(self, speaking: bool) -> str:
+        """question_window / post_event / speaking / idle from the text-bound cues."""
+        now = time.monotonic()
+        cue = self.robot.active_expression() if self.phase in ("block", "rating") else None
+        if cue == "listening":
+            self._q_until = now + self.context_tail_s
+        if cue in ("curious", "surprised") and cue != self._last_cue:
+            self._ev_until = now + self.post_event_s
+        self._last_cue = cue
+        if cue == "listening" or now < self._q_until:
+            return "question_window"
+        if now < self._ev_until:
+            return "post_event"
+        return "speaking" if speaking else "idle"
 
     def _toggle_pause(self) -> None:
         with self.lock:
@@ -633,6 +704,64 @@ class SessionApp:
             else:
                 self.robot.unpause()
                 self.logger.log_event("resumed", detail(block=self.block_no))
+
+    # --- scripted (acted) protocol ----------------------------------------------------------
+    def _script_label(self, now: float) -> tuple[str, int, bool]:
+        """(label, positive 0/1, in transition) at monotonic time `now` of the block."""
+        el = now - self.block_start_mono
+        for st in self.script["steps"]:
+            if el < st["t1"]:
+                return st["label"], st["positive"], el - st["t0"] < self.script["transition_s"]
+        return "end", 0, True
+
+    def _script_tick(self) -> bool:
+        """Advance the protocol; log step changes and beep. True when it is over."""
+        el = time.monotonic() - self.block_start_mono
+        steps = self.script["steps"]
+        idx = next((i for i, st in enumerate(steps) if el < st["t1"]), len(steps))
+        if idx != self.script_step:
+            self.script_step = idx
+            with self.lock:
+                if idx < len(steps):
+                    st = steps[idx]
+                    self.logger.log_event("script_step_start", detail(step=idx + 1, label=st["label"],
+                                                                     positive=st["positive"], dur_s=st["dur"]))
+                else:
+                    self.logger.log_event("script_end", detail(steps=len(steps)))
+            self._play_beep()
+        return idx >= len(steps)
+
+    def _play_beep(self) -> None:
+        try:
+            if self._beep is None:
+                import numpy as np
+                freq, _size, ch = self.pg.mixer.get_init()
+                n = int(freq * 0.18)
+                wave = (0.25 * 32767 * np.sin(2 * np.pi * 880 * np.arange(n) / freq)).astype(np.int16)
+                arr = np.repeat(wave[:, None], ch, axis=1) if ch > 1 else wave
+                self._beep = self.pg.sndarray.make_sound(np.ascontiguousarray(arr))
+            self._beep.play()
+        except Exception:
+            pass   # a missing beep must not stop the session
+
+    def _draw_script_overlay(self) -> None:
+        el = time.monotonic() - self.block_start_mono
+        steps = self.script["steps"]
+        idx = next((i for i, st in enumerate(steps) if el < st["t1"]), None)
+        if idx is None:
+            return
+        st = steps[idx]
+        available = self._available_width()
+        big = self.pg.font.SysFont("segoeui,arial,dejavusans", 44, bold=True)
+        txt = big.render(st["text"], True, WARN_COLOR)
+        left = max(0, int(st["t1"] - el + 0.999))
+        sub = self.small.render(f"{idx + 1}/{len(steps)}  -  {left} sn", True, TEXT_COLOR)
+        box_w = min(available - 20, max(txt.get_width(), sub.get_width()) + 40)
+        x = (available - box_w) // 2
+        self.pg.draw.rect(self.screen, (15, 23, 42), (x, 8, box_w, txt.get_height() + sub.get_height() + 28),
+                          border_radius=12)
+        self.screen.blit(txt, ((available - txt.get_width()) // 2, 16))
+        self.screen.blit(sub, ((available - sub.get_width()) // 2, 22 + txt.get_height()))
 
     # --- tick thread -------------------------------------------------------------------
     def _start_ticks(self) -> None:
@@ -695,6 +824,11 @@ class SessionApp:
                 row.update({k: raw[k] for k in RAW_SIGNALS if k in raw})
                 row.update({f"sub_{k}": v for k, v in (w.get("sub") or {}).items()
                             if f"sub_{k}" in lg.tick_cols})
+                row.update({k: w[k] for k in DETECTOR_COLS if k in w})
+            row["context"] = snap.get("context", "idle")
+            if self.script is not None and in_block:
+                label, positive, trans = self._script_label(time.monotonic())
+                row.update(label=label, label_transition=int(trans))
             if in_block:
                 self.monitor_latest = dict(row)
                 self.monitor_history.append((t, score if not self.paused else NAN))
@@ -771,6 +905,8 @@ class SessionApp:
             x = (available - w) // 2
             self.pg.draw.rect(self.screen, (40, 50, 65), (x, sh - 35, w, 6), border_radius=3)
             self.pg.draw.rect(self.screen, DIM_COLOR, (x, sh - 35, int(w * max(0,min(1,progress))), 6), border_radius=3)
+        if self.script is not None and self.phase == "block":
+            self._draw_script_overlay()
         if self.paused:
             s = self.font.render("DURAKLATILDI (P = devam)", True, WARN_COLOR)
             self.screen.blit(s, ((available - s.get_width()) // 2, 30))
@@ -898,6 +1034,12 @@ def main() -> int:
     seq = sess["sequences"][args.sequence]
     blocks = [(key, cond, topic_keys[key]) for key, cond in seq]
     args.yoked = None
+    if args.scripted:
+        if args.validation or args.yoked_from:
+            print("HATA: --scripted, --validation / --yoked-from ile birlikte kullanilamaz."); return 2
+        load_protocol(args.scripted)                       # fail early on a bad file
+        k, _c, t = blocks[0]
+        blocks = [(k, "A", t)]                             # one block, no adaptation
     if args.yoked_from:
         args.yoked = yoked_plan(args.yoked_from)
         blocks = [(k, "C" if c == "B" else c, t) for k, c, t in blocks]
@@ -910,11 +1052,11 @@ def main() -> int:
     elif cfg["policy"].get("c_mode", "random") == "yoked" and any(c == "C" for _, c, _ in blocks):
         print("HATA: policy.c_mode yoked ama --yoked-from verilmedi.")
         return 2
-    if not args.validation and any(t not in forms.load_materials(ROOT)["quizzes"] for _,_,t in blocks):
+    if not (args.validation or args.scripted) and any(t not in forms.load_materials(ROOT)["quizzes"] for _,_,t in blocks):
         print("Bu içerik için quiz bulunamadı; doğrulama modu veya ana içerik kullanın."); return 2
     check_content(cfg, content_path, blocks)
 
-    data_dir = ROOT / sess["data_dir"] / ("mock" if args.mock else "validation" if args.validation else "study")
+    data_dir = ROOT / sess["data_dir"] / ("scripted" if getattr(args, "scripted", None) else "mock" if args.mock else "validation" if args.validation else "study")
     if not __import__("re").fullmatch(r"[A-Za-z0-9_-]+", args.participant):
         print("Geçersiz katılımcı kodu."); return 2
     if logs_exist(args.participant, data_dir) or (data_dir / f"{args.participant}_answers.csv").exists():
@@ -929,7 +1071,7 @@ def main() -> int:
     print(f"Katilimci {args.participant}, sira {args.sequence}, icerik {content_path.name} ({label}): "
           + " / ".join(f"{k}-{c} ({t})" for k, c, t in blocks)
           + (" [MOCK]" if args.mock else "") + (" [STATIC]" if args.static else "")
-          + (" [VALIDATION]" if args.validation else ""))
+          + (" [VALIDATION]" if args.validation else "") + (f" [SCRIPTED {args.scripted}]" if args.scripted else ""))
     return SessionApp(cfg, args, blocks, content_path, label).run()
 
 

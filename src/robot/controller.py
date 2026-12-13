@@ -180,6 +180,21 @@ class RobotController:
             "word": word,
         })
 
+    def active_expression(self):
+        """Kind of the text-bound cue active right now (curious / listening / surprised)
+        or None. Computed from the schedule and the audio position, so it works with
+        expressions off (--static) too. Used by the session app to derive the robot
+        context of the evidence model (question_window, post_event); it depends only on
+        the text and timing, so it is the same in every condition."""
+        if not getattr(self, "schedule", None) or not self.is_speaking():
+            return None
+        pos = self.tts.get_position()
+        best = None
+        for ev in self.schedule:
+            if ev.start_ms <= pos < ev.end_ms and (best is None or PRIORITY[ev.kind] > PRIORITY[best.kind]):
+                best = ev
+        return best.kind if best is not None else None
+
     def pop_expression_events(self):
         """Expressions that started since the last call: [{type, segment, strategy, word}]."""
         out, self._events = self._events, []

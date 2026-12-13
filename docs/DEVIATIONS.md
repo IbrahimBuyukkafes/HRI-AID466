@@ -106,6 +106,20 @@ Emre Elmas'ın modül yapısı korundu; eklemeler aynı sınıflara yapıldı.
 | `check_session_log.py` ekleri: blok içi taban kayması (ilk/son 30 sn medyanı, kalibrasyon robust SD biriminde), `away` oranı, A–B ifade sayısı, doğrulama modunda eksik puan; doğrulama modunda bölüm geçiş süresi kontrol edilmez (arada puanlama ekranı var) | Pilot verisinin kalitesini oturumdan hemen sonra görmek | `check.drift_window_s`, `drift_warn_sd`, `away_warn_ratio`, `expression_rate_diff_max` |
 | **Yoked C:** `--yoked-from data/<ID>_events.csv` ile seçilen sıradaki B blokları C olarak çalışır ve kaynak katılımcının B uyarlamalarını (aynı bölüm, aynı strateji) katılımcının ilgisinden bağımsız tekrar oynatır. Dört sıraya eklenmedi | Uyarlamanın etkisini "zamanlama"dan ayırmak: B'de uyarlama sonrası yükseliş, aynı noktada ama ilgiden bağımsız yapılan değişiklikle (C) karşılaştırılabilir. Proposal'daki rastgele C aynen duruyor | `policy.c_mode: random` (seçenek `yoked`) |
 
+## 7. Tespit algoritması ve geliştirme araçları (Aşama 7, ayrıntı: `docs/DETECTOR.md`)
+
+| Ne | Neden | Config anahtarı |
+|---|---|---|
+| Yeni 1-sn sinyalleri: `iod`, `smile`, `nod`, `nod_energy`, `blink_rate`, `blink_dur_mean`, `gaze_disp` (loglanır, kalibrasyonda kişisel μ/σ) | Öne/arkaya eğilme, onay, gülümseme, göz kırpma düzeni ve bakış dağınıklığı proposal'daki "ilgi ipuçları"nın eksik kalanları | `nod_window_s`, `nod_min_deg`, `blink_window_s`, `gaze_disp_window_s`, `sigma_floor.*` |
+| **Seçenek:** kanıt modeli (lojistik) + 3 durumlu HMM; `score = P(ilgili) + 0,5·P(kayıyor)` aynı politikaya girer | Sabit ağırlıklı toplam + EWMA yerine olasılık ve zamansal model; tek uç saniyeye dayanıklı; ileriye dönük tahmin (`forecast_p`) | `perception.detector: hmm` (varsayılan `rule` = eski), `perception.evidence`, `perception.hmm` |
+| Robot bağlamı (`question_window`, `post_event`, `speaking`, `idle`) her tick'e loglanır; hmm modunda ağırlıkları değiştirir | Soru sonrası düşünürken başka yere bakmak ilgisizlik değil; olay sonrası baş sallama ilgi | `perception.context_tail_s`, `post_event_s`, `perception.evidence.context` |
+| **Seçenek:** strateji rastgele (bir öncekinden farklı, eşit olasılık), olasılık loglanır | Stratejilerin etkisini sıra etkisinden ayırmak (IPS) | `policy.strategy_order: random` (varsayılan `rotate` = eski) |
+| `run_session --scripted protocols/acted_v1.yaml`: etiketli canlandırma oturumu (tek blok A, anket yok, `data/scripted/`) | Dedektörü ana deneyden önce, ayrı veriyle geliştirmek/değerlendirmek | — |
+| Bilinen içerik sorunları (`docs/content_audit.md`): volcanoes soru 8 (Hawaii) yalnızca surprising_fact'te; soru 6'daki %75 ipucu yalnızca surprising_fact'te; uyarlanan varyantlar standard'ın %35–70'i kadar | Quiz ölçümünü koşuldan bağımsız tutmak | düzeltme ana deneyden önce yapılmalı |
+
+Ana deneyde hangi dedektörün ve hangi strateji sırasının kullanılacağı pilot sonrası seçilip
+dondurulacak; seçim ve gerekçesi buraya eklenecek.
+
 ## Gizlilik
 
 Değişmedi: ham video, görüntü, ses ve landmark koordinatları diske yazılmaz. Yeni eklenen

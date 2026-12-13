@@ -37,6 +37,9 @@ class MockPerception:
         m = cfg["session"]["mock"]
         return cls(m["calibration_s"], m["low_score"], m["high_score"])
 
+    def set_context(self, context: str) -> None:
+        """No evidence model in mock mode: the context is only logged by the session app."""
+
     def face_position(self):
         """No camera: the robot looks straight ahead."""
         return None

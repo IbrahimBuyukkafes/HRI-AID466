@@ -28,6 +28,13 @@ perception:
     fidget: 0.03             # rigid_velocity: göz arası mesafe / saniye (pilotta ayarlanacak)
     fidget_legacy: 0.005     # fidget_mode: legacy iken (kare başına, göz arası mesafeye oran)
     au: 0.03                 # blendshape skoru (0-1), tüm au_* için
+    # yeni sinyaller (tespit algoritması, docs/DETECTOR.md)
+    iod: 0.003               # göz arası mesafe / görüntü genişliği (öne-arkaya eğilme)
+    smile: 0.03              # gülümseme blendshape skoru (0-1)
+    nod_energy: 0.3          # derece (detrend edilmiş pitch std)
+    blink_rate: 3.0          # göz kırpma / dk
+    blink_dur_mean: 0.05     # sn
+    gaze_disp: 1.0           # derece (5 sn'lik bakış dağılımı)
   z_clip: 6.0                # |z| bunun üstüne çıkmasın (loglarda uç değer olmasın)
   smoothing_sec: 8            # moving_average penceresi; ewma'da bu kadar sn geçerli E yoksa skor NaN
   smoothing: ewma             # ewma (Aşama 2) | moving_average (eski: smoothing_sec'lik hareketli ortalama)
@@ -47,6 +54,35 @@ perception:
   eyes_feature: perclos_long      # perclos_long: >= perclos_min_closure_s kapanmalar | perclos: 1 sn (eski) | perclos_30s
   perclos_min_closure_s: 0.5
   perclos_window_s: 30            # perclos_30s kayan pencere
+  # --- Tespit algoritması (docs/DETECTOR.md) ---
+  # rule: eski kural tabanlı skor (varsayılan; ana deneyde ne kullanılacağı pilot sonrası dondurulur)
+  # hmm: kanıt modeli (lojistik) + 3 durumlu HMM (ilgili / kayıyor / kopmuş) + robot bağlamı
+  detector: rule
+  nod_window_s: 2.0               # baş sallama (onay) penceresi
+  nod_min_deg: 2.0                # en az bu kadar derecelik 2 salınım = nod
+  blink_window_s: 30              # göz kırpma hızı penceresi
+  gaze_disp_window_s: 5           # bakış dağılımı penceresi
+  context_tail_s: 3               # soru bittikten sonra bu kadar sn daha question_window
+  post_event_s: 2                 # curious/surprised ifadesinden sonra bu kadar sn post_event
+  evidence:                       # logit(P(ilgisiz | 1 sn)) = bias + Σ w·özellik (z-skorları, kalibrasyona göre)
+    bias: -2.2                    # scripts/fit_evidence.py veya daisee_train.py ile öğrenilip buraya yazılır
+    weights: {gaze_off: 4.0, head: 0.8, eyes: 0.8, yawn: 1.5, fidget: 0.4, gaze_disp: 0.4,
+              nod: -1.0, smile: -0.3, lean_in: -0.2, lean_back: 0.3,
+              talking: 0.0, blink_rate: 0.0, blink_dur: 0.0, brow_down: 0.0, brow_up: 0.0}
+    away_p: 0.95                  # yüz yoksa P(ilgisiz)
+    context:                      # robot bağlamına göre ağırlık çarpanı (scale) / eklenen (add)
+      question_window:
+        scale: {gaze_off: 0.3, head: 0.3, gaze_disp: 0.3, fidget: 0.5, nod: 1.5}
+        add: {talking: -0.6}
+      post_event:
+        scale: {nod: 2.0, smile: 2.0}
+  hmm:                            # src/perception/hmm.py; scripts/fit_hmm.py ile öğrenilebilir
+    transition: [[0.95, 0.045, 0.005], [0.06, 0.90, 0.04], [0.02, 0.05, 0.93]]
+    initial: [0.90, 0.09, 0.01]
+    means: [-2.2, 0.0, 2.5]       # her durumda kanıt logitinin ortalaması
+    scales: [1.0, 1.2, 1.2]
+    df: 4                         # Student-t serbestlik derecesi (uç değerlere dayanıklı)
+    forecast_s: 10                # forecast_p = 10 sn sonra P(kopmuş)
 
 thresholds:
   ear_mode: personal       # personal: göz kapalı eşiği = kalibrasyonda (ilk 5 sn) ölçülen kişisel EAR x ear_ratio
@@ -89,6 +125,9 @@ policy:                    # proposal Sec. 5.2 / 5.4 (src/adaptation/policy.py)
   counter: leaky               # leaky: eşik üstü her yeni pencere -tick_s (en az 0) | reset: eşik üstü = 0 (eski)
   default_strategy: standard   # A'da her bölüm, B/C'de uyarlama olmayan bölümler (adlar content/topics.json'dan)
   alt_strategies: [short_summary, question, surprising_fact]   # sırayla döner, aynısı arka arkaya gelmez
+  # rotate: sırayla (eski) | random: bir öncekinden farklı olanlar arasından eşit olasılıkla.
+  # random'da olasılık (p) adaptation_triggered olayına yazılır -> analyze_adaptations.py --ips
+  strategy_order: rotate
   random_switches: 2           # C: blok başında rastgele seçilen bu kadar bölüm sınırında alternatif
   random_seed: null            # C'nin rastgele seçimi için (null = her seferinde farklı)
   # C modu: random (yukarıdaki) | yoked: başka bir katılımcının B bloğundaki uyarlamaları

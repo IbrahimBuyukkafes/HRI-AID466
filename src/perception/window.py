@@ -28,6 +28,19 @@ Fields per second (proposal Sec. 5.2):
                   second without any frame (camera problem) is never "away".
   face_lost_s     seconds since the last frame with a face, at the end of the window
   mean_yaw/pitch/gaze_ratio/ear  raw means, used by calibration to find the reference
+  -- extra signals for the evidence model / HMM detector (perception.detector: hmm);
+     the rule-based score does not use them, they are always logged --
+  iod             mean interocular distance / image width: grows when the person leans in
+  smile           mean of the mouthSmileLeft/Right blendshapes
+  nod             1 if the head pitch made >= 2 swings of >= perception.nod_min_deg within
+                  the last perception.nod_window_s seconds (detrended, pitch moving more
+                  than yaw: a nod, not a head shake), else 0
+  nod_energy      SD of the detrended pitch over that window (deg)
+  blink_rate      blinks per minute over the last perception.blink_window_s (30) s; a
+                  blink = an eye closure (personal threshold) of 50-400 ms
+  blink_dur_mean  mean blink duration (s) over the same window (NaN without blinks)
+  gaze_disp       SD of the combined horizontal gaze angle gaze_h over the last
+                  perception.gaze_disp_window_s (5) s: wandering eyes
 
 Fractions and means are over frames with a face; face_ratio is over all frames.
 If face_ratio < min_face_ratio the second is invalid: every signal is NaN. What an
@@ -71,6 +84,13 @@ class SecondSummary:
     gaze_h: float = NAN
     gaze_v: float = NAN
     mean_gaze_vratio: float = NAN
+    iod: float = NAN
+    smile: float = NAN
+    nod: float = NAN
+    nod_energy: float = NAN
+    blink_rate: float = NAN
+    blink_dur_mean: float = NAN
+    gaze_disp: float = NAN
     # per-frame sums of (yaw, horizontal ratio) for the personal k_h estimate in the
     # calibration: (n, sum_y, sum_r, sum_yy, sum_rr, sum_yr). Not logged.
     gaze_stats: tuple = (0, 0.0, 0.0, 0.0, 0.0, 0.0)
@@ -87,6 +107,8 @@ class SecondSummary:
             "mean_gaze_ratio": self.mean_gaze_ratio, "mean_ear": self.mean_ear,
             "perclos_long": self.perclos_long, "perclos_30s": self.perclos_30s,
             "gaze_h": self.gaze_h, "gaze_v": self.gaze_v, "mean_gaze_vratio": self.mean_gaze_vratio,
+            "iod": self.iod, "smile": self.smile, "nod": self.nod, "nod_energy": self.nod_energy,
+            "blink_rate": self.blink_rate, "blink_dur_mean": self.blink_dur_mean, "gaze_disp": self.gaze_disp,
         }
         row.update({f"au_{k}": v for k, v in self.au.items()})
         return row
@@ -94,6 +116,39 @@ class SecondSummary:
 
 def _mean(values: list[float]) -> float:
     return float(np.mean(values)) if values else NAN
+
+
+def nod_signal(samples: list[tuple[int, float, float]], min_deg: float = 2.0,
+               min_samples: int = 10) -> tuple[float, float]:
+    """(nod 0/1, nod_energy) from (ts_ms, pitch, yaw) samples of the last few seconds.
+
+    The pitch is detrended with a straight line (slow posture drift is not a nod) and
+    lightly smoothed (3 samples). A swing = the change between two successive local
+    extrema; >= 2 swings of at least min_deg = a nod (down-up or up-down-up), provided
+    the pitch moves more than the yaw (otherwise it is a head shake or a turn)."""
+    if len(samples) < min_samples:
+        return NAN, NAN
+    t = np.array([s[0] for s in samples], dtype=float) / 1000.0
+    p = np.array([s[1] for s in samples], dtype=float)
+    y = np.array([s[2] for s in samples], dtype=float)
+    if np.ptp(t) <= 0:
+        return NAN, NAN
+
+    def detrend(v):
+        a, b = np.polyfit(t - t[0], v, 1)
+        return v - (a * (t - t[0]) + b)
+
+    rp, ry = detrend(p), detrend(y)
+    energy = float(np.std(rp))
+    sm = np.convolve(rp, np.ones(3) / 3.0, mode="valid") if rp.size >= 3 else rp
+    ext = [sm[0]]
+    for i in range(1, len(sm) - 1):
+        if (sm[i] - sm[i - 1]) * (sm[i + 1] - sm[i]) < 0:
+            ext.append(sm[i])
+    ext.append(sm[-1])
+    swings = sum(abs(b - a) >= min_deg for a, b in zip(ext, ext[1:]))
+    nod = float(swings >= 2 and energy > float(np.std(ry)))
+    return nod, energy
 
 
 class SecondWindow:
@@ -107,8 +162,17 @@ class SecondWindow:
 
     def __init__(self, thresholds: dict | None = None, window_ms: int = 1000,
                  face_lost_min_s: float = 2.0, perclos_min_closure_s: float = 0.5,
-                 perclos_window_s: float = 30.0):
+                 perclos_window_s: float = 30.0, nod_window_s: float = 2.0, nod_min_deg: float = 2.0,
+                 blink_window_s: float = 30.0, gaze_disp_window_s: float = 5.0):
         t = thresholds or {}
+        self.nod_window_ms = 1000.0 * float(nod_window_s)
+        self.nod_min_deg = float(nod_min_deg)
+        self.blink_window_ms = 1000.0 * float(blink_window_s)
+        self.gaze_disp_window_ms = 1000.0 * float(gaze_disp_window_s)
+        self._pose_hist: deque[tuple[int, float, float]] = deque()   # (ts, pitch, yaw)
+        self._gaze_hist: deque[tuple[int, float]] = deque()          # (ts, gaze_h)
+        self._blinks: deque[tuple[int, float]] = deque()             # (end ts, duration s)
+        self._first_ms: int | None = None
         self.face_lost_min_s = float(face_lost_min_s)
         self.min_closure_ms = 1000.0 * float(perclos_min_closure_s)
         self.perclos_window_ms = 1000.0 * float(perclos_window_s)
@@ -134,7 +198,10 @@ class SecondWindow:
         p = cfg.get("perception") or {}
         return cls(cfg.get("thresholds"), face_lost_min_s=p.get("face_lost_min_s", 2.0),
                    perclos_min_closure_s=p.get("perclos_min_closure_s", 0.5),
-                   perclos_window_s=p.get("perclos_window_s", 30.0))
+                   perclos_window_s=p.get("perclos_window_s", 30.0),
+                   nod_window_s=p.get("nod_window_s", 2.0), nod_min_deg=p.get("nod_min_deg", 2.0),
+                   blink_window_s=p.get("blink_window_s", 30.0),
+                   gaze_disp_window_s=p.get("gaze_disp_window_s", 5.0))
 
     def set_ear_threshold(self, value: float | None) -> None:
         """Personal eye-closed threshold from calibration; None = back to the fixed one."""
@@ -152,6 +219,7 @@ class SecondWindow:
         self._frames.append(f)
         self._update_yawn_counter(f)
         self._update_closure(f)
+        self._update_histories(f)
         if f.face_found or self._last_face_ms is None:
             self._last_face_ms = f.timestamp_ms
         return out
@@ -175,11 +243,38 @@ class SecondWindow:
         if closed and self._closed_since_ms is None:
             self._closed_since_ms = f.timestamp_ms
         elif not closed:
+            if self._closed_since_ms is not None:
+                dur = (f.timestamp_ms - self._closed_since_ms) / 1000.0
+                if 0.05 <= dur <= 0.4:
+                    self._blinks.append((f.timestamp_ms, dur))
             self._closed_since_ms = None
         self._long_flags.append(closed and f.timestamp_ms - self._closed_since_ms >= self.min_closure_ms)
         self._closed_hist.append((f.timestamp_ms, closed))
         while self._closed_hist and self._closed_hist[0][0] <= f.timestamp_ms - self.perclos_window_ms:
             self._closed_hist.popleft()
+
+    def _update_histories(self, f: FrameFeatures) -> None:
+        ts = f.timestamp_ms
+        if self._first_ms is None:
+            self._first_ms = ts
+        if f.face_found and f.pitch is not None and f.yaw is not None:
+            self._pose_hist.append((ts, f.pitch, f.yaw))
+        if f.face_found and f.gaze_h is not None:
+            self._gaze_hist.append((ts, f.gaze_h))
+        while self._pose_hist and self._pose_hist[0][0] <= ts - self.nod_window_ms:
+            self._pose_hist.popleft()
+        while self._gaze_hist and self._gaze_hist[0][0] <= ts - self.gaze_disp_window_ms:
+            self._gaze_hist.popleft()
+        while self._blinks and self._blinks[0][0] <= ts - self.blink_window_ms:
+            self._blinks.popleft()
+
+    def _blink_stats(self, now_ms: int) -> tuple[float, float]:
+        span_s = min(self.blink_window_ms, max(now_ms - (self._first_ms or now_ms), 0)) / 1000.0
+        if span_s < 5.0:            # too short to give a rate
+            return NAN, NAN
+        rate = len(self._blinks) * 60.0 / span_s
+        dur = float(np.mean([d for _, d in self._blinks])) if self._blinks else NAN
+        return rate, dur
 
     def _update_yawn_counter(self, f: FrameFeatures) -> None:
         if f.face_found and f.mar is not None and f.mar > self.mar_yawn:
@@ -216,6 +311,8 @@ class SecondWindow:
         hist = [c for _, c in self._closed_hist]
         # duration of the MAR-above-threshold run at the end of this window
         yawn_sec = self._yawn_seconds(frames[-1].timestamp_ms)
+        nod, nod_energy = nod_signal(list(self._pose_hist), self.nod_min_deg)
+        blink_rate, blink_dur = self._blink_stats(frames[-1].timestamp_ms)
 
         return SecondSummary(
             t_start_ms=self._start,
@@ -239,6 +336,11 @@ class SecondWindow:
             gaze_v=_mean([f.gaze_v for f in posed if f.gaze_v is not None]),
             mean_gaze_vratio=_mean([f.gaze_vratio for f in faces if f.gaze_vratio is not None]),
             gaze_stats=stats,
+            iod=_mean([f.iod for f in faces if f.iod is not None]),
+            smile=_mean([f.smile for f in faces if f.smile is not None]),
+            nod=nod, nod_energy=nod_energy,
+            blink_rate=blink_rate, blink_dur_mean=blink_dur,
+            gaze_disp=float(np.std([g for _, g in self._gaze_hist])) if len(self._gaze_hist) >= 5 else NAN,
         )
 
 

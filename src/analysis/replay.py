@@ -29,7 +29,8 @@ import numpy as np
 from src.adaptation.policy import AdaptationPolicy, personal_threshold
 from src.analysis.logs import Session, fnum
 from src.perception.calibration import FEATURES, Calibrator
-from src.perception.engagement import EngagementScorer, calibration_e_stats
+from src.perception.detector import make_scorer
+from src.perception.engagement import calibration_e_stats
 
 NAN = float("nan")
 
@@ -129,6 +130,9 @@ class ReplayResult:
     blocks: list[BlockResult]
     segment_scores: list[dict]      # per segment: block, segment, strategy, mean score, sub-scores, labels
     notes: list[str]
+    # per second in blocks: t, block, condition, segment, score, instant, context, label,
+    # label_transition, logged_score (+ HMM: evidence_p, p_*, forecast_p, instant_rule)
+    seconds: list[dict] = field(default_factory=list)
 
 
 def _raw_cols(session: Session) -> list[str]:
@@ -167,7 +171,7 @@ def replay(session: Session, cfg: dict) -> ReplayResult:
                 cal.add(_Row(tick_row(t, raw_cols)))
             cal.finish()
             cal_ok = cal.ok
-            scorer = EngagementScorer.from_config(cfg, cal.baseline)
+            scorer = make_scorer(cfg, cal.baseline)
             e_mean, e_sd = calibration_e_stats(scorer, cal.phase2_rows)
     if not full:
         notes.append("ham sinyal yok (mock log): kayitli skor kullanildi, yalnizca politika ayarlari etkili"
@@ -184,6 +188,10 @@ def replay(session: Session, cfg: dict) -> ReplayResult:
 
     results: list[BlockResult] = []
     seg_rows: list[dict] = []
+    sec_rows: list[dict] = []
+    use_ctx = cfg["perception"].get("detector", "rule") == "hmm"
+    if use_ctx and session.ticks and "context" not in session.ticks[0]:
+        notes.append("logda context sutunu yok (eski log): HMM baglamsiz (speaking) calisti")
     ticks = [t for t in session.ticks if t.get("fresh") == 1]
     for b in session.blocks:
         br = BlockResult(b.no, b.condition, b.topic, thr, logged_thr)
@@ -219,7 +227,8 @@ def replay(session: Session, cfg: dict) -> ReplayResult:
                 row["away"] = int(no_face and faceless >= lost_min)
                 if wt <= feed_from:              # before the block / rating: smoothing starts afresh later
                     continue
-                st = scorer.update_row(row)
+                st = scorer.update_row(row, context=(t.get("context") or "speaking")) if use_ctx \
+                    else scorer.update_row(row)
                 score = st["score"]
                 br.away_s += int(st["away"])
                 sub_by_t[wt] = st["sub"]
@@ -227,8 +236,20 @@ def replay(session: Session, cfg: dict) -> ReplayResult:
                 if wt <= feed_from:
                     continue
                 score = t.get("score", NAN)
+                st = {}
             if t.get("phase") != "block" or t.get("paused") == 1:
                 continue
+            sec = {"pid": session.pid, "t": wt, "block": b.no, "condition": b.condition,
+                   "segment": t.get("segment_idx", NAN), "score": score, "instant": st.get("instant", NAN),
+                   "logged_score": t.get("score", NAN), "context": t.get("context") or "",
+                   "label": t.get("label") or "", "label_transition": t.get("label_transition", NAN),
+                   "away": st.get("away", t.get("away", NAN))}
+            for k in ("instant_rule", "evidence_p", "p_engaged", "p_drifting", "p_disengaged", "forecast_p"):
+                if k in st:
+                    sec[k] = st[k]
+            for k, v in (st.get("features") or {}).items():      # evidence features (HMM detector)
+                sec[f"f_{k}"] = v
+            sec_rows.append(sec)
             br.scores.append((wt, score))
             br.logged.append((wt, t.get("score", NAN)))
             if policy.update(score, t["t_session"]):
@@ -255,7 +276,8 @@ def replay(session: Session, cfg: dict) -> ReplayResult:
             seg_rows.append(row)
     if thr_src != "fixed":
         notes.append(f"esik {thr:.3f} ({thr_src})")
-    return ReplayResult(session.pid, "full" if full else "policy_only", cal_ok, e_mean, e_sd, results, seg_rows, notes)
+    return ReplayResult(session.pid, "full" if full else "policy_only", cal_ok, e_mean, e_sd, results, seg_rows,
+                        notes, sec_rows)
 
 
 def _nanmean(vals: list[float]) -> float:

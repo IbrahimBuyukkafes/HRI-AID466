@@ -46,6 +46,8 @@ from .window import SecondSummary, SecondWindow
 FEATURES = (
     ["gaze_on_screen", "perclos", "perclos_long", "perclos_30s", "yawn", "head_dev", "fidget"]
     + [f"au_{n}" for n in AU_BLENDSHAPES]
+    # extra signals of the evidence model (perception.detector: hmm); not used by the rule score
+    + ["iod", "smile", "nod_energy", "blink_rate", "blink_dur_mean", "gaze_disp"]
 )
 # personal k_h (deg per iris-ratio unit) from the reference phase: accepted only if the
 # head moved enough while the person looked at the screen and the eyes compensated

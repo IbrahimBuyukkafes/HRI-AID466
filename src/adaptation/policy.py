@@ -48,6 +48,7 @@ import random
 CONDITIONS = ("A", "B", "C")
 C_MODES = ("random", "yoked")
 COUNTERS = ("leaky", "reset")
+STRATEGY_ORDERS = ("rotate", "random")
 THRESHOLD_MODES = ("fixed", "personal")
 
 
@@ -75,10 +76,19 @@ def personal_threshold(e_mean: float | None, e_sd: float | None, pol: dict) -> t
 class AdaptationPolicy:
     def __init__(self, threshold: float, low_duration_s: float, cooldown_s: float,
                  default_strategy: str, alt_strategies: list[str], random_switches: int = 0,
-                 tick_s: float = 1.0, rng: random.Random | None = None, counter: str = "reset"):
+                 tick_s: float = 1.0, rng: random.Random | None = None, counter: str = "reset",
+                 strategy_order: str = "rotate"):
         if counter not in COUNTERS:
             raise ValueError(f"counter must be one of {COUNTERS}, got {counter!r}")
         self.counter = counter
+        if strategy_order not in STRATEGY_ORDERS:
+            raise ValueError(f"strategy_order must be one of {STRATEGY_ORDERS}, got {strategy_order!r}")
+        # rotate (old): fixed cycle through alt_strategies. random: uniform among the
+        # alternatives except the last one used; the probability of the pick is kept in
+        # last_propensity and logged, so the effect of each strategy can later be
+        # estimated without bias (inverse propensity weighting, analyze_adaptations.py).
+        self.strategy_order = strategy_order
+        self.last_propensity = float("nan")
         alts = list(alt_strategies)
         if len(alts) < 2:
             raise ValueError("alt_strategies needs at least 2 entries (no strategy twice in a row)")
@@ -124,7 +134,7 @@ class AdaptationPolicy:
             rng = random.Random(p["random_seed"])
         return cls(p["threshold"], p["low_duration_s"], p["cooldown_s"], p["default_strategy"],
                    p["alt_strategies"], p.get("random_switches", 0), p.get("tick_s", 1.0), rng,
-                   counter=p.get("counter", "reset"))
+                   counter=p.get("counter", "reset"), strategy_order=p.get("strategy_order", "rotate"))
 
     # --- block ---------------------------------------------------------------
     def start_block(self, condition: str, n_segments: int) -> str:
@@ -202,6 +212,7 @@ class AdaptationPolicy:
                 if self.c_mode == "yoked":
                     strategy, reason = self.yoked_plan[self._segment_idx + 1], "yoked"
                     self.last_alt = strategy
+                    self.last_propensity = 1.0
                 else:
                     strategy, reason = self._next_alt(), "random"
                 self.last_adaptation_t = t
@@ -215,6 +226,13 @@ class AdaptationPolicy:
 
     # --- helpers -----------------------------------------------------------------
     def _next_alt(self) -> str:
+        if self.strategy_order == "random":
+            choices = [a for a in self.alt_strategies if a != self.last_alt]
+            s = self.rng.choice(choices)
+            self.last_propensity = 1.0 / len(choices)
+            self.last_alt = s
+            return s
+        self.last_propensity = 1.0
         s = self.alt_strategies[self._alt_idx % len(self.alt_strategies)]
         if s == self.last_alt:  # cannot happen with >= 2 entries; kept as a guard
             self._alt_idx += 1

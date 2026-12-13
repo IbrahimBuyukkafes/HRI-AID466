@@ -188,6 +188,18 @@ def action_units(blendshapes: dict[str, float] | None) -> dict[str, float]:
     return {name: blendshapes.get(name, 0.0) for name in AU_BLENDSHAPES}
 
 
+SMILE_BLENDSHAPES = ("mouthSmileLeft", "mouthSmileRight")
+
+
+def smile_score(blendshapes: dict[str, float] | None) -> float | None:
+    """Mean of the two smile blendshapes (0-1); None without blendshapes.
+    Kept out of AU_BLENDSHAPES on purpose: adding it there would change the rule-based
+    au sub-score of configs that score all AUs (scored_aus: null)."""
+    if not blendshapes:
+        return None
+    return sum(blendshapes.get(n, 0.0) for n in SMILE_BLENDSHAPES) / len(SMILE_BLENDSHAPES)
+
+
 def looking_at_screen(
     yaw: float, pitch: float, gaze_ratio: float,
     yaw_max: float = 20.0, pitch_max: float = 15.0, ratio_tol: float = 0.15,
@@ -223,6 +235,8 @@ class FrameFeatures:
     looking: bool | None = None
     fidget: float | None = None       # None on the first frame after the face (re)appears
     au: dict[str, float] = field(default_factory=dict)
+    iod: float | None = None          # interocular distance / image width (lean in = larger)
+    smile: float | None = None        # mean of mouthSmileLeft/Right blendshapes (0-1)
 
 
 @dataclass(frozen=True)
@@ -331,4 +345,6 @@ class FeatureExtractor:
             looking=looking,
             fidget=fid,
             au=action_units(res.blendshapes),
+            iod=_dist(px[INTEROCULAR[0]], px[INTEROCULAR[1]]) / max(res.width, 1),
+            smile=smile_score(res.blendshapes),
         )
