@@ -11,6 +11,6 @@ steps:
   - {dur: 20, label: look_away, positive: 1, text: "Yana / pencereye bakın"}
   - {dur: 20, label: drowsy,    positive: 1, text: "Uykulu gibi yapın (göz kapakları ağır, esneme)"}
   - {dur: 20, label: thinking,  positive: 0, text: "Düşünür gibi yukarı bakın (konuyu düşünün)"}
-  - {dur: 20, label: answering, positive: 0, text: "Robotun sorusuna sesli cevap verin"}
+  - {dur: 20, label: answering, positive: 0, text: "Dinlediklerinizi robota sesli olarak kendi cümlelerinizle anlatın"}
   - {dur: 30, label: lean_back, positive: 1, text: "Arkaya yaslanın, sıkılmış gibi yapın"}
   - {dur: 40, label: engaged,   positive: 0, text: "Robotu dikkatle dinleyin"}
