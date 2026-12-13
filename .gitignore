@@ -26,3 +26,10 @@ analysis_out/
 
 # backups made by scripts/generate_audio.py before regenerating the audio
 assets/audio_backup_*/
+
+# DAiSEE dataset
+data/DAiSEE/
+datasets/
+
+# Generated experiment data
+analysis_out/
