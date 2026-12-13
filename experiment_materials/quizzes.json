@@ -57,7 +57,7 @@
     },
     {
       "id": 6,
-      "question": "Karanlık kovan içindeki dikey petekte tam yukarı doğru yapılan düz yürüyüş hangi yönü temsil eder?",
+      "question": "Dalma-batma zonlarında oluşan volkanik yaylar hangi kuşak boyunca dizilir?",
       "options": [
         "Kuzey yönünü",
         "En yakın su kaynağını",
@@ -78,15 +78,15 @@
       "correct_index": 1
     },
     {
-      "id": 8,
-      "question": "Dansın hızı ve canlılığı diğer arılara besin kaynağı hakkında hangi bilgiyi verir?",
-      "options": [
-        "Besinin ne kadar şekerli ve kaliteli olduğunu",
-        "Çiçeklerin hangi renkte olduğunu",
-        "Bölgede yırtıcı böcek bulunup bulunmadığını",
-        "Havanın ne zaman kararacağını"
-      ],
-      "correct_index": 0
+    "id": 8,
+    "question": "Sıcak nokta üzerinde birbiri ardına dizilen volkanik ada zincirleri neden oluşur?",
+    "options": [
+    "Sıcak noktanın levhayla birlikte hareket etmesi",
+    "Sıcak nokta sabit kalırken üstündeki levhanın zamanla hareket etmesi",
+    "İki levhanın birbiriyle çarpışması",
+    "Okyanus suyunun magmayı hızla soğutması"
+    ],
+    "correct_index": 1
     },
     {
       "id": 9,
