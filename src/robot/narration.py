@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from .markup import strip_marks
 from .settings import CONTENT_PATH, QUESTION_PAUSE_MS
 
 
@@ -58,6 +59,12 @@ class NarrationManager:
         )
 
     def get_text(self, strategy="standard"):
+        """The spoken text (expression marks such as {surprise} removed)."""
+
+        return strip_marks(self.get_raw_text(strategy))
+
+    def get_raw_text(self, strategy="standard"):
+        """The text as written in the content file, with its expression marks."""
 
         if strategy not in self.STRATEGIES:
             raise ValueError(
@@ -98,30 +105,47 @@ class NarrationManager:
 
         self.current_segment = 0
 
-    def generate_all_audio(self, tts):
+    def iter_texts(self):
+        """(filename, strategy, spoken text) of every segment variant."""
 
         for topic in self.data["topics"]:
-
             for segment in topic["segments"]:
+                for strategy, text in segment["variants"].items():
+                    yield audio_filename(topic, segment, strategy), strategy, strip_marks(text)
 
-                for strategy, text in (
-                    segment["variants"].items()
-                ):
+    def generate_all_audio(self, tts, timing_only=False, only=None):
+        """Generate every audio file (and its .timing.json). The marks are stripped
+        first, they are never spoken. timing_only=True keeps the existing mp3 files and
+        writes only the word timing (see TTSEngine.generate_timing). Returns the
+        list of (filename, status)."""
 
-                    filename = audio_filename(
-                        topic, segment, strategy
-                    )
+        results = []
 
-                    print(f"Generating: {filename}")
+        for filename, strategy, text in self.iter_texts():
 
-                    if strategy == "question":
+            if only and only not in filename:
+                continue
 
-                        tts.generate_question(
-                            text,
-                            filename,
-                            pause_ms=QUESTION_PAUSE_MS
-                        )
+            print(f"{'Timing' if timing_only else 'Generating'}: {filename}")
 
-                    else:
+            if timing_only:
+                status = tts.generate_timing(text, filename, question=(strategy == "question"),
+                                             pause_ms=QUESTION_PAUSE_MS)
 
-                        tts.generate(text, filename)
+            elif strategy == "question":
+
+                tts.generate_question(
+                    text,
+                    filename,
+                    pause_ms=QUESTION_PAUSE_MS
+                )
+                status = "ok"
+
+            else:
+
+                tts.generate(text, filename)
+                status = "ok"
+
+            results.append((filename, status))
+
+        return results

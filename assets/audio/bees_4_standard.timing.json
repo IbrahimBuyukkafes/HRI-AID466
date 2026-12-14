@@ -1,0 +1,271 @@
+{
+ "audio": "bees_4_standard.mp3",
+ "duration_ms": 24864.0,
+ "words": [
+  {
+   "word": "Sallanma",
+   "start_ms": 100.0,
+   "dur_ms": 787.5
+  },
+  {
+   "word": "dansındaki",
+   "start_ms": 887.5,
+   "dur_ms": 637.5
+  },
+  {
+   "word": "düz",
+   "start_ms": 1525.0,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "yürüyüşün",
+   "start_ms": 1762.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "açısı",
+   "start_ms": 2212.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "ise",
+   "start_ms": 2562.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "besin",
+   "start_ms": 3100.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "kaynağının",
+   "start_ms": 3400.0,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "yönünü",
+   "start_ms": 3962.5,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "tarif",
+   "start_ms": 4275.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "eder",
+   "start_ms": 4637.5,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "Karanlık",
+   "start_ms": 6125.0,
+   "dur_ms": 637.5
+  },
+  {
+   "word": "kovan",
+   "start_ms": 6762.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "içindeki",
+   "start_ms": 7125.0,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "dikey",
+   "start_ms": 7550.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "petek",
+   "start_ms": 7875.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "üzerinde",
+   "start_ms": 8175.0,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "yukarı",
+   "start_ms": 8650.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "doğru",
+   "start_ms": 8975.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "yapılan",
+   "start_ms": 9287.5,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "düz",
+   "start_ms": 9712.5,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "yürüyüş",
+   "start_ms": 9962.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "doğrudan",
+   "start_ms": 10525.0,
+   "dur_ms": 550.0
+  },
+  {
+   "word": "güneşin",
+   "start_ms": 11075.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "bulunduğu",
+   "start_ms": 11487.5,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "yönü",
+   "start_ms": 11912.5,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "temsil",
+   "start_ms": 12137.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "eder",
+   "start_ms": 12537.5,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "Eğer",
+   "start_ms": 14050.0,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "besin",
+   "start_ms": 14550.0,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "güneşin",
+   "start_ms": 14812.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "otuz",
+   "start_ms": 15225.0,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "derece",
+   "start_ms": 15487.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "sağındaysa",
+   "start_ms": 15837.5,
+   "dur_ms": 712.5
+  },
+  {
+   "word": "arı",
+   "start_ms": 16562.5,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "dikey",
+   "start_ms": 16812.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "eksene",
+   "start_ms": 17112.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "göre",
+   "start_ms": 17512.5,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "otuz",
+   "start_ms": 18000.0,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "derece",
+   "start_ms": 18287.5,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "sağa",
+   "start_ms": 18662.5,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "eğimli",
+   "start_ms": 18975.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "yürür",
+   "start_ms": 19337.5,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "böylece",
+   "start_ms": 19825.0,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "güneş",
+   "start_ms": 20325.0,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "gökyüzünde",
+   "start_ms": 20675.0,
+   "dur_ms": 575.0
+  },
+  {
+   "word": "hareket",
+   "start_ms": 21250.0,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "etse",
+   "start_ms": 21650.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "bile",
+   "start_ms": 21962.5,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "açı",
+   "start_ms": 22175.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "bilgisi",
+   "start_ms": 22475.0,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "güncel",
+   "start_ms": 22912.5,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "kalır",
+   "start_ms": 23337.5,
+   "dur_ms": 362.5
+  }
+ ]
+}

@@ -72,5 +72,5 @@ def test_bad_participant_id(tmp_path):
 def test_raw_signals_match_perception():
     from src.perception.window import SecondSummary
     row = SecondSummary(0, 0, 0.0, False).to_row()
-    keys = [k for k in row if k not in ("t_start_ms", "n_frames", "valid", "face_ratio")]
+    keys = [k for k in row if k not in ("t_start_ms", "n_frames", "valid", "face_ratio", "away", "face_lost_s")]
     assert sorted(keys) == sorted(RAW_SIGNALS)

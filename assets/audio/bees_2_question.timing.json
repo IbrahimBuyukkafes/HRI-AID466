@@ -1,0 +1,186 @@
+{
+ "audio": "bees_2_question.mp3",
+ "duration_ms": 18912.0,
+ "words": [
+  {
+   "word": "Peki",
+   "start_ms": 100.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "çiçekler",
+   "start_ms": 450.0,
+   "dur_ms": 575.0
+  },
+  {
+   "word": "kovana",
+   "start_ms": 1025.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "çok",
+   "start_ms": 1425.0,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "yakınsa",
+   "start_ms": 1687.5,
+   "dur_ms": 512.5
+  },
+  {
+   "word": "arı",
+   "start_ms": 2237.5,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "yine",
+   "start_ms": 2500.0,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "de",
+   "start_ms": 2750.0,
+   "dur_ms": 125.0
+  },
+  {
+   "word": "uzun",
+   "start_ms": 2887.5,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "bir",
+   "start_ms": 3262.5,
+   "dur_ms": 162.5
+  },
+  {
+   "word": "yol",
+   "start_ms": 3425.0,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "tarifi",
+   "start_ms": 3662.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "mi",
+   "start_ms": 4062.5,
+   "dur_ms": 125.0
+  },
+  {
+   "word": "yapar",
+   "start_ms": 4187.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "Hayır",
+   "start_ms": 8788.0,
+   "dur_ms": 512.5
+  },
+  {
+   "word": "besin",
+   "start_ms": 9438.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "elli",
+   "start_ms": 9825.5,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "metreden",
+   "start_ms": 10050.5,
+   "dur_ms": 512.5
+  },
+  {
+   "word": "yakınsa",
+   "start_ms": 10563.0,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "arı",
+   "start_ms": 11125.5,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "yön",
+   "start_ms": 11363.0,
+   "dur_ms": 175.0
+  },
+  {
+   "word": "belirtmeyen",
+   "start_ms": 11538.0,
+   "dur_ms": 600.0
+  },
+  {
+   "word": "daire",
+   "start_ms": 12138.0,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "dansı",
+   "start_ms": 12538.0,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "yapar",
+   "start_ms": 12938.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "ve",
+   "start_ms": 13538.0,
+   "dur_ms": 125.0
+  },
+  {
+   "word": "diğer",
+   "start_ms": 13675.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "arılar",
+   "start_ms": 13975.5,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "kâşif",
+   "start_ms": 14350.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "arının",
+   "start_ms": 14700.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "üzerindeki",
+   "start_ms": 15000.5,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "çiçek",
+   "start_ms": 15525.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "kokusunu",
+   "start_ms": 15875.5,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "izleyerek",
+   "start_ms": 16375.5,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "kaynağı",
+   "start_ms": 16913.0,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "bulur",
+   "start_ms": 17338.0,
+   "dur_ms": 325.0
+  }
+ ]
+}

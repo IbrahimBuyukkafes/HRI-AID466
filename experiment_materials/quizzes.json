@@ -169,7 +169,7 @@
     },
     {
       "id": 6,
-      "question": "Dünyadaki aktif volkanların yaklaşık yüzde yetmiş beşini barındıran volkanik kuşak hangisidir?",
+      "question": "Dalma-batma zonlarında oluşan volkanik yaylar hangi kuşak boyunca dizilir?",
       "options": [
         "Atlas Okyanusu Sırtı",
         "Akdeniz Deprem Kuşağı",
@@ -191,14 +191,14 @@
     },
     {
       "id": 8,
-      "question": "Sabit bir sıcak nokta üzerinde üstteki tektonik levhanın zamanla hareket etmesiyle oluşan volkanik ada zinciri örneği hangisidir?",
+      "question": "Sıcak nokta üzerinde birbiri ardına dizilen volkanik ada zincirleri neden oluşur?",
       "options": [
-        "Hawaii takımadaları",
-        "İzlanda adası",
-        "Kanarya adaları",
-        "Ege adaları"
+        "Sıcak noktanın levhayla birlikte hareket etmesi",
+        "Sıcak nokta sabit kalırken üstündeki levhanın zamanla hareket etmesi",
+        "İki levhanın birbiriyle çarpışması",
+        "Okyanus suyunun magmayı hızla soğutması"
       ],
-      "correct_index": 0
+      "correct_index": 1
     },
     {
       "id": 9,

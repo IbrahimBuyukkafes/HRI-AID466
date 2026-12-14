@@ -1,0 +1,106 @@
+{
+ "audio": "volcanoes_3_short_summary.mp3",
+ "duration_ms": 9792.0,
+ "words": [
+  {
+   "word": "Okyanus",
+   "start_ms": 100.0,
+   "dur_ms": 675.0
+  },
+  {
+   "word": "ortası",
+   "start_ms": 775.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "sırtlarının",
+   "start_ms": 1187.5,
+   "dur_ms": 575.0
+  },
+  {
+   "word": "su",
+   "start_ms": 1762.5,
+   "dur_ms": 200.0
+  },
+  {
+   "word": "yüzüne",
+   "start_ms": 1962.5,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "çıktığı",
+   "start_ms": 2275.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "en",
+   "start_ms": 2700.0,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "belirgin",
+   "start_ms": 2962.5,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "örnek",
+   "start_ms": 3425.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "İzlanda'dır",
+   "start_ms": 3762.5,
+   "dur_ms": 675.0
+  },
+  {
+   "word": "iki",
+   "start_ms": 4662.5,
+   "dur_ms": 187.5
+  },
+  {
+   "word": "levhanın",
+   "start_ms": 4850.0,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "ayrılma",
+   "start_ms": 5312.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "sınırında",
+   "start_ms": 5725.0,
+   "dur_ms": 512.5
+  },
+  {
+   "word": "yer",
+   "start_ms": 6250.0,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "aldığı",
+   "start_ms": 6475.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "için",
+   "start_ms": 6775.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "aktif",
+   "start_ms": 7100.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "volkanlara",
+   "start_ms": 7462.5,
+   "dur_ms": 575.0
+  },
+  {
+   "word": "sahiptir",
+   "start_ms": 8037.5,
+   "dur_ms": 612.5
+  }
+ ]
+}

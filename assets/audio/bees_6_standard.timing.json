@@ -1,0 +1,286 @@
+{
+ "audio": "bees_6_standard.mp3",
+ "duration_ms": 25368.0,
+ "words": [
+  {
+   "word": "Dans",
+   "start_ms": 100.0,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "iletişimi",
+   "start_ms": 662.5,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "yalnızca",
+   "start_ms": 1200.0,
+   "dur_ms": 550.0
+  },
+  {
+   "word": "yiyecek",
+   "start_ms": 1750.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "bulmakla",
+   "start_ms": 2162.5,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "sınırlı",
+   "start_ms": 2637.5,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "değildir",
+   "start_ms": 3012.5,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "koloni",
+   "start_ms": 3762.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "bölünüp",
+   "start_ms": 4112.5,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "yeni",
+   "start_ms": 4525.0,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "bir",
+   "start_ms": 4737.5,
+   "dur_ms": 150.0
+  },
+  {
+   "word": "yuva",
+   "start_ms": 4887.5,
+   "dur_ms": 200.0
+  },
+  {
+   "word": "aradığında",
+   "start_ms": 5087.5,
+   "dur_ms": 512.5
+  },
+  {
+   "word": "da",
+   "start_ms": 5600.0,
+   "dur_ms": 137.5
+  },
+  {
+   "word": "aynı",
+   "start_ms": 5762.5,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "yöntem",
+   "start_ms": 6087.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "kullanılır",
+   "start_ms": 6500.0,
+   "dur_ms": 575.0
+  },
+  {
+   "word": "Farklı",
+   "start_ms": 8250.0,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "yönlere",
+   "start_ms": 8787.5,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "giden",
+   "start_ms": 9125.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "gözcü",
+   "start_ms": 9437.5,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "arılar",
+   "start_ms": 9762.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "uygun",
+   "start_ms": 10187.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "ağaç",
+   "start_ms": 10550.0,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "kovukları",
+   "start_ms": 10800.0,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "bulduklarında",
+   "start_ms": 11287.5,
+   "dur_ms": 712.5
+  },
+  {
+   "word": "dönüp",
+   "start_ms": 12012.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "kendi",
+   "start_ms": 12337.5,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "aday",
+   "start_ms": 12625.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "yuvaları",
+   "start_ms": 12937.5,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "için",
+   "start_ms": 13325.0,
+   "dur_ms": 275.0
+  },
+  {
+   "word": "dans",
+   "start_ms": 13600.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "eder",
+   "start_ms": 13925.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "Diğer",
+   "start_ms": 15400.0,
+   "dur_ms": 625.0
+  },
+  {
+   "word": "gözcüler",
+   "start_ms": 16025.0,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "de",
+   "start_ms": 16587.5,
+   "dur_ms": 100.0
+  },
+  {
+   "word": "önerilen",
+   "start_ms": 16687.5,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "yerleri",
+   "start_ms": 17225.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "inceleyip",
+   "start_ms": 17637.5,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "dansa",
+   "start_ms": 18125.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "katılır",
+   "start_ms": 18487.5,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "ve",
+   "start_ms": 18962.5,
+   "dur_ms": 125.0
+  },
+  {
+   "word": "sonunda",
+   "start_ms": 19087.5,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "tüm",
+   "start_ms": 19600.0,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "koloni",
+   "start_ms": 19825.0,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "en",
+   "start_ms": 20212.5,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "güçlü",
+   "start_ms": 20462.5,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "dansla",
+   "start_ms": 20775.0,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "desteklenen",
+   "start_ms": 21212.5,
+   "dur_ms": 725.0
+  },
+  {
+   "word": "tek",
+   "start_ms": 21950.0,
+   "dur_ms": 200.0
+  },
+  {
+   "word": "bir",
+   "start_ms": 22162.5,
+   "dur_ms": 187.5
+  },
+  {
+   "word": "yuva",
+   "start_ms": 22350.0,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "üzerinde",
+   "start_ms": 22562.5,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "uzlaşarak",
+   "start_ms": 23050.0,
+   "dur_ms": 600.0
+  },
+  {
+   "word": "göç",
+   "start_ms": 23662.5,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "eder",
+   "start_ms": 23875.0,
+   "dur_ms": 312.5
+  }
+ ]
+}

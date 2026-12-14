@@ -1,0 +1,141 @@
+{
+ "audio": "bees_5_surprising_fact.mp3",
+ "duration_ms": 14784.0,
+ "words": [
+  {
+   "word": "Arılar",
+   "start_ms": 100.0,
+   "dur_ms": 625.0
+  },
+  {
+   "word": "dansı",
+   "start_ms": 725.0,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "gözleriyle",
+   "start_ms": 1100.0,
+   "dur_ms": 637.5
+  },
+  {
+   "word": "değil",
+   "start_ms": 1737.5,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "antenleriyle",
+   "start_ms": 2062.5,
+   "dur_ms": 687.5
+  },
+  {
+   "word": "izler",
+   "start_ms": 2750.0,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "Karanlık",
+   "start_ms": 4337.5,
+   "dur_ms": 675.0
+  },
+  {
+   "word": "kovanda",
+   "start_ms": 5012.5,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "kanat",
+   "start_ms": 5487.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "titreşimleriyle",
+   "start_ms": 5850.0,
+   "dur_ms": 800.0
+  },
+  {
+   "word": "yayılan",
+   "start_ms": 6650.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "ses",
+   "start_ms": 7037.5,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "dalgaları",
+   "start_ms": 7275.0,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "antenlerle",
+   "start_ms": 7800.0,
+   "dur_ms": 725.0
+  },
+  {
+   "word": "yakalanır",
+   "start_ms": 8525.0,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "ve",
+   "start_ms": 9225.0,
+   "dur_ms": 137.5
+  },
+  {
+   "word": "dans",
+   "start_ms": 9362.5,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "ne",
+   "start_ms": 9687.5,
+   "dur_ms": 150.0
+  },
+  {
+   "word": "kadar",
+   "start_ms": 9837.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "coşkuluysa",
+   "start_ms": 10187.5,
+   "dur_ms": 675.0
+  },
+  {
+   "word": "bulunan",
+   "start_ms": 10862.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "nektarın",
+   "start_ms": 11275.0,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "o",
+   "start_ms": 11787.5,
+   "dur_ms": 100.0
+  },
+  {
+   "word": "kadar",
+   "start_ms": 11887.5,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "kaliteli",
+   "start_ms": 12225.0,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "olduğu",
+   "start_ms": 12675.0,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "anlaşılır",
+   "start_ms": 13025.0,
+   "dur_ms": 587.5
+  }
+ ]
+}

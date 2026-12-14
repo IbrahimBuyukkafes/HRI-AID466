@@ -1,0 +1,166 @@
+{
+ "audio": "bees_6_question.mp3",
+ "duration_ms": 17664.0,
+ "words": [
+  {
+   "word": "Binlerce",
+   "start_ms": 100.0,
+   "dur_ms": 750.0
+  },
+  {
+   "word": "arıdan",
+   "start_ms": 850.0,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "oluşan",
+   "start_ms": 1275.0,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "bir",
+   "start_ms": 1712.5,
+   "dur_ms": 162.5
+  },
+  {
+   "word": "oğul",
+   "start_ms": 1875.0,
+   "dur_ms": 275.0
+  },
+  {
+   "word": "yeni",
+   "start_ms": 2150.0,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "evini",
+   "start_ms": 2387.5,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "kavga",
+   "start_ms": 2675.0,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "etmeden",
+   "start_ms": 3050.0,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "nasıl",
+   "start_ms": 3550.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "seçer",
+   "start_ms": 3862.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "Gözcü",
+   "start_ms": 8548.0,
+   "dur_ms": 575.0
+  },
+  {
+   "word": "arılar",
+   "start_ms": 9148.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "buldukları",
+   "start_ms": 9560.5,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "kovuklar",
+   "start_ms": 10085.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "için",
+   "start_ms": 10535.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "dans",
+   "start_ms": 10860.5,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "ederek",
+   "start_ms": 11198.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "adeta",
+   "start_ms": 11560.5,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "oy",
+   "start_ms": 12060.5,
+   "dur_ms": 175.0
+  },
+  {
+   "word": "toplar",
+   "start_ms": 12235.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "ve",
+   "start_ms": 12810.5,
+   "dur_ms": 125.0
+  },
+  {
+   "word": "en",
+   "start_ms": 12948.0,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "çok",
+   "start_ms": 13160.5,
+   "dur_ms": 200.0
+  },
+  {
+   "word": "arının",
+   "start_ms": 13360.5,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "katıldığı",
+   "start_ms": 13648.0,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "dansın",
+   "start_ms": 14135.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "gösterdiği",
+   "start_ms": 14548.0,
+   "dur_ms": 612.5
+  },
+  {
+   "word": "yer",
+   "start_ms": 15160.5,
+   "dur_ms": 162.5
+  },
+  {
+   "word": "ortak",
+   "start_ms": 15323.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "yuva",
+   "start_ms": 15710.5,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "seçilir",
+   "start_ms": 15923.0,
+   "dur_ms": 512.5
+  }
+ ]
+}

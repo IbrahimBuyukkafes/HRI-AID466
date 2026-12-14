@@ -1,0 +1,116 @@
+{
+ "audio": "bees_4_short_summary.mp3",
+ "duration_ms": 9024.0,
+ "words": [
+  {
+   "word": "Dikey",
+   "start_ms": 100.0,
+   "dur_ms": 650.0
+  },
+  {
+   "word": "petekte",
+   "start_ms": 762.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "yukarı",
+   "start_ms": 1212.5,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "yön",
+   "start_ms": 1550.0,
+   "dur_ms": 187.5
+  },
+  {
+   "word": "güneşi",
+   "start_ms": 1737.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "temsil",
+   "start_ms": 2087.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "eder",
+   "start_ms": 2500.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "arının",
+   "start_ms": 3012.5,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "düz",
+   "start_ms": 3337.5,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "yürüyüşü",
+   "start_ms": 3600.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "dikey",
+   "start_ms": 3987.5,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "eksenle",
+   "start_ms": 4275.0,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "ne",
+   "start_ms": 4775.0,
+   "dur_ms": 137.5
+  },
+  {
+   "word": "kadar",
+   "start_ms": 4912.5,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "açı",
+   "start_ms": 5200.0,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "yapıyorsa",
+   "start_ms": 5437.5,
+   "dur_ms": 575.0
+  },
+  {
+   "word": "besin",
+   "start_ms": 6025.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "de",
+   "start_ms": 6325.0,
+   "dur_ms": 87.5
+  },
+  {
+   "word": "güneşle",
+   "start_ms": 6412.5,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "o",
+   "start_ms": 6875.0,
+   "dur_ms": 150.0
+  },
+  {
+   "word": "kadar",
+   "start_ms": 7025.0,
+   "dur_ms": 275.0
+  },
+  {
+   "word": "açıdadır",
+   "start_ms": 7300.0,
+   "dur_ms": 537.5
+  }
+ ]
+}

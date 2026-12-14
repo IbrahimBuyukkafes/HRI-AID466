@@ -1,0 +1,291 @@
+{
+ "audio": "bees_3_standard.mp3",
+ "duration_ms": 27888.0,
+ "words": [
+  {
+   "word": "Besin",
+   "start_ms": 100.0,
+   "dur_ms": 650.0
+  },
+  {
+   "word": "kaynağı",
+   "start_ms": 750.0,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "elli",
+   "start_ms": 1225.0,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "metreden",
+   "start_ms": 1487.5,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "daha",
+   "start_ms": 1987.5,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "uzakta",
+   "start_ms": 2225.0,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "olduğunda",
+   "start_ms": 2662.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "ise",
+   "start_ms": 3112.5,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "arılar",
+   "start_ms": 3575.0,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "sallanma",
+   "start_ms": 4012.5,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "dansı",
+   "start_ms": 4537.5,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "adı",
+   "start_ms": 5037.5,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "verilen",
+   "start_ms": 5250.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "sekiz",
+   "start_ms": 5662.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "rakamı",
+   "start_ms": 6012.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "biçimindeki",
+   "start_ms": 6375.0,
+   "dur_ms": 600.0
+  },
+  {
+   "word": "hareketi",
+   "start_ms": 6975.0,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "uygular",
+   "start_ms": 7425.0,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "Bu",
+   "start_ms": 9087.5,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "dansta",
+   "start_ms": 9550.0,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "arı",
+   "start_ms": 9987.5,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "önce",
+   "start_ms": 10225.0,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "düz",
+   "start_ms": 10525.0,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "bir",
+   "start_ms": 10787.5,
+   "dur_ms": 175.0
+  },
+  {
+   "word": "çizgi",
+   "start_ms": 10962.5,
+   "dur_ms": 337.5
+  },
+  {
+   "word": "boyunca",
+   "start_ms": 11300.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "karnını",
+   "start_ms": 11712.5,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "hızla",
+   "start_ms": 12200.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "titreştirerek",
+   "start_ms": 12525.0,
+   "dur_ms": 750.0
+  },
+  {
+   "word": "yürür",
+   "start_ms": 13287.5,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "ardından",
+   "start_ms": 13787.5,
+   "dur_ms": 600.0
+  },
+  {
+   "word": "yarım",
+   "start_ms": 14400.0,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "daire",
+   "start_ms": 14687.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "çizerek",
+   "start_ms": 15087.5,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "başlangıç",
+   "start_ms": 15562.5,
+   "dur_ms": 600.0
+  },
+  {
+   "word": "noktasına",
+   "start_ms": 16175.0,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "döner",
+   "start_ms": 16737.5,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "ve",
+   "start_ms": 17287.5,
+   "dur_ms": 112.5
+  },
+  {
+   "word": "diğer",
+   "start_ms": 17400.0,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "yöne",
+   "start_ms": 17750.0,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "yarım",
+   "start_ms": 17987.5,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "daire",
+   "start_ms": 18237.5,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "çizer",
+   "start_ms": 18612.5,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "Düz",
+   "start_ms": 20212.5,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "yürüyüş",
+   "start_ms": 20737.5,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "sırasında",
+   "start_ms": 21050.0,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "karnını",
+   "start_ms": 21550.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "salladığı",
+   "start_ms": 21962.5,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "sürenin",
+   "start_ms": 22487.5,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "uzunluğu",
+   "start_ms": 22900.0,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "besin",
+   "start_ms": 23600.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "kaynağının",
+   "start_ms": 23962.5,
+   "dur_ms": 550.0
+  },
+  {
+   "word": "kovana",
+   "start_ms": 24512.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "olan",
+   "start_ms": 24875.0,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "uzaklığını",
+   "start_ms": 25125.0,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "doğrudan",
+   "start_ms": 25662.5,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "gösterir",
+   "start_ms": 26150.0,
+   "dur_ms": 575.0
+  }
+ ]
+}

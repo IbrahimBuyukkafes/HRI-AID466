@@ -1,0 +1,81 @@
+{
+ "audio": "bees_1_short_summary.mp3",
+ "duration_ms": 8424.0,
+ "words": [
+  {
+   "word": "Bal",
+   "start_ms": 100.0,
+   "dur_ms": 237.5
+  },
+  {
+   "word": "arıları",
+   "start_ms": 575.0,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "keşfettikleri",
+   "start_ms": 1225.0,
+   "dur_ms": 762.5
+  },
+  {
+   "word": "besin",
+   "start_ms": 1987.5,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "kaynaklarının",
+   "start_ms": 2275.0,
+   "dur_ms": 737.5
+  },
+  {
+   "word": "yönünü",
+   "start_ms": 3012.5,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "ve",
+   "start_ms": 3400.0,
+   "dur_ms": 112.5
+  },
+  {
+   "word": "uzaklığını",
+   "start_ms": 3525.0,
+   "dur_ms": 587.5
+  },
+  {
+   "word": "kovandaki",
+   "start_ms": 4112.5,
+   "dur_ms": 587.5
+  },
+  {
+   "word": "diğer",
+   "start_ms": 4700.0,
+   "dur_ms": 275.0
+  },
+  {
+   "word": "arılara",
+   "start_ms": 4975.0,
+   "dur_ms": 387.5
+  },
+  {
+   "word": "özel",
+   "start_ms": 5362.5,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "dans",
+   "start_ms": 5737.5,
+   "dur_ms": 287.5
+  },
+  {
+   "word": "hareketleriyle",
+   "start_ms": 6025.0,
+   "dur_ms": 712.5
+  },
+  {
+   "word": "bildirir",
+   "start_ms": 6737.5,
+   "dur_ms": 500.0
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "audio": "volcanoes_6_short_summary.mp3",
+ "duration_ms": 10728.0,
+ "words": [
+  {
+   "word": "Akışkan",
+   "start_ms": 100.0,
+   "dur_ms": 800.0
+  },
+  {
+   "word": "magma",
+   "start_ms": 900.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "yayvan",
+   "start_ms": 1262.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "kalkan",
+   "start_ms": 1662.5,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "volkanları",
+   "start_ms": 2100.0,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "oluştururken",
+   "start_ms": 2662.5,
+   "dur_ms": 812.5
+  },
+  {
+   "word": "silika",
+   "start_ms": 3612.5,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "oranı",
+   "start_ms": 3975.0,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "yüksek",
+   "start_ms": 4325.0,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "yoğun",
+   "start_ms": 4700.0,
+   "dur_ms": 262.5
+  },
+  {
+   "word": "magma",
+   "start_ms": 4962.5,
+   "dur_ms": 350.0
+  },
+  {
+   "word": "gazı",
+   "start_ms": 5312.5,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "hapsederek",
+   "start_ms": 5625.0,
+   "dur_ms": 600.0
+  },
+  {
+   "word": "patlamalı",
+   "start_ms": 6237.5,
+   "dur_ms": 575.0
+  },
+  {
+   "word": "ve",
+   "start_ms": 6887.5,
+   "dur_ms": 125.0
+  },
+  {
+   "word": "dik",
+   "start_ms": 7025.0,
+   "dur_ms": 187.5
+  },
+  {
+   "word": "yamaçlı",
+   "start_ms": 7237.5,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "tabakalı",
+   "start_ms": 7675.0,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "volkanlar",
+   "start_ms": 8150.0,
+   "dur_ms": 600.0
+  },
+  {
+   "word": "meydana",
+   "start_ms": 8750.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "getirir",
+   "start_ms": 9112.5,
+   "dur_ms": 462.5
+  }
+ ]
+}

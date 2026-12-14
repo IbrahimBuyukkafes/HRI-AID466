@@ -3,11 +3,12 @@
     data/<ID>_ticks.csv   t_unix, t_session, participant_id, sequence, phase, block,
                           condition, topic, segment_idx, strategy, speaking, paused,
                           fresh, window_id, window_t, window_lag_s, n_frames, proc_ms,
-                          score, instant, valid, face_ratio, <raw signals>, <sub-scores>,
+                          score, instant, valid, face_ratio, away, <raw signals>, <sub-scores>,
                           low_run_s, disengaged_flag, cooldown_left_s
 
 One tick = one perception window (1 s of camera data), written as soon as the
-window arrives: fresh = 1. If no window arrives in time, a stale tick (fresh = 0,
+window arrives: fresh = 1. away = 1 marks a second scored as "away" (camera frames but
+no face for perception.face_lost_min_s; E = 0). If no window arrives in time, a stale tick (fresh = 0,
 no signals) is written instead. window_id counts the windows; window_t is the end
 of the window on the session clock; window_lag_s is how long after that the row
 was written; n_frames / proc_ms are the frames processed in the window and the mean
@@ -46,19 +47,28 @@ RAW_SIGNALS = [
     "mean_yaw", "mean_pitch", "mean_gaze_ratio", "mean_ear",
     "au_eyeBlinkLeft", "au_eyeBlinkRight", "au_jawOpen",
     "au_browDownLeft", "au_browDownRight", "au_browInnerUp",
+    "perclos_long", "perclos_30s", "gaze_h", "gaze_v", "mean_gaze_vratio",
+    # evidence-model signals (src/perception/window.py)
+    "iod", "smile", "nod", "nod_energy", "blink_rate", "blink_dur_mean", "gaze_disp",
 ]
 SUB_SCORES = ["gaze", "head", "eyes", "yawn", "fidget", "au"]
 
-TEXT_COLUMNS = {"participant_id", "phase", "condition", "topic", "strategy"}
+TEXT_COLUMNS = {"participant_id", "phase", "condition", "topic", "strategy", "context", "label"}
 TEXT_MAX_LEN = 40
 
 EVENTS = {
-    "session_start", "calibration_start", "calibration_done", "calibration_insufficient",
+    "session_start", "settings", "calibration_start", "calibration_done", "calibration_insufficient",
     "block_start", "segment_start", "segment_end", "disengaged", "adaptation_triggered",
     "block_end", "break_start", "break_end", "paused", "resumed", "aborted", "session_end",
+    # validation mode (run_session --validation)
+    "boredom_rating", "observer_bored", "observer_label",
+    # robot expressions (src/robot/controller.py): type, segment, strategy, word index
+    "expression_start",
+    # run_session --scripted (acted protocol)
+    "script_step_start", "script_end",
 }
 EVENT_COLUMNS = ["t_unix", "t_session", "participant_id", "event", "detail"]
-DETAIL_MAX_LEN = 300
+DETAIL_MAX_LEN = 400
 
 _ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,32}$")
 
@@ -69,9 +79,13 @@ def tick_columns(raw_signals: list[str] | None = None, sub_scores: list[str] | N
     return (["t_unix", "t_session", "participant_id", "sequence", "phase", "block", "condition",
              "topic", "segment_idx", "strategy", "speaking", "paused",
              "fresh", "window_id", "window_t", "window_lag_s", "n_frames", "proc_ms",
-             "score", "instant", "valid", "face_ratio"]
+             "score", "instant", "valid", "face_ratio", "away"]
             + list(raw) + [f"sub_{s}" for s in sub]
-            + ["low_run_s", "disengaged_flag", "cooldown_left_s"])
+            + ["low_run_s", "disengaged_flag", "cooldown_left_s"]
+            # robot context and, with perception.detector hmm, the detector's internals
+            + ["context", "instant_rule", "evidence_p", "p_engaged", "p_drifting", "p_disengaged", "forecast_p"]
+            # run_session --scripted: the acted-protocol label of this second
+            + ["label", "label_transition"])
 
 
 def log_paths(participant_id: str, data_dir: str | Path) -> tuple[Path, Path]:

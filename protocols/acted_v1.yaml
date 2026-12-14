@@ -1,0 +1,16 @@
+# Canlandırma (acted) oturumu protokolü - scripts/run_session.py --scripted protocols/acted_v1.yaml
+# Her adım: dur (sn), label (etiket), positive (1 = ilgisiz sayılır, 0 = ilgili sayılır), text (ekranda)
+# Toplam 250 sn (~4 dk). Adım değişiminde bip sesi çalar; ilk transition_s saniye geçiş sayılır
+# (label_transition = 1) ve değerlendirmede dışarıda bırakılır.
+# "thinking" ve "answering" ilgili (0) sayılır: dedektörün bunlara yanlış alarm vermemesi gerekir.
+transition_s: 3
+steps:
+  - {dur: 60, label: engaged,   positive: 0, text: "Robotu dikkatle dinleyin"}
+  - {dur: 20, label: phone,     positive: 1, text: "Telefonunuza bakın (kucakta)"}
+  - {dur: 20, label: engaged,   positive: 0, text: "Tekrar robotu dinleyin"}
+  - {dur: 20, label: look_away, positive: 1, text: "Yana / pencereye bakın"}
+  - {dur: 20, label: drowsy,    positive: 1, text: "Uykulu gibi yapın (göz kapakları ağır, esneme)"}
+  - {dur: 20, label: thinking,  positive: 0, text: "Düşünür gibi yukarı bakın (konuyu düşünün)"}
+  - {dur: 20, label: answering, positive: 0, text: "Dinlediklerinizi robota sesli olarak kendi cümlelerinizle anlatın"}
+  - {dur: 30, label: lean_back, positive: 1, text: "Arkaya yaslanın, sıkılmış gibi yapın"}
+  - {dur: 40, label: engaged,   positive: 0, text: "Robotu dikkatle dinleyin"}

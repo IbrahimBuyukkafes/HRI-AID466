@@ -1,0 +1,261 @@
+{
+ "audio": "volcanoes_5_standard.mp3",
+ "duration_ms": 25848.0,
+ "words": [
+  {
+   "word": "Tüm",
+   "start_ms": 100.0,
+   "dur_ms": 162.5
+  },
+  {
+   "word": "volkanlar",
+   "start_ms": 550.0,
+   "dur_ms": 637.5
+  },
+  {
+   "word": "levha",
+   "start_ms": 1187.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "sınırlarında",
+   "start_ms": 1487.5,
+   "dur_ms": 662.5
+  },
+  {
+   "word": "yer",
+   "start_ms": 2150.0,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "almaz",
+   "start_ms": 2362.5,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "bazıları",
+   "start_ms": 3000.0,
+   "dur_ms": 562.5
+  },
+  {
+   "word": "levhaların",
+   "start_ms": 3562.5,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "tam",
+   "start_ms": 4100.0,
+   "dur_ms": 250.0
+  },
+  {
+   "word": "ortasında",
+   "start_ms": 4350.0,
+   "dur_ms": 675.0
+  },
+  {
+   "word": "sıcak",
+   "start_ms": 5225.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "nokta",
+   "start_ms": 5650.0,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "adı",
+   "start_ms": 5975.0,
+   "dur_ms": 200.0
+  },
+  {
+   "word": "verilen",
+   "start_ms": 6175.0,
+   "dur_ms": 412.5
+  },
+  {
+   "word": "sabit",
+   "start_ms": 6587.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "magma",
+   "start_ms": 7012.5,
+   "dur_ms": 325.0
+  },
+  {
+   "word": "sütunları",
+   "start_ms": 7337.5,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "üzerinde",
+   "start_ms": 7825.0,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "oluşur",
+   "start_ms": 8275.0,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "Yerin",
+   "start_ms": 9925.0,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "çok",
+   "start_ms": 10450.0,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "derinlerinden",
+   "start_ms": 10675.0,
+   "dur_ms": 700.0
+  },
+  {
+   "word": "yükselen",
+   "start_ms": 11375.0,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "bu",
+   "start_ms": 11900.0,
+   "dur_ms": 137.5
+  },
+  {
+   "word": "sabit",
+   "start_ms": 12037.5,
+   "dur_ms": 425.0
+  },
+  {
+   "word": "ısı",
+   "start_ms": 12462.5,
+   "dur_ms": 225.0
+  },
+  {
+   "word": "kaynağı",
+   "start_ms": 12687.5,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "yerinde",
+   "start_ms": 13125.0,
+   "dur_ms": 362.5
+  },
+  {
+   "word": "kalırken",
+   "start_ms": 13487.5,
+   "dur_ms": 537.5
+  },
+  {
+   "word": "üzerindeki",
+   "start_ms": 14025.0,
+   "dur_ms": 550.0
+  },
+  {
+   "word": "tektonik",
+   "start_ms": 14575.0,
+   "dur_ms": 487.5
+  },
+  {
+   "word": "levha",
+   "start_ms": 15087.5,
+   "dur_ms": 300.0
+  },
+  {
+   "word": "milyonlarca",
+   "start_ms": 15387.5,
+   "dur_ms": 662.5
+  },
+  {
+   "word": "yıl",
+   "start_ms": 16050.0,
+   "dur_ms": 162.5
+  },
+  {
+   "word": "boyunca",
+   "start_ms": 16212.5,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "yavaşça",
+   "start_ms": 16612.5,
+   "dur_ms": 437.5
+  },
+  {
+   "word": "hareket",
+   "start_ms": 17050.0,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "eder",
+   "start_ms": 17425.0,
+   "dur_ms": 312.5
+  },
+  {
+   "word": "Bu",
+   "start_ms": 18900.0,
+   "dur_ms": 137.5
+  },
+  {
+   "word": "hareket",
+   "start_ms": 19312.5,
+   "dur_ms": 450.0
+  },
+  {
+   "word": "sonucunda",
+   "start_ms": 19762.5,
+   "dur_ms": 550.0
+  },
+  {
+   "word": "okyanus",
+   "start_ms": 20312.5,
+   "dur_ms": 500.0
+  },
+  {
+   "word": "ortasında",
+   "start_ms": 20812.5,
+   "dur_ms": 575.0
+  },
+  {
+   "word": "birbiri",
+   "start_ms": 21400.0,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "ardına",
+   "start_ms": 21800.0,
+   "dur_ms": 400.0
+  },
+  {
+   "word": "dizilen",
+   "start_ms": 22200.0,
+   "dur_ms": 462.5
+  },
+  {
+   "word": "volkanik",
+   "start_ms": 22662.5,
+   "dur_ms": 475.0
+  },
+  {
+   "word": "ada",
+   "start_ms": 23137.5,
+   "dur_ms": 212.5
+  },
+  {
+   "word": "zincirleri",
+   "start_ms": 23350.0,
+   "dur_ms": 525.0
+  },
+  {
+   "word": "ortaya",
+   "start_ms": 23875.0,
+   "dur_ms": 375.0
+  },
+  {
+   "word": "çıkar",
+   "start_ms": 24250.0,
+   "dur_ms": 425.0
+  }
+ ]
+}
