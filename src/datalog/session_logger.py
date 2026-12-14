@@ -57,7 +57,7 @@ TEXT_COLUMNS = {"participant_id", "phase", "condition", "topic", "strategy", "co
 TEXT_MAX_LEN = 40
 
 EVENTS = {
-    "session_start", "settings", "calibration_start", "calibration_done", "calibration_insufficient",
+    "session_start", "questionnaire_end", "questionnaire_start", "settings", "calibration_start", "calibration_done", "calibration_insufficient",
     "block_start", "segment_start", "segment_end", "disengaged", "adaptation_triggered",
     "block_end", "break_start", "break_end", "paused", "resumed", "aborted", "session_end",
     # validation mode (run_session --validation)
