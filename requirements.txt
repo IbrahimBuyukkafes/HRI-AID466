@@ -35,3 +35,4 @@ statsmodels==0.15.0
 typing_extensions==4.16.0
 tzdata==2026.6
 wrapt==2.5.2
+scikit-learn==1.9.1
